@@ -42,7 +42,7 @@ One continuous full-body shot, the camera slowly circling her at waist height.
 
 ## Editing a video
 
-`--video` changes an existing 2-10 s clip and keeps everything else: its motion, timing and length (or its first `--seconds`), and its shape (unless `--aspect`). It comes out at 720p or 1080p.
+`--video` changes an existing clip of up to 15 s and keeps everything else: its motion, timing, length and shape. It takes the clip, the instruction and `--resolution` (360p, 720p, 1080p or 4K); no `--seconds`, `--aspect` or `--ref`. To edit part of a longer clip, cut that part out first.
 
 Write one short instruction, then what stays. No labelled parts.
 
@@ -53,7 +53,7 @@ Write one short instruction, then what stays. No labelled parts.
 | Change the setting | "Change the background to a snowy mountain pass at dawn. Keep the woman and her movement the same." |
 | Weather, season, time of day | "Make it a heavy snowfall at night, with snow settling on the street." |
 | Restyle the whole clip | "Turn the whole video into stop-motion clay animation." |
-| Change from a picture | With one `--ref`: "Replace her jacket with the jacket from the image." |
+| Change to something exact | Describe it in words, no reference image: "Replace her jacket with a cropped black leather biker jacket with silver zips. Keep everything else the same." |
 
 - One change per run. For two, edit, look, then edit the result.
 - Say what must not change when it is at risk: "Keep his face and the camera move the same."

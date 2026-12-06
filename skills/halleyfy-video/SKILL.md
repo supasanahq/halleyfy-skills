@@ -7,7 +7,7 @@ allowed-tools:
 
 # halleyfy video
 
-`halleyfy video` makes a 2-30 second clip with sound from a prompt: on its own, from a start image (and an end image), from reference images and videos, or as an edit of a 2-10 second video. halleyfy picks the model. You write the prompt.
+`halleyfy video` makes a 2-30 second clip with sound from a prompt: on its own, from a start image (and an end image), from reference images and videos, or as an edit of a video of up to 15 seconds. halleyfy picks the model. You write the prompt.
 
 The model rewrites and plans every prompt before it renders, and it fills in whatever the prompt leaves open. "A woman" becomes whoever it likes. "The wave turns into glass" becomes new glass shapes next to a wave that keeps moving. A clip with nothing named after its main event stands still to the end. So the prompt's job is to state, plainly and completely, everything that has to be true. The model takes care of physics, in-between frames and the sounds of what it shows.
 
@@ -28,7 +28,7 @@ halleyfy video "<prompt>" --seconds 8 --aspect 16:9 --resolution 1080p --json --
 - `--image`: one start image, the clip's first frame. It is cropped to `--aspect`, so make it that shape to begin with.
 - `--end-image`: one end image (needs `--image`), the clip's last frame. The model fills in the motion between the two.
 - `--ref`, up to 10 images, and `--ref-video`, up to 5 local .mp4/.mov clips (15 s in all): references for people, products, places, motion or style, while the model frames the scene. Not with `--image`. The reference videos' seconds are billed on top of the clip's.
-- `--video`: edit this local 2-10 s .mp4/.mov of at most 100 MB (the edit model's own limit; for a bigger file, make a 1080p copy with ffmpeg first). The result keeps its length (or its first `--seconds`) and its shape (unless `--aspect`). At most one `--ref`. 720p or 1080p.
+- `--video`: edit this local .mp4/.mov of up to 15 s. The result keeps its length and shape, so an edit takes no `--seconds`, `--aspect` or `--ref`; to edit part of a longer clip, cut that part first (Cut in `references/watching-and-editing.md`). 360p, 720p, 1080p or 4K.
 - `--seconds 2-30` (default 5), `--aspect 16:9|9:16|4:3|1:1|3:4` (default 16:9), `--resolution 480p|720p|1080p` (default 1080p). 1080p is the size the model draws, nothing is upscaled.
 - **Draft at 480p, finish at 1080p.** 480p costs a quarter of 1080p and shows the motion, timing and sound just as well. Make every test take at 480p; once the user is happy with it, run the same prompt at 1080p for the real thing. Use 720p only when the user asks for it.
 - No aspect or length from the user: pick from where the clip will be used (9:16 for reels, stories and TikTok; 16:9 for web, YouTube and decks), else 16:9. Length: 5 s for one beat or one spoken line, 8 s for setup, action and payoff, 10-30 s for a scene with several lines or several events. No placement known: 9:16 for tall subjects (full body, a standing product), 16:9 for wide scenes. 4:3, 1:1 and 3:4 for feeds and frames that ask for them. Resolution: 480p for drafts, 1080p for the final. Say what you picked.
@@ -94,7 +94,7 @@ The kitchen references Image 3, adopting its layout and light; the person in it 
 
 Two images of one person or product (front and side): say they show the same one and that it appears once. After the bindings, call things by their names (the woman, the bottle) in the steps.
 
-**Editing a video (`--video`).** Skip the labelled parts. Write one short instruction, then what stays: "Replace the red car with a vintage green convertible. Keep everything else the same." One change per run; chain runs for more. With a `--ref`, call it "the image": "Replace her jacket with the jacket from the image." More in `references/edits-and-references.md`.
+**Editing a video (`--video`).** Skip the labelled parts. Write one short instruction, then what stays: "Replace the red car with a vintage green convertible. Keep everything else the same." One change per run; chain runs for more. An edit takes no reference image, so describe the new thing in words. More in `references/edits-and-references.md`.
 
 ### Example: a material change (8 s, prompt only)
 
