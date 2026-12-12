@@ -1,49 +1,33 @@
 #!/bin/sh
-# Plugin launcher: runs the real halleyfy CLI, installing it first if it is missing.
-# Installer chatter goes to stderr so a command's stdout (e.g. --json) stays clean.
+# A plugin discovery or a missing prerequisite must never trigger installation.
 set -eu
-
-self=$(cd "$(dirname "$0")" && pwd -P)
-root=$(dirname "$self")
-
-find_cli() {
-  d=${HALLEYFY_INSTALL_DIR:-${HOME:-}/.local/bin}
-  if [ -x "$d/halleyfy" ] && [ ! -d "$d/halleyfy" ]; then
-    printf '%s' "$d"
-    return 0
-  fi
-  oldifs=$IFS
-  IFS=:
-  for d in $PATH; do
-    [ -n "$d" ] || continue
-    real=$(cd "$d" 2>/dev/null && pwd -P) || continue
-    [ "$real" = "$self" ] && continue
-    # Another copy of this launcher (a plugin loaded twice) would exec us back forever.
-    [ -e "$real/../scripts/install.sh" ] && continue
-    if [ -x "$d/halleyfy" ] && [ ! -d "$d/halleyfy" ]; then
-      IFS=$oldifs
-      printf '%s' "$d"
-      return 0
-    fi
-  done
-  IFS=$oldifs
-  return 1
+set -f
+self=$(cd "$(dirname "$0")" && pwd -P)/$(basename "$0")
+try_cli() {
+  cli=$1/halleyfy
+  shift
+  [ -f "$cli" ] && [ -x "$cli" ] || return 0
+  [ "$cli" -ef "$self" ] && return 0
+  # Skip another installed copy of this plugin launcher.
+  if cmp -s "$cli" "$self"; then return 0; fi
+  exec "$cli" "$@"
 }
-
-if dir=$(find_cli); then
-  exec "$dir/halleyfy" "$@"
+if [ -n "${HALLEYFY_INSTALL_DIR:-}" ]; then
+  try_cli "$HALLEYFY_INSTALL_DIR" "$@"
+elif [ -n "${HOME:-}" ]; then
+  try_cli "$HOME/.local/bin" "$@"
 fi
-
-case "$(uname -s)" in
-  MINGW* | MSYS* | CYGWIN*)
-    if command -v npx >/dev/null 2>&1; then
-      exec npx -y halleyfy "$@"
-    fi
-    echo "On Windows, run: npx -y halleyfy" >&2
+oldifs=$IFS
+IFS=:
+for dir in ${PATH:-}; do
+  case "$dir" in /*) try_cli "$dir" "$@" ;; esac
+done
+IFS=$oldifs
+for arg do
+  if [ "$arg" = --json ]; then
+    printf '%s\n' '{"error":{"code":"cli_missing","message":"Install a verified Halleyfy CLI separately and add it to PATH."}}'
     exit 1
-    ;;
-esac
-
-sh "$root/scripts/install.sh" --no-skills >&2
-dir=${HALLEYFY_INSTALL_DIR:-${HOME:?HOME is not set}/.local/bin}
-exec "$dir/halleyfy" "$@"
+  fi
+done
+echo 'Install a verified Halleyfy CLI separately and add it to PATH.' >&2
+exit 1

@@ -1,6 +1,13 @@
 {
   "name": "halleyfy",
-  "owner": { "name": "halleyfy" },
-  "description": "The halleyfy plugin for Claude Code.",
-  "plugins": [{ "name": "halleyfy", "source": "./" }]
+  "owner": {
+    "name": "halleyfy"
+  },
+  "description": "Plan media in USD, edit local images and video with Prism, review the results and resume an approved campaign in your harness.",
+  "plugins": [
+    {
+      "name": "halleyfy",
+      "source": "./"
+    }
+  ]
 }

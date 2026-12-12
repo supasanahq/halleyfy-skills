@@ -1,107 +1,83 @@
-# halleyfy skills
+# Halleyfy for agents
 
-[![skills.sh](https://skills.sh/b/supasanahq/halleyfy-skills)](https://skills.sh/supasanahq/halleyfy-skills)
+Give the agent a deliverable, approved sources and a spending limit. Keep the work in its existing harness. Use the web account for permissions, review and payment. Halleyfy charges in USD per paid job, with no subscription or credits.
 
-[halleyfy](https://halleyfy.com) is a command-line tool that lets AI agents make images, video, voiceover, sound effects and music, and watch a video or transcribe a recording they can't play. It works in Claude Code, Codex, Cursor, opencode, Gemini CLI and any other agent that can run a shell command. You pay per result from a prepaid balance: no subscription, and no model API key to set up. This repo holds the agent skills that teach an agent to use it.
+Try this brief with an approved product photo and an installed local renderer.
 
-**Use it when** a task needs a real media file (a website image, a product shot, an ad, a social clip, a voiceover, a soundtrack, a dubbed version), or when an agent has to watch a video or listen to a recording.
+> Make an editable poster and a matching 15-second vertical commercial. Keep the bottle and label intact. Show me the poster and three key frames. No uploads or spending. Report anything you cannot verify.
 
-[Docs](https://halleyfy.com/docs) · [Quickstart](https://halleyfy.com/docs/quickstart) · [For AI agents](https://halleyfy.com/docs/for-agents) · [Pricing](https://halleyfy.com/docs/pricing)
+## Check compatibility first
 
-`halleyfy` is the overview an agent reads first: what halleyfy is, what it does, which skill covers which job, and how to watch or transcribe a file. Then there is one skill per kind of media. Each teaches a coding agent when to reach for it, how to write prompts that come out right the first time, how to keep spending inside your budget, and what to do with each exit code. Use-case guides (product, UGC ads, fashion, effects and more) sit inside each skill and are read only when the job needs them.
+| Environment | Available path |
+| --- | --- |
+| CLI 0.2 | Use `halleyfy doctor --json`, local `verify` and frame sampling with `watch --at`. The unversioned project planner requests remote quotes. |
+| Prism candidate | Check `halleyfy capabilities --offline --json`. Use the reported local operations and compatible components. The tested render candidate uses macOS arm64, Node 24, a verified browser and media tools. Installation is separate. |
+| Generic shell agent | Load the [overview](skills/halleyfy/SKILL.md) and selected guides, then use the same CLI and JSON results. |
+| No CLI or missing operation | Return an edit plan, setup requirements and outstanding approvals. Preserve the source. Never download a tool in response to a creative brief alone. |
 
-## Start locally
+Prism and campaign v2 instructions here describe a local candidate. Confirm support before use. A quote cannot enable disabled execution. [Try both example briefs](skills/halleyfy/references/projects.md). Local editing needs no account. Remote generation or inspection requires permission to transmit the inputs, a quote and an approved cap. Only an operator may fund the account.
 
-CLI 0.2 adds `halleyfy doctor --json` and `halleyfy verify ./clip.mp4 --audio --json`. Use `halleyfy watch ./clip.mp4 --at 0-3 --json` to see frames without signing in. For paid work, [plan a capped product campaign](skills/halleyfy/references/projects.md) and review the total before executing it.
+## Choose one installation method
 
-## Install
+Install the CLI separately with `npm install -g halleyfy` or the [documented installer](https://halleyfy.com/docs/quickstart). The installer defaults to CLI only. On Alpine install libstdc++ first. On Windows use the npm CLI and check platform support. Never assume a native component is available.
 
-```bash
-npx skills add supasanahq/halleyfy-skills
+### One skill in one project
+
+On a compatible CLI, inspect the bundled catalog first. For Codex use the following commands in the project directory. Use `claude` for Claude Code or `agents` for a harness that reads .agents/skills.
+
+```sh
+halleyfy skills list --json
+halleyfy skills install --project --harness codex --skill halleyfy-design
+halleyfy skills install --project --if-installed
+halleyfy skills remove --project --harness codex --skill halleyfy-design
 ```
 
-The [Skills CLI](https://skills.sh) asks which agents get them: Claude Code, Codex, Cursor, opencode, Gemini CLI and the others it knows. Add `-g` to install them for every project, and `-y` to skip the questions. Later, `npx skills update -g` fetches the newest version.
+Omit `--project` for the home directory. Repeat `--skill` to select several. Without filters, explicit installation selects all bundled skills in both roots. Refresh only existing selections with `--if-installed`. A modified or foreign copy must be reconciled by its owner. Removal leaves projects, accounts and unrelated integrations intact.
 
-The skills drive the `halleyfy` CLI. Install it too:
+From a verified checkout, `sh scripts/install.sh --with-skills --harness claude --skill halleyfy-image` installs the CLI and the selected bundled skill. Use the selector flags only with a CLI supporting them. Plain `--with-skills` selects the whole bundle in both roots. The installer never runs an external skills manager. For separately managed copies use the [Skills CLI](https://skills.sh) interactively, for example `npx skills add supasanahq/halleyfy-skills --skill halleyfy-video`. Update and remove those copies with their original manager.
 
-```bash
-npm install -g halleyfy
-```
+### Entire plugin in one harness
 
-Or `bun add -g halleyfy`. Then sign in once with `halleyfy login`. Without the install, an agent that has `npx` runs the CLI as `npx -y halleyfy`.
+Use a reviewed local checkout for candidate testing. Run the relevant commands from its root. Start a fresh session to reload skills. The launcher reports a missing CLI without downloading it. The plugin configures no remote account, MCP server or shell hook.
 
-### No Node? One line (macOS, Linux)
+**[Codex](https://developers.openai.com/plugins/build/plugins)**
 
-```bash
-curl -fsSL https://halleyfy.com/install.sh | sh -s -- --with-skills
-```
-
-You get the CLI in `~/.local/bin` and the skills. On a machine with `npx` and `git`, the script installs the skills with the Skills CLI, the same as the line at the top. On a machine without them, the CLI writes its own copy to `~/.claude/skills` and `~/.agents/skills`, and `halleyfy update` refreshes that copy.
-
-### Windows
-
-```bash
-npx skills add supasanahq/halleyfy-skills -g
-npx -y halleyfy doctor --json
-```
-
-Put `npx -y` in front of every `halleyfy` command.
-
-### Claude Code plugin
-
-```bash
-claude plugin marketplace add supasanahq/halleyfy-skills
-claude plugin install halleyfy@halleyfy
-```
-
-You get the four skills and a `halleyfy` launcher. The launcher installs the CLI the first time it runs.
-
-### Codex plugin
-
-```bash
-codex plugin marketplace add supasanahq/halleyfy-skills
+```sh
+codex plugin marketplace add "$PWD"
 codex plugin add halleyfy@halleyfy
+codex plugin list --marketplace halleyfy --json
 ```
 
-You get the skills. Install the CLI with the `npm` or `curl` line above.
+Remove with `codex plugin remove halleyfy@halleyfy`. For a Git-backed marketplace use `codex plugin marketplace upgrade halleyfy` to refresh it. For local candidate changes remove and add the plugin again after verifying the new checkout.
 
-### Coming from Claude or ChatGPT chat?
+**[Claude Code](https://code.claude.com/docs/en/plugins-reference)**
 
-A chat can't run commands, so it can't use halleyfy. On a computer, open the Claude desktop app's Code tab (paid Claude plans) or Codex in the ChatGPT desktop app (any plan), and paste the setup prompt from [halleyfy.com](https://halleyfy.com) there.
-
-### Installed twice?
-
-Claude Code users who installed the plugin don't need the Skills CLI line. If you ran both, run `npx skills remove -g halleyfy halleyfy-image halleyfy-video halleyfy-audio` so each skill shows up once.
-
-### Tell your agent
-
-Add this line to `AGENTS.md` or `CLAUDE.md`:
-
-```
-To make images, videos, speech, sound effects or music, and to watch a video or transcribe a recording, use the halleyfy CLI (`halleyfy image`, `halleyfy video`, `halleyfy speak`, `halleyfy sound`, `halleyfy music`, `halleyfy watch`); read the halleyfy skill first, or run `halleyfy <command> --help`.
+```sh
+claude plugin marketplace add "$PWD"
+claude plugin install halleyfy@halleyfy
+claude plugin list --json
 ```
 
-## Needs
+Use `claude plugin update halleyfy@halleyfy` after refreshing the source. Remove with `claude plugin uninstall halleyfy@halleyfy --keep-data`. Keep just one copy per harness. To roll back, reinstall from the previous verified checkout with its matching CLI. Never overwrite manual changes or project files.
 
-- The `halleyfy` CLI: `npm install -g halleyfy`, the `curl` line, or `npx -y halleyfy` with no install. The Claude Code plugin installs it for you.
-- On Alpine, `libstdc++` (`apk add libstdc++`): the CLI needs it to start.
-- A signed-in CLI: run `halleyfy login` once. The agent can start the login for you, but you approve it in the browser.
+## Skill catalog
 
-## Skills
+| Skill | When to use it |
+| --- | --- |
+| [halleyfy](skills/halleyfy/SKILL.md) | Plan a brief, discover tools and account for spend |
+| [halleyfy-image](skills/halleyfy-image/SKILL.md) | Generate or edit a source image |
+| [halleyfy-video](skills/halleyfy-video/SKILL.md) | Generate footage with reference continuity |
+| [halleyfy-audio](skills/halleyfy-audio/SKILL.md) | Direct speech, sound effects, music and dubbing |
+| [halleyfy-brand](skills/halleyfy-brand/SKILL.md) | Record rights, protected marks and approved identity |
+| [halleyfy-product](skills/halleyfy-product/SKILL.md) | Photograph or recompose a product without changing its label |
+| [halleyfy-design](skills/halleyfy-design/SKILL.md) | Lay out posters, thumbnails and responsive variants |
+| [halleyfy-motion](skills/halleyfy-motion/SKILL.md) | Time movement, focus and captured software demonstrations |
+| [halleyfy-storyboard](skills/halleyfy-storyboard/SKILL.md) | Plan shots, transitions and reusable references |
+| [halleyfy-commercial](skills/halleyfy-commercial/SKILL.md) | Direct a finished spot with a matching poster |
+| [halleyfy-ugc](skills/halleyfy-ugc/SKILL.md) | Prepare a creator ad with consent and truthful claims |
+| [halleyfy-prism](skills/halleyfy-prism/SKILL.md) | Assemble, edit, restore and transfer source projects |
+| [halleyfy-review](skills/halleyfy-review/SKILL.md) | Locate defects and bound repairs |
+| [halleyfy-social](skills/halleyfy-social/SKILL.md) | Plan channel crops and selective variants |
+| [halleyfy-localization](skills/halleyfy-localization/SKILL.md) | Review translations, speech timing and pronunciation |
 
-| Skill | Use it for | Use-case guides |
-|---|---|---|
-| [`halleyfy`](skills/halleyfy/SKILL.md) | The overview, read first: what halleyfy is, which command and skill covers which job, and watching: a transcript with speakers and times of a meeting, call, podcast or video of any length, contact sheets of a video's frames, a closer look at a moment, a question about the whole file | points to the other three |
-| [`halleyfy-image`](skills/halleyfy-image/SKILL.md) | Images: text to image, editing with up to 16 reference images; best quality by default, a fast mode for drafts | product, UGC, fashion and beauty, ads and text, video start frames, consistency across a set |
-| [`halleyfy-audio`](skills/halleyfy-audio/SKILL.md) | Speech, sound and music: text to an .mp3 in 21 voices, a new voice on a recording or clip, a clean voice out of noise, sound effects, ambience loops, a soundtrack for a silent or generated clip, an instrumental bed, a song, a score fitted to a clip | voiceovers, swapping a clip's voice, one narration in several languages, cleaning a noisy recording, sound effects and soundtracks, music |
-| [`halleyfy-video`](skills/halleyfy-video/SKILL.md) | 2-30 s videos with sound, up to 1080p, from a prompt, a start and end image, up to 10 reference images and 5 reference videos, or an edit of up to 15 s | product, UGC ads, fashion, effects and transitions, social vertical, references and edits |
-
-Install one with the Skills CLI: `npx skills add supasanahq/halleyfy-skills --skill halleyfy-video`. Run it once more with `--skill halleyfy` for the overview.
-
-### Only have the `halleyfy` skill?
-
-`halleyfy` is the overview. The how-to for each kind of media is in `halleyfy-image`, `halleyfy-video` and `halleyfy-audio`. `npx skills update` refreshes the skills you have but doesn't add new ones: run `npx skills add supasanahq/halleyfy-skills` again.
-
-## License
-
-MIT
+[Agent guide](https://halleyfy.com/docs/for-agents) · [Pricing](https://halleyfy.com/docs/pricing) · [License](LICENSE)

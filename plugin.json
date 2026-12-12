@@ -1,5 +1,8 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "halleyfy",
-  "version": "0.2.0",
-  "description": "Creative tools for agents. Quote a product campaign in USD, cap each job, make images, video and audio, then inspect the files locally."
+  "version": "0.3.0-rc.1",
+  "description": "Plan media in USD, edit local images and video with Prism, review the results and resume an approved campaign in your harness.",
+  "license": "MIT",
+  "repository": "https://github.com/supasanahq/halleyfy-skills"
 }

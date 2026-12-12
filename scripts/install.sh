@@ -1,6 +1,6 @@
 #!/bin/sh
 # Installs the halleyfy CLI from npm's registry into ~/.local/bin (or $HALLEYFY_INSTALL_DIR).
-# Usage: sh install.sh [--with-skills | --no-skills] [--version <v>]
+# Usage: sh install.sh [--with-skills | --no-skills] [--version <v>] [--harness <name>] [--skill <name>]
 set -eu
 
 fail() {
@@ -9,11 +9,25 @@ fail() {
 }
 
 skills=0
+harness=
+selected=
 version=latest
 while [ $# -gt 0 ]; do
   case "$1" in
     --with-skills) skills=1 ;;
     --no-skills) skills=0 ;;
+    --harness)
+      [ "$#" -gt 1 ] || fail "--harness needs a value."
+      case "$2" in claude|agents|codex|both) harness=$2 ;; *) fail "Unknown harness." ;; esac
+      shift ;;
+    --skill)
+      [ "$#" -gt 1 ] || fail "--skill needs a value."
+      case "$2" in
+        *[!a-z0-9-]*) fail "Invalid skill name." ;;
+        halleyfy|halleyfy-?*) selected="$selected $2" ;;
+        *) fail "Expected a Halleyfy skill." ;;
+      esac
+      shift ;;
     --version)
       [ $# -ge 2 ] || fail "--version needs a value."
       version=$2
@@ -24,6 +38,10 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+
+if [ "$skills" != 1 ] && [ -n "$harness$selected" ]; then
+  fail "Select --with-skills before choosing a harness or skill."
+fi
 
 registry=${HALLEYFY_NPM_REGISTRY:-https://registry.npmjs.org}
 registry=${registry%/}
@@ -126,53 +144,15 @@ fi
 mv -f "$staged" "$dir/halleyfy"
 staged=
 
-# 5. Skills. The Skills CLI (skills.sh) installs them where this machine has npx and git: the same as running
-#    `npx skills add supasanahq/halleyfy-skills -g` by hand, and `npx skills update -g` refreshes them. Where it can't
-#    (no Node, no way to GitHub, HALLEYFY_SKILLS_CLI=0) the CLI writes its own built-in copy. With --no-skills (the
-#    Claude Code plugin brings its own) neither runs, and that is recorded, so a first run doesn't add them.
-skills_repo=supasanahq/halleyfy-skills
-skills_note=
-skills_cli() {
-  [ "${HALLEYFY_SKILLS_CLI:-1}" != 0 ] || return 1
-  # Already there, because 'npx skills add' ran first: nothing to fetch again. An install from before the overview
-  # skill (halleyfy) existed doesn't have it, so that one is fetched again and gets it.
-  lock=${XDG_STATE_HOME:+$XDG_STATE_HOME/skills/.skill-lock.json}
-  lock=${lock:-$HOME/.agents/.skill-lock.json}
-  if grep -q "\"$skills_repo\"" "$lock" 2>/dev/null && [ -f "$HOME/.agents/skills/halleyfy/SKILL.md" ]; then
-    skills_note="The halleyfy skills are already installed (Skills CLI); 'npx skills update -g' refreshes them."
-    return 0
-  fi
-  command -v npx >/dev/null 2>&1 && command -v git >/dev/null 2>&1 || return 1
-  # On a machine with no agent's folder yet, the Skills CLI writes into the folder of every agent it knows (50 and
-  # more). With Claude Code's folder there it writes ~/.agents/skills, a link in ~/.claude/skills, and the agents it finds.
-  claude=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
-  mkdir -p "$claude" 2>/dev/null || return 1
-  (cd "$HOME" && exec npx -y skills@1 add "$skills_repo" -g -y) </dev/null >"$tmp/skills.log" 2>&1 &
-  job=$!
-  # A registry or GitHub that never answers must not hang the install: give up after two minutes.
-  (
-    i=0
-    while [ "$i" -lt 120 ]; do
-      sleep 1
-      i=$((i + 1))
-    done
-    kill "$job"
-  ) </dev/null >/dev/null 2>&1 &
-  dog=$!
-  rc=0
-  wait "$job" || rc=$?
-  kill "$dog" 2>/dev/null || true
-  [ "$rc" = 0 ] && [ -f "$HOME/.agents/skills/halleyfy-image/SKILL.md" ] && [ -f "$claude/skills/halleyfy-image/SKILL.md" ] || return 1
-  skills_note="Installed the halleyfy skills with the Skills CLI (npx skills add $skills_repo -g)."
-}
-if [ "$skills" != 1 ]; then
-  HALLEYFY_NO_UPDATE_CHECK=1 "$dir/halleyfy" skills off
-elif skills_cli; then
-  # The Skills CLI owns these copies now: a first run must not add the CLI's own next to them.
-  HALLEYFY_NO_UPDATE_CHECK=1 "$dir/halleyfy" skills off
-  printf '%s\n' "$skills_note"
+# 5. Only the installed CLI owns these copies. Never invoke a second package manager.
+if [ "$skills" = 1 ]; then
+  set -- skills install
+  if [ -n "$harness" ]; then set -- "$@" --harness "$harness"; fi
+  # The parser accepts only lowercase letters, digits and hyphens in names.
+  for name in $selected; do set -- "$@" --skill "$name"; done
+  HALLEYFY_NO_UPDATE_CHECK=1 "$dir/halleyfy" "$@"
 else
-  HALLEYFY_NO_UPDATE_CHECK=1 "$dir/halleyfy" skills install
+  HALLEYFY_NO_UPDATE_CHECK=1 "$dir/halleyfy" skills off
 fi
 
 # 6. Finish
@@ -182,4 +162,4 @@ case ":$PATH:" in
   *":$dir:"*) ;;
   *) printf 'Add it to your PATH:\n  export PATH="%s:\044PATH"\n' "$dir" ;;
 esac
-printf 'Next: halleyfy login\n'
+printf 'Check local tools with halleyfy doctor. For remote work use halleyfy login.\n'
