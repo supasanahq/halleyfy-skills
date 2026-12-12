@@ -9,6 +9,6 @@
 
 ## 2. Plugin delivery
 
-- [ ] 2.1 Update opt-in installer, removal instructions, skill catalog and Codex and Claude Code manifests. Verify no unselected integrations are written in clean and upgraded homes.
+- [x] 2.1 Update opt-in installer, removal instructions, skill catalog and Codex and Claude Code manifests. Verify no unselected integrations are written in clean and upgraded homes.
 - [x] 2.2 Test missing capabilities, interrupted execution and unauthorized uploads and spending. Compare traces with the published command schemas.
-- [ ] 2.3 Run an editable campaign across Codex and Claude Code and a generic CLI harness. Record redacted results, skill version, compatibility and the revision for downstream packaging.
+- [x] 2.3 Run an editable campaign across Codex and Claude Code and a generic CLI harness. Record redacted results, skill version, compatibility and the revision for downstream packaging.
