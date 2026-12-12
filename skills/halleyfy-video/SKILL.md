@@ -1,8 +1,6 @@
 ---
 name: halleyfy-video
-description: Use halleyfy to generate or edit clips, animate a product photo, create vertical ads, direct motion, lip-sync dialogue or dub video.
-allowed-tools:
-  - Bash(halleyfy *)
+description: Generate or transform a shot with Halleyfy, including start frames, reference clips, lip sync and dubbing. Use for new footage or changed performance.
 ---
 
 # halleyfy video
@@ -11,11 +9,11 @@ allowed-tools:
 
 The model rewrites and plans every prompt before it renders, and it fills in whatever the prompt leaves open. "A woman" becomes whoever it likes. "The wave turns into glass" becomes new glass shapes next to a wave that keeps moving. A clip with nothing named after its main event stands still to the end. So the prompt's job is to state, plainly and completely, everything that has to be true. The model takes care of physics, in-between frames and the sounds of what it shows.
 
-## Before the first run
+## Choose the local path first
 
-1. `command -v halleyfy`. Missing: if `npx` exists, use `npx -y halleyfy` wherever this skill says `halleyfy`. Otherwise tell the user to install it with `curl -fsSL https://halleyfy.com/install.sh | sh` and stop.
-2. For remote jobs only, check `halleyfy whoami --json`. Not logged in: run `halleyfy login --no-wait --json`, give the user its `verification_url` and `user_code` (the same link signs a new user up), and after they approve run `halleyfy login --wait --json`. Never type a password or ask for a key.
-3. Read `halleyfy video --help` once: every flag, its allowed values and the live prices; and `halleyfy lipsync --help` or `halleyfy dub --help` before the first lip-sync or dub.
+Check `command -v halleyfy` and `halleyfy capabilities --offline --json` on a compatible build. If the CLI or component is missing, report the platform and approved setup option. Avoid automatic downloads, sign-in or remote fallback. For existing clips inspect local frames with `halleyfy watch ./clip.mp4 --at 0-3 --json`. Use Prism for cuts, typography, captions and assembly. Keep approved source layers intact. Require permission for any identifiable person, performance, likeness and voice. Verify the first and last frame, both sides of each cut, any face and all protected text. Return shot IDs, timings, editable source and review notes.
+
+For authorized remote work only, check `halleyfy whoami --json`. Let the operator complete any needed login. Consult the current command help and live rates. Examples describe inputs. Obtain permission for the transfer, quote, then cap every new billable attempt, including paid inspection.
 
 Don't pass `--local` or `--live` unless the user asks.
 
@@ -26,10 +24,10 @@ Don't pass `--local` or `--live` unless the user asks.
 - Cap each job with `--max-cost` at its approved quote. Include variants, paid reviews and retries in the total. For several deliverables, use the project workflow in the halleyfy overview or sum every quote before starting. Never give each job the entire budget.
 - Keep the job ID and any uploaded file IDs. For an interrupted generation, reuse the same idempotency key and inputs or recover with `halleyfy jobs --json` and `halleyfy job <id> --wait --out ./assets --json`. Check the files before reporting success. Report paths, actual USD and anything you could not verify.
 
-## Every run
+## Quote the requested inputs
 
 ```bash
-halleyfy video "<prompt>" --seconds 8 --aspect 16:9 --resolution 1080p --json --out ./assets
+halleyfy video "<prompt>" --seconds 8 --aspect 16:9 --resolution 1080p --dry-run --json --out ./assets
 ```
 
 - `--image`: one start image, the clip's first frame. It is cropped to `--aspect`, so make it that shape to begin with.
@@ -182,10 +180,10 @@ Use `halleyfy verify clip.mp4 --seconds 8 --aspect 16:9 --audio --json` with the
 | Code | Meaning | Do this |
 |---|---|---|
 | 0 | Done | Use `files`. |
-| 1 | Error | Read the message. If it gives a re-run command with `--idempotency-key`, run exactly that: it returns the same job without paying twice. |
+| 1 | Error | Inspect the receipt and job ID before retrying. Reuse an existing idempotency key only for the identical approved intent. |
 | 2 | Over a cost limit | Tell the user the price and the limit. Don't raise `--max-cost` yourself. |
-| 3 | The job failed, nothing was charged | Retry once, rewording the prompt if the message points at it. Fails again: tell the user. |
-| 4 | Not enough balance | Stop. Tell the user the balance is too low for this run (the message gives the price and what's available) and that a top-up is needed to go on. Only if they want one: ask how much ($10 to $500, at most $100 a day in a new account's first week), run `halleyfy topup <amount> --json` and give them its `approve_url`. They approve it in their browser: one tap with a saved card, or they pay on Stripe's page. Then run `halleyfy topup --wait --json` (run it again if it times out); `status` `paid` means the money is in, so run again. Never ask for card details. |
+| 3 | Job failed | Check settlement. Requote and obtain approval before a new take. |
+| 4 | Insufficient funds | Report the shortfall. Leave funding to the operator. A deposit cannot authorize a job. |
 
 ## Before you hand it over
 

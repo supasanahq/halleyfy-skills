@@ -1,8 +1,6 @@
 ---
 name: halleyfy-audio
-description: Use halleyfy for speech, voiceover, voice changes, isolation, sound design, songs or soundtracks. For listening and transcripts use halleyfy.
-allowed-tools:
-  - Bash(halleyfy *)
+description: Create Halleyfy narration, sound effects or music, isolate speech or change a voice with permission. Use for audio direction and technical listening checks.
 ---
 
 # halleyfy audio
@@ -17,11 +15,11 @@ A fourth, `halleyfy sound`, makes sound effects and soundtracks (see "Sound effe
 
 halleyfy picks the model. You write the line and choose the voice. The voice reads the words you give it, so the text is the whole brief: write it the way it is said, with the pauses and the delivery you want.
 
-## Before the first run
+## Choose the local path first
 
-1. `command -v halleyfy`. Missing: if `npx` exists, use `npx -y halleyfy` wherever this skill says `halleyfy`. Otherwise tell the user to install it with `curl -fsSL https://halleyfy.com/install.sh | sh` and stop.
-2. For remote jobs only, check `halleyfy whoami --json`. Not logged in: run `halleyfy login --no-wait --json`, give the user its `verification_url` and `user_code` (the same link signs a new user up), and after they approve run `halleyfy login --wait --json`. Never type a password or ask for a key.
-3. Read `halleyfy speak --help` once: every flag, the voices and the live price. Read `revoice --help`, `isolate --help`, `sound --help` or `music --help` before the first run of any of them.
+Check `command -v halleyfy` and `halleyfy capabilities --offline --json` on a compatible build. If the CLI or component is missing, report the platform and approved setup option. Avoid automatic downloads, sign-in or remote fallback. Verify rights to voices, music and territory before processing. Check speaker consent and expiry before every use. For existing material inspect `halleyfy verify ./line.mp3 --audio --json`. Use Prism tracks for local trim, gain, fades and ducking. Measure narration length against its scene. Keep original stems, transcript, mix revision and cue timings. Flag pronunciation for listening review.
+
+For authorized remote work only, check `halleyfy whoami --json`. Let the operator complete any needed login. Consult the current command help and live rates. Examples describe inputs. Obtain permission for the transfer, quote, then cap every new billable attempt, including paid inspection.
 
 Don't pass `--local` or `--live` unless the user asks.
 
@@ -34,17 +32,17 @@ Don't pass `--local` or `--live` unless the user asks.
 - Cap each job with `--max-cost` at its approved quote. Include variants, paid reviews and retries in the total. For several deliverables, use the project workflow in the halleyfy overview or sum every quote before starting. Never give each job the entire budget.
 - Keep the job ID and any uploaded file IDs. For an interrupted generation, reuse the same idempotency key and inputs or recover with `halleyfy jobs --json` and `halleyfy job <id> --wait --out ./assets --json`. Check the files before reporting success. Report paths, actual USD and anything you could not verify.
 
-## Every run
+## Quote the requested inputs
 
 ```bash
-halleyfy speak "<text>" --voice Rachel --json --out ./audio
+halleyfy speak "<text>" --voice Rachel --dry-run --json --out ./audio
 ```
 
 - The text is the argument, or `--text-file <path>` for a script in a file; text with a `"`, a `$`, a backtick or a leading `-` goes in a `--text-file`, where the shell can't change it. 1 to 5,000 characters.
 - `--voice <name>`: one of the 21 voices below, any case. The default is Rachel.
 - `--language <code>`: a 2-letter code like `en`, `de` or `ja`. See "Write the line".
 - Files are saved in `--out` as `<job id>-<n>.mp3`. stdout is one absolute path per line; the cost goes to stderr. With `--json`, the paths are in `files` and the price is `cost_usd`. Use those paths in the next command.
-- `--dry-run` prints the price and runs nothing. Use it first on anything long.
+- `--dry-run` quotes without starting the job. It can transfer media. Check permission first.
 - Not available yet: a voice copied from a recording. If the user needs one, say so.
 
 ## Which command
@@ -110,12 +108,12 @@ The voice says what you write, and writing for the ear is different from writing
 One run takes up to 5,000 characters (count them with `--dry-run`, which prints the characters it bills: `Cost: $0.0312 (300 characters)`). For a longer script, split it at paragraph breaks into parts of at most 5,000 characters, so every join falls on a pause. Run each part with the same voice and language, then join them in order:
 
 ```bash
-halleyfy speak --text-file part1.txt --voice Brian --json --out ./vo
-halleyfy speak --text-file part2.txt --voice Brian --json --out ./vo
+halleyfy speak --text-file part1.txt --voice Brian --dry-run --json --out ./vo
+halleyfy speak --text-file part2.txt --voice Brian --dry-run --json --out ./vo
 printf "file '%s'\n" /abs/path/vo/<job1>-0.mp3 /abs/path/vo/<job2>-0.mp3 > parts.txt && ffmpeg -f concat -safe 0 -i parts.txt -c copy voiceover.mp3
 ```
 
-Each run is a new take, so a re-run of one part gives it a slightly different delivery. Re-run only the part that is wrong, then join again.
+Each run is a new take, so a re-run of one part gives it a slightly different delivery. After approval, regenerate only the incorrect part and recheck the join.
 
 A recording longer than 5 minutes for `revoice`: cut its sound into pieces (`ffmpeg -i long.mp3 -f segment -segment_time 290 -c copy part%02d.mp3`), revoice each with the same voice, and join them the same way.
 
@@ -162,7 +160,7 @@ Start locally with `halleyfy verify ./line.mp3 --audio --json`. The full watch a
 - A voice `.mp3` (`speak`, `isolate`, a revoiced sound) or a song `.mp3` (`music` with lyrics or `--vocals any`): watch the file itself. `watch` takes an `.mp3`, `.wav` or `.m4a`, or the id of a `speak`, `music` or `sound` job:
 
 ```bash
-halleyfy watch line.mp3
+halleyfy watch line.mp3 --dry-run --json
 ```
 
 A sound file gets `transcript.md`, its loudness and `summary.md`, with no sheets or shots. Read `transcript.md` against the script (for a song, the lyrics): every word there, in order; a name said the way you meant; a tag showing as a laugh or a sigh (a line like `(laughter)` or `([chuckles])`) and not as spoken text; the end not cut off. Add `--language <code>` to `watch` for a line that is not English. The summary also shows the length, the loudest moments and the quiet gaps: a voice with long gaps where the text has none, or one that is nearly silent, needs another take. A song transcript that shows only tags like `(music)` and no words is inconclusive, not a fail: say so to the user, and don't take it again on that alone.
@@ -171,7 +169,7 @@ To look closer at a sound file:
 
 ```bash
 halleyfy watch song.mp3 --at 0:40-0:55
-halleyfy watch song.mp3 --ask "Where does the chorus start, and does it clip anywhere?"
+halleyfy watch song.mp3 --ask "Where does the chorus start, and does it clip anywhere?" --dry-run --json
 ```
 
 - `--at` takes a span, for free: that span's transcript lines (from the overview, so run `halleyfy watch song.mp3` first) and its loudest seconds. Give it a span: one time like `--at 0:40` saves a video frame, so it is refused for a sound.
@@ -190,10 +188,10 @@ Tell the user what you checked.
 | Code | Meaning | Do this |
 |---|---|---|
 | 0 | Done | Use `files`. |
-| 1 | Error | Read the message. If it gives a re-run command with `--idempotency-key`, run exactly that: it returns the same job without paying twice. |
+| 1 | Error | Inspect the receipt and job ID before retrying. Reuse an existing idempotency key only for the identical approved intent. |
 | 2 | Over a cost limit | Tell the user the price and the limit. Don't raise `--max-cost` yourself. |
-| 3 | The job failed, nothing was charged | Retry once, rewording the text if the message points at it. Fails again: tell the user. |
-| 4 | Not enough balance | Stop. Tell the user the balance is too low for this run (the message gives the price and what's available) and that a top-up is needed to go on. Only if they want one: ask how much ($10 to $500, at most $100 a day in a new account's first week), run `halleyfy topup <amount> --json` and give them its `approve_url`. They approve it in their browser: one tap with a saved card, or they pay on Stripe's page. Then run `halleyfy topup --wait --json` (run it again if it times out); `status` `paid` means the money is in, so run again. Never ask for card details. |
+| 3 | Job failed | Check settlement. Requote and obtain approval before a new take. |
+| 4 | Insufficient funds | Report the shortfall. Leave funding to the operator. A deposit cannot authorize a job. |
 
 ## Before you hand it over
 
@@ -202,7 +200,7 @@ Run the check above on every file you made, read what it says (the transcript, f
 If `watch` can't run, don't skip the check without a word:
 
 - Not enough balance (exit 4): measure the file for free (`ffprobe` for the length, `ffmpeg -i line.mp3 -af volumedetect -f null - 2>&1 | grep -E 'mean_volume|max_volume'` for the level), tell the user the sound wasn't checked and why, and offer a top-up as in the exit-code table.
-- `ffmpeg_missing`: ask how to get ffmpeg (see "Before the first run"). Until then, say the sound wasn't checked.
+- `ffmpeg_missing`: ask how to get ffmpeg (see "Choose the local path first"). Until then, say the sound wasn't checked.
 
 ## Common mistakes
 
@@ -220,4 +218,4 @@ If `watch` can't run, don't skip the check without a word:
 - Expecting `--seconds` to give a song its exact length: it is the length the model aims for, and songs often run longer. Measure the file. For an instrumental, `--seconds` is a real cut.
 - `--replace` on a clip with someone talking: it removes the speech. Leave it off, and the music goes 12 dB under the clip's sound.
 - `music` ends with `ffmpeg_failed` after the job is done: the job is charged, and the message names the saved files. Don't run it again (it pays twice). Mix or cut the saved .mp3 with the ffmpeg commands in `references/music.md`.
-- A song from a prompt run without a quote: it costs $0.65, over three times a song from lyrics. `--dry-run` first, tell the user the price, then run it.
+- Treat a new song as a new expense. Quote the requested vocal mode with the actual duration before seeking approval.

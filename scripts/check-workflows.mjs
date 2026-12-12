@@ -1,0 +1,113 @@
+// Run from the repository root with a compatible CLI and verified local components.
+// No shell evaluation of markdown, implicit installation or inherited credentials.
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {createHash} from "node:crypto";
+import {copyFileSync,existsSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,realpathSync,rmSync,writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {dirname,join,resolve,sep} from "node:path";
+
+const read = file=>readFileSync(file,"utf8");
+const digest = file=>createHash("sha256").update(readFileSync(file)).digest("hex");
+const examples = file=>read(file).split("\x60\x60\x60json\n").slice(1).map(block=>JSON.parse(block.split("\n\x60\x60\x60")[0]));
+const catalog = readdirSync("skills").filter(name=>name.startsWith("halleyfy"));
+assert.equal(catalog.length,15);
+for(const name of catalog) {
+  const root=realpathSync(join("skills",name));
+  const body=read(join(root,"SKILL.md"));
+  assert.equal(/^name: (.*)$/m.exec(body)?.[1],name);
+  for(const [,ref] of body.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
+    if(!/^https?:/.test(ref)) assert(realpathSync(resolve(root,ref)).startsWith(root+sep),ref);
+  }
+}
+const [launch,proof]=examples("skills/halleyfy/references/projects.md");
+const [changes]=examples("skills/halleyfy-prism/references/revision.md");
+const tool = key=>realpathSync(process.env[key]);
+const binary=tool("PRISM_TEST_HOST");
+const home=mkdtempSync(join(tmpdir(),"workflow-"));
+const env={HOME:home,USERPROFILE:home,PATH:[dirname(process.execPath),"/usr/bin","/bin"].join(":"),
+  HALLEYFY_PRISM_BROWSER:tool("PRISM_TEST_BROWSER"),HALLEYFY_PRISM_FFMPEG:tool("PRISM_FFMPEG"),
+  HALLEYFY_PRISM_FFPROBE:tool("PRISM_FFPROBE"),HALLEYFY_NPM_REGISTRY:"http://127.0.0.1:1",
+  HALLEYFY_BASE_URL:"http://127.0.0.1:1"};
+let cwd=join(home,"work");
+function run(args,input,code=0) {
+  const child=spawnSync(binary,["--json",...args],{env,cwd,encoding:"utf8",timeout:60000,input:JSON.stringify(input)});
+  assert.equal(child.status,code,args[0]+" "+child.stderr.slice(0,200)+" "+child.stdout.slice(0,320));
+  const data=JSON.parse(child.stdout);
+  if(!code) {
+    assert.equal(data.cost_usd,0);
+    if(args[0]==="project") assert.equal(data.uploaded,false);
+    else assert.equal(data.uploads,false);
+  }
+  return data;
+}
+const file=(name,value)=>writeFileSync(join(cwd,name),JSON.stringify(value),{flag:"wx"});
+const prism=(...args)=>run(["prism",...args]);
+try {
+  mkdirSync(cwd);
+  file("launch.json",launch);
+  const remote=run(["project","launch.json"]);
+  assert.equal(remote.started,false);
+  assert.equal(remote.dispatch_enabled,false);
+  assert.equal(remote.max_cost_usd,null);
+  assert.equal(run(["project","launch.json","--execute",remote.plan_id,"--max-cost","0"],undefined,2).error.code,
+    "campaign_execution_unavailable");
+  assert(!existsSync(join(cwd,"hero.png")));
+  assert.equal(run(["prism","inspect"],undefined,1).error.code,"runtime_missing");
+  file("voice.json",{version:2,project:"voices",assets:{voice:{kind:"audio",local_only:true,sha256:"e".repeat(64)}},
+    steps:[{id:"localize",op:"dub",inputs:{audio:"asset:voice"},params:{to:"de"}},
+      {id:"send",op:"deliver",inputs:{source:"step:localize"},output:"line.mp3"}]});
+  assert.equal(run(["project","voice.json"],undefined,1).error.code,"consent_required");
+  prism("setup","--from",tool("PRISM_TEST_CANDIDATE"));
+  for(const name of ["renderer","image"]) prism("setup","--component",name,"--from",tool("PRISM_TEST_"+name.toUpperCase()));
+  const first=prism("init","--id","launch");
+  const {revision:base}=run(["prism","edit","--base",first.revision,"--edits","-"],[{id:"shape",set:{fill:"#c35442"}}]);
+  assert.notEqual(base,first.revision);
+  const snap=prism("snapshot","poster","--base",base);
+  const source=join(cwd,snap.path);
+  assert.equal(digest(source),snap.sha256);
+  const check=run(["prism","review","check","-"],{base,output:"poster"});
+  assert.equal(check.failures,0);
+  assert.equal(check.creative_review,"unassessed");
+  mkdirSync(join(cwd,"assets"),{recursive:true});
+  copyFileSync(source,join(cwd,proof.assets.source.path));
+  assert.equal(proof.assets.source.sha256,"DIGEST");
+  proof.assets.source.sha256=snap.sha256;
+  file("proof.json",proof);
+  const local=(...args)=>run(["project","proof.json",...args]);
+  const plan=local();
+  assert(plan.local_ready && plan.max_cost_usd===0);
+  const receipt=local("--execute",plan.plan_id,"--max-cost","0");
+  assert(receipt.complete);
+  assert.deepEqual(local("--resume",plan.plan_id,"--max-cost","0").steps,receipt.steps);
+  const output=receipt.steps.find(s=>s.id==="save").artifact;
+  assert.equal(digest(join(cwd,output.path)),snap.sha256);
+  console.log("15 workflows, no-budget and no-consent denials, missing runtime, editable poster, proof and replay passed");
+  if(process.env.PRISM_TEST_OREE) {
+    const sample=tool("PRISM_TEST_OREE");
+    cwd=join(home,"commercial");
+    mkdirSync(join(cwd,"assets"),{recursive:true});
+    const original=JSON.parse(read(join(sample,"inputs/project.json")));
+    for(const asset of original.assets) {
+      assert.match(asset.path,/^assets\/[a-zA-Z0-9._-]+$/);
+      assert.equal(digest(join(sample,asset.path)),asset.sha256);
+      copyFileSync(join(sample,asset.path),join(cwd,asset.path));
+    }
+    const start=run(["prism","init","--document","-"],original);
+    const before=JSON.parse(read(join(cwd,"prism.json")));
+    const next=run(["prism","edit","--base",start.revision,"--edits","-"],changes);
+    const after=JSON.parse(read(join(cwd,"prism.json")));
+    const locked=doc=>doc.scenes.flatMap(s=>s.layers.filter(l=>l.locked));
+    assert.equal(locked(before).length,3);
+    assert.deepEqual(locked(before),locked(after));
+    assert.deepEqual(before.assets,after.assets);
+    const items=[...after.scenes.flatMap(s=>s.layers),...after.tracks];
+    for(const {id,set} of changes) for(const [key,value] of Object.entries(set))
+      assert.deepEqual(items.find(item=>item.id===id)[key],value);
+    const poster=prism("snapshot","poster","--base",next.revision);
+    assert.equal(poster.height,1350);
+    assert.equal(prism("validate").revision,next.revision);
+    assert.equal(prism("restore",start.revision,"--base",next.revision).revision,start.revision);
+    console.log("Product, marks, title, bed and restore passed",next.revision,poster.sha256);
+  }
+} finally { rmSync(home,{recursive:true,force:true}); }

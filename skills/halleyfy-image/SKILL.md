@@ -1,19 +1,17 @@
 ---
 name: halleyfy-image
-description: Use halleyfy for image generation and editing, product photography, campaign stills, icons, thumbnails, mockups and video start frames.
-allowed-tools:
-  - Bash(halleyfy *)
+description: Create new imagery or a generative retouch with Halleyfy, including reference preparation, prompt direction and independent review of the exported still.
 ---
 
 # halleyfy image
 
 `halleyfy image` turns a written brief, plus up to 16 reference images, into finished image files. halleyfy picks the model. Your job is the brief: the clearer it is, the less you pay for retakes.
 
-## Before the first run
+## Choose the local path first
 
-1. `command -v halleyfy`. Missing: if `npx` exists, use `npx -y halleyfy` wherever this skill says `halleyfy`. Otherwise tell the user to install it with `curl -fsSL https://halleyfy.com/install.sh | sh` and stop.
-2. For remote jobs only, check `halleyfy whoami --json`. Not logged in: run `halleyfy login --no-wait --json`, give the user its `verification_url` and `user_code` (the same link signs a new user up), and after they approve run `halleyfy login --wait --json`. Never type a password or ask for a key.
-3. Read `halleyfy image --help` once: every flag, its allowed values and the live prices.
+Check `command -v halleyfy` and `halleyfy capabilities --offline --json` on a compatible build. If the CLI or component is missing, report the platform and approved setup option. Avoid automatic downloads, sign-in or remote fallback. Use existing pixels for crop, grade, masks and typography. On a Prism build check for image.inspect and image.edit. For a registered, editable photo run `halleyfy prism image inspect photo --base REV --json` with its actual revision. Keep locked marks and printed labels above the edited plate. Compare aligned source and output at full size. Return the original, edit recipe and checked derivative.
+
+For authorized remote work only, check `halleyfy whoami --json`. Let the operator complete any needed login. Consult the current command help and live rates. Examples describe inputs. Obtain permission for the transfer, quote, then cap every new billable attempt, including paid inspection.
 
 Don't pass `--local` or `--live` unless the user asks.
 
@@ -24,10 +22,10 @@ Don't pass `--local` or `--live` unless the user asks.
 - Cap each job with `--max-cost` at its approved quote. Include variants, paid reviews and retries in the total. For several deliverables, use the project workflow in the halleyfy overview or sum every quote before starting. Never give each job the entire budget.
 - Keep the job ID and any uploaded file IDs. For an interrupted generation, reuse the same idempotency key and inputs or recover with `halleyfy jobs --json` and `halleyfy job <id> --wait --out ./assets --json`. Check the files before reporting success. Report paths, actual USD and anything you could not verify.
 
-## Every run
+## Quote the requested inputs
 
 ```bash
-halleyfy image "<brief>" --aspect 4:5 --resolution 2K --json --out ./assets
+halleyfy image "<brief>" --aspect 4:5 --resolution 2K --dry-run --json --out ./assets
 ```
 
 - Defaults when you pass nothing: `--aspect 1:1`, `--resolution 1K`, one image, the best-quality model (no `--fast`). Pick the aspect and resolution from the use instead, and say what you picked.
@@ -36,7 +34,7 @@ halleyfy image "<brief>" --aspect 4:5 --resolution 2K --json --out ./assets
 - **The default model gives the best quality.** Use it whenever the result has to be right: finished images, anything production-facing (ads, product pages, social posts, websites, thumbnails, client work), video start frames, and images whose text, product label or face must hold.
 - `--fast`: a quicker model, about two to three times faster, with less detail and less exact text, faces and labels. Use it only when quality isn't needed (rough ideas, mood boards, casual images, proofs of concept) or when the user asks for drafts. Not for production-facing content, and not as an automatic first step: a normal request gets the default model straight away. If the user asked for fast drafts and approves one, make the final without `--fast`.
 - `--image <path|file id|url>`, repeatable up to 16: reference images. With at least one, the run edits instead of drawing from scratch. Each extra reference adds to the price (2-4 cost more per image than one, 5-16 more again), so pass only the ones that matter.
-- `--count 2-4` gives small variations of one brief. For real alternatives, change the brief and run again.
+- `--count 2-4` gives small variations of one brief. For a new alternative, change the brief and obtain a fresh quote and approval.
 - `--transparent`: a PNG with no background, for logos, icons, stickers, cutouts and anything laid over other content. It costs the same. The brief decides whether the cutout is clean. A brief that sets a scene (studio light, a product render, a still life, a surface) gets that scene drawn and then cut out badly, which leaves a cloudy haze that shows on any page that isn't white. So:
   - Describe the object alone, and light it by direction only: "soft light from the upper right".
   - Ask for it "completely visible and generously padded on every side".
@@ -92,10 +90,10 @@ Read every guide that matches the job before you write the brief.
 | Code | Meaning | Do this |
 |---|---|---|
 | 0 | Done | Use `files`. |
-| 1 | Error | Read the message. If it gives a re-run command with `--idempotency-key`, run exactly that: it returns the same job without paying twice. |
+| 1 | Error | Inspect the receipt and job ID before retrying. Reuse an existing idempotency key only for the identical approved intent. |
 | 2 | Over a cost limit | Tell the user the price and the limit. Don't raise `--max-cost` yourself. |
-| 3 | The job failed, nothing was charged | Retry once, rewording the brief if the message points at it. Fails again: tell the user. |
-| 4 | Not enough balance | Stop. Tell the user the balance is too low for this run (the message gives the price and what's available) and that a top-up is needed to go on. Only if they want one: ask how much ($10 to $500, at most $100 a day in a new account's first week), run `halleyfy topup <amount> --json` and give them its `approve_url`. They approve it in their browser: one tap with a saved card, or they pay on Stripe's page. Then run `halleyfy topup --wait --json` (run it again if it times out); `status` `paid` means the money is in, so run again. Never ask for card details. |
+| 3 | Job failed | Check settlement. Requote and obtain approval before a new take. |
+| 4 | Insufficient funds | Report the shortfall. Leave funding to the operator. A deposit cannot authorize a job. |
 
 ## Common mistakes
 
