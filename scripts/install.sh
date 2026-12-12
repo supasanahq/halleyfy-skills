@@ -1,6 +1,6 @@
 #!/bin/sh
 # Installs the halleyfy CLI from npm's registry into ~/.local/bin (or $HALLEYFY_INSTALL_DIR).
-# Usage: sh install.sh [--no-skills] [--version <v>]
+# Usage: sh install.sh [--with-skills | --no-skills] [--version <v>]
 set -eu
 
 fail() {
@@ -8,10 +8,11 @@ fail() {
   exit 1
 }
 
-skills=1
+skills=0
 version=latest
 while [ $# -gt 0 ]; do
   case "$1" in
+    --with-skills) skills=1 ;;
     --no-skills) skills=0 ;;
     --version)
       [ $# -ge 2 ] || fail "--version needs a value."

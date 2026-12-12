@@ -1,5 +1,5 @@
 {
   "name": "halleyfy",
-  "version": "0.1.0",
-  "description": "Make images, videos, voice, sound effects and music from your agent, and let it watch a video or transcribe a recording: product shots, ads, UGC, fashion, social clips, voiceovers, soundtracks, songs, meeting transcripts. halleyfy picks the model; your agent writes the brief."
+  "version": "0.2.0",
+  "description": "Creative tools for agents. Quote a product campaign in USD, cap each job, make images, video and audio, then inspect the files locally."
 }

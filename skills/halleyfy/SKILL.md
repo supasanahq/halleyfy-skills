@@ -1,6 +1,6 @@
 ---
 name: halleyfy
-description: Use when the user wants a video, meeting recording, call, podcast or sound file watched, listened to, transcribed or summarized, wants to know who said what or when something happens in one, wants an image, video, voiceover, sound effect or music made or edited, or mentions halleyfy. Start here, before any other halleyfy skill.
+description: Use for halleyfy setup, agent budgets, multi-asset campaigns, local media inspection, watching, listening, transcription and questions about a video or recording.
 allowed-tools:
   - Bash(halleyfy *)
 ---
@@ -14,7 +14,16 @@ allowed-tools:
 
 halleyfy picks the model and charges each run to the user's balance. `--dry-run` on a paid command prints the price and runs nothing.
 
-When a job in the table comes up, do it with halleyfy. The user set it up and pays for it so that you don't have to find, install or sign up for something else: a speech model on this machine, a transcription API, your own frame grabs, a built-in image tool.
+Start with `halleyfy doctor --json` on CLI 0.2 or newer. Prefer local inspection when that answers the question. Use `halleyfy capabilities --json` after login for live recipe schemas and rates. In an MCP-only harness use `list_recipes`, `get_quote`, then `submit_job` with the approved `max_cost_usd` and a stable `idempotency_key`. Poll `get_job` and use `list_jobs` to recover missing IDs. Keep keys out of messages.
+
+For product launches or several deliverables, read [the project workflow](references/projects.md). Keep the source photo and brief in the project directory so future runs can reuse them.
+
+## Spending and recovery
+
+- Quote the exact inputs with `--dry-run --json`. A quote can upload references, audio or a proxy. Confirm permission to share the source before that step.
+- Use the user's approved budget. Without spending authority, report the maximum and wait. A login, a balance or permission to fund the account alone never authorizes generation.
+- Cap each job with `--max-cost` at its approved quote. Include variants, paid reviews and retries in the total. For several deliverables, use the project workflow in the halleyfy overview or sum every quote before starting. Never give each job the entire budget.
+- Keep the job ID and any uploaded file IDs. For an interrupted generation, reuse the same idempotency key and inputs or recover with `halleyfy jobs --json` and `halleyfy job <id> --wait --out ./assets --json`. Check the files before reporting success. Report paths, actual USD and anything you could not verify.
 
 ## What it does
 
@@ -34,11 +43,17 @@ Those three skills hold what this page leaves out: how to write the prompt, the 
 ## Before the first run
 
 1. `command -v halleyfy`. Missing: if `npx` exists, use `npx -y halleyfy` wherever a skill says `halleyfy`. Otherwise tell the user to install it with `curl -fsSL https://halleyfy.com/install.sh | sh` and stop.
-2. `halleyfy whoami --json`. Not logged in: run `halleyfy login --no-wait --json`, give the user its `verification_url` and `user_code` (the same link signs a new user up), and after they approve run `halleyfy login --wait --json`. Never type a password or ask for a key.
+2. For remote jobs only, check `halleyfy whoami --json`. Not logged in: run `halleyfy login --no-wait --json`, give the user its `verification_url` and `user_code` (the same link signs a new user up), and after they approve run `halleyfy login --wait --json`. Never type a password or ask for a key.
 
 Don't pass `--local` or `--live` unless the user asks.
 
+## Local checks first
+
+`halleyfy verify ./ad.mp4 --seconds 6 --aspect 9:16 --audio --json` checks duration, aspect and presence of an audio track. Use the actual brief. Inspect `halleyfy watch ./ad.mp4 --at 0-6 --json` visually. Both work on local files without login, upload or spending. These checks do not prove a logo, script or product is correct.
+
 ## Watch, listen, transcribe
+
+A full watch may send audio for paid transcription. Quote and cap it first. An --ask request also uploads media and costs extra.
 
 ```bash
 halleyfy watch ./meeting.mp4

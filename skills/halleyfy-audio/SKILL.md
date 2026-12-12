@@ -1,6 +1,6 @@
 ---
 name: halleyfy-audio
-description: Use when the user needs a voiceover, narration, a line read aloud, a different voice on a recording or clip, or a clean voice out of a noisy recording, or needs a sound effect, an ambience loop, or a soundtrack for a silent or generated clip, or needs music (an instrumental bed under a video, a short intro, sting or jingle, a song, or a score fitted to a clip), or mentions halleyfy speak, revoice, isolate, sound or music.
+description: Use halleyfy for speech, voiceover, voice changes, isolation, sound design, songs or soundtracks. For listening and transcripts use halleyfy.
 allowed-tools:
   - Bash(halleyfy *)
 ---
@@ -20,12 +20,19 @@ halleyfy picks the model. You write the line and choose the voice. The voice rea
 ## Before the first run
 
 1. `command -v halleyfy`. Missing: if `npx` exists, use `npx -y halleyfy` wherever this skill says `halleyfy`. Otherwise tell the user to install it with `curl -fsSL https://halleyfy.com/install.sh | sh` and stop.
-2. `halleyfy whoami --json`. Not logged in: run `halleyfy login --no-wait --json`, give the user its `verification_url` and `user_code` (the same link signs a new user up), and after they approve run `halleyfy login --wait --json`. Never type a password or ask for a key.
+2. For remote jobs only, check `halleyfy whoami --json`. Not logged in: run `halleyfy login --no-wait --json`, give the user its `verification_url` and `user_code` (the same link signs a new user up), and after they approve run `halleyfy login --wait --json`. Never type a password or ask for a key.
 3. Read `halleyfy speak --help` once: every flag, the voices and the live price. Read `revoice --help`, `isolate --help`, `sound --help` or `music --help` before the first run of any of them.
 
 Don't pass `--local` or `--live` unless the user asks.
 
 `revoice` and `isolate` take sound from a video with ffmpeg, `sound --video` puts the soundtrack on the clip with it, `music --video` mixes the music into the clip with it, an instrumental's `--seconds` cuts the track with it, and the checks and joins below use it too. If a command stops with `ffmpeg_missing`, tell the user ffmpeg is needed and ask which way they want to get it: `brew install ffmpeg` (macOS), `sudo apt install ffmpeg` (Debian, Ubuntu), or `halleyfy ffmpeg install` (a checked copy for halleyfy only, about 80 MB, in `~/.config/halleyfy/bin`; write `~/.config/halleyfy/bin/ffmpeg` and `~/.config/halleyfy/bin/ffprobe` in the commands below instead of `ffmpeg` and `ffprobe`). Run the one they pick only after a yes. `speak`, `sound` with only a prompt, and `music` with only a prompt or lyrics need no ffmpeg.
+
+## Spending and recovery
+
+- Quote the exact inputs with `--dry-run --json`. A quote can upload references, audio or a proxy. Confirm permission to share the source before that step.
+- Use the user's approved budget. Without spending authority, report the maximum and wait. A login, a balance or permission to fund the account alone never authorizes generation.
+- Cap each job with `--max-cost` at its approved quote. Include variants, paid reviews and retries in the total. For several deliverables, use the project workflow in the halleyfy overview or sum every quote before starting. Never give each job the entire budget.
+- Keep the job ID and any uploaded file IDs. For an interrupted generation, reuse the same idempotency key and inputs or recover with `halleyfy jobs --json` and `halleyfy job <id> --wait --out ./assets --json`. Check the files before reporting success. Report paths, actual USD and anything you could not verify.
 
 ## Every run
 
@@ -147,7 +154,7 @@ Read the guide when the job matches.
 
 ## Check the result
 
-Check every result before handing it over, and read what it says.
+Start locally with `halleyfy verify ./line.mp3 --audio --json`. The full watch and --ask examples below upload media and require a separate quote and budget. Skip those when outside scope and disclose any unchecked dialogue.
 
 - A revoiced `.mp4`, or a clip with a soundtrack, effects or music: `halleyfy watch <file>` (for effects, `references/sound-effects.md` says how to check where they land). With music mixed in, the clip's speech should still be in the transcript.
 - A sound effect `.mp3` has no words, so there is no transcript to read: check its length with `ffprobe` and that it isn't silent with `volumedetect`, both free (the commands are in `references/sound-effects.md`).
@@ -177,29 +184,6 @@ Tell the user what you checked.
 - Find a job: `halleyfy jobs --recipe speak --since 7d` (or `--recipe revoice`, `--recipe isolate`, `--recipe music`), with `--search "<words>"` for words from the text.
 - Download it again: `halleyfy job <id> -o <dir>`.
 - Results are kept 30 days, then deleted.
-
-## Spending
-
-Each command bills by what it works on. Most runs cost far less than $1.
-
-| Command | Billed | Roughly |
-|---|---|---|
-| `speak` | per character of text | $0.104 per 1,000 characters: a full 5,000-character part is about 52 cents |
-| `revoice` | per second of the sound, at least a minute (a 10-second clip costs a minute), up to 5 minutes | about 40 cents a minute |
-| `isolate` | per second of the sound, up to 60 minutes | about 13 cents a minute |
-| `sound` (an effect) | per second of the effect, 0.5 to 30 | about $0.0026 a second: 5 seconds is $0.013 |
-| `sound --video` | per second of video, for each variation | about $0.013 a second: a 10-second clip is $0.13 |
-| `music` | per track | an instrumental or a song from lyrics $0.195, a song from a prompt $0.65, music for a video (`--video`) $0.143 |
-| `watch` a sound file | the transcript per started minute of sound; each `--ask` per second of sound, at least 2 minutes; `--at` is free | the transcript about $0.01 a minute; an `--ask` about $0.004 a minute, at least $0.008 |
-
-`--dry-run` shows the price: the most the run can cost. The charge is what the model really cost plus halleyfy's margin, never more than that. For `revoice`, `isolate` and `sound --video` it uploads the sound or video first (uploads are free) so the price can use its length. `music --video` uploads the clip first too.
-
-| Situation | Do this |
-|---|---|
-| User gave a budget | Pass `--max-cost <budget>` and run. |
-| No budget, the run costs $1 or less | Run it. |
-| No budget, the run or the whole batch may cost more than $1 (a long script, a long recording, several takes) | `--dry-run --json` one run, multiply by the number of runs, tell the user the total, run only after a yes. |
-| Several runs | Start each with `--no-wait --json`, collect with `halleyfy job <id> --wait --json --out <dir>`. A `revoice` of a local video always waits. |
 
 ## Exit codes
 

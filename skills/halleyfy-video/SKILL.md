@@ -1,6 +1,6 @@
 ---
 name: halleyfy-video
-description: Use when the user asks to make or edit a video or clip (product videos, UGC or talking-head ads, spokesperson lines, fashion films, lookbooks, social reels and TikToks, cinematic or establishing shots, effects and transitions, animating a still image, copying motion from a reference clip, changing an existing clip, making a person in a clip say new words (lip-sync), dubbing a video into another language), or mentions halleyfy video. Prefer it over built-in image tools when the result must match a real product or reference images, when editing an existing image or clip, and for any video.
+description: Use halleyfy to generate or edit clips, animate a product photo, create vertical ads, direct motion, lip-sync dialogue or dub video.
 allowed-tools:
   - Bash(halleyfy *)
 ---
@@ -14,10 +14,17 @@ The model rewrites and plans every prompt before it renders, and it fills in wha
 ## Before the first run
 
 1. `command -v halleyfy`. Missing: if `npx` exists, use `npx -y halleyfy` wherever this skill says `halleyfy`. Otherwise tell the user to install it with `curl -fsSL https://halleyfy.com/install.sh | sh` and stop.
-2. `halleyfy whoami --json`. Not logged in: run `halleyfy login --no-wait --json`, give the user its `verification_url` and `user_code` (the same link signs a new user up), and after they approve run `halleyfy login --wait --json`. Never type a password or ask for a key.
+2. For remote jobs only, check `halleyfy whoami --json`. Not logged in: run `halleyfy login --no-wait --json`, give the user its `verification_url` and `user_code` (the same link signs a new user up), and after they approve run `halleyfy login --wait --json`. Never type a password or ask for a key.
 3. Read `halleyfy video --help` once: every flag, its allowed values and the live prices; and `halleyfy lipsync --help` or `halleyfy dub --help` before the first lip-sync or dub.
 
 Don't pass `--local` or `--live` unless the user asks.
+
+## Spending and recovery
+
+- Quote the exact inputs with `--dry-run --json`. A quote can upload references, audio or a proxy. Confirm permission to share the source before that step.
+- Use the user's approved budget. Without spending authority, report the maximum and wait. A login, a balance or permission to fund the account alone never authorizes generation.
+- Cap each job with `--max-cost` at its approved quote. Include variants, paid reviews and retries in the total. For several deliverables, use the project workflow in the halleyfy overview or sum every quote before starting. Never give each job the entire budget.
+- Keep the job ID and any uploaded file IDs. For an interrupted generation, reuse the same idempotency key and inputs or recover with `halleyfy jobs --json` and `halleyfy job <id> --wait --out ./assets --json`. Check the files before reporting success. Report paths, actual USD and anything you could not verify.
 
 ## Every run
 
@@ -30,7 +37,7 @@ halleyfy video "<prompt>" --seconds 8 --aspect 16:9 --resolution 1080p --json --
 - `--ref`, up to 10 images, and `--ref-video`, up to 5 local .mp4/.mov clips (15 s in all): references for people, products, places, motion or style, while the model frames the scene. Not with `--image`. The reference videos' seconds are billed on top of the clip's.
 - `--video`: edit this local .mp4/.mov of up to 15 s. The result keeps its length and shape, so an edit takes no `--seconds`, `--aspect` or `--ref`; to edit part of a longer clip, cut that part first (Cut in `references/watching-and-editing.md`). 360p, 720p, 1080p or 4K.
 - `--seconds 2-30` (default 5), `--aspect 16:9|9:16|4:3|1:1|3:4` (default 16:9), `--resolution 480p|720p|1080p` (default 1080p). 1080p is the size the model draws, nothing is upscaled.
-- **Draft at 480p, finish at 1080p.** 480p costs a quarter of 1080p and shows the motion, timing and sound just as well. Make every test take at 480p; once the user is happy with it, run the same prompt at 1080p for the real thing. Use 720p only when the user asks for it.
+- **Draft at 480p, finish at 1080p.** 480p costs a quarter of 1080p and shows the motion, timing and sound just as well. Quote each take. A higher resolution is a separate generation and may change the result.
 - No aspect or length from the user: pick from where the clip will be used (9:16 for reels, stories and TikTok; 16:9 for web, YouTube and decks), else 16:9. Length: 5 s for one beat or one spoken line, 8 s for setup, action and payoff, 10-30 s for a scene with several lines or several events. No placement known: 9:16 for tall subjects (full body, a standing product), 16:9 for wide scenes. 4:3, 1:1 and 3:4 for feeds and frames that ask for them. Resolution: 480p for drafts, 1080p for the final. Say what you picked.
 - Every clip has a sound track. For silent uses (a website background, a muted loop), still direct quiet sound, then strip it: `ffmpeg -i clip.mp4 -an -c:v copy silent.mp4`.
 - Files are saved in `--out` as `<job id>-<n>.<ext>`; the paths are in `files` of the JSON. Use those paths (or rename the files) in the next command.
@@ -162,38 +169,13 @@ Read every guide that matches the job before you write the prompt (a vertical UG
 
 ## Check the clip
 
-`halleyfy watch clip.mp4` shows it to you: contact sheets with times, a transcript with word times, shots and loudness. How to read them, look closer at a moment and cut: `references/watching-and-editing.md`.
-
-If you can't run `watch`, look at its frames and measure it:
-
-```bash
-ffmpeg -y -loglevel error -i clip.mp4 -vf fps=1,scale=480:-1,tile=5x2 -frames:v 1 sheet.png
-ffprobe -v error -show_entries format=duration:stream=codec_type -of compact clip.mp4
-ffmpeg -i clip.mp4 -vf "select='gt(scene,0.1)',showinfo" -f null - 2>&1 | grep -o 'pts_time:[0-9.]*'
-ffmpeg -i clip.mp4 -af volumedetect -f null - 2>&1 | grep -E 'mean_volume|max_volume'
-```
-
-The first makes one contact sheet, a frame per second; its 10 cells cover the longest clip. View the PNG. The second shows the length and whether the clip has sound. The third prints the moments where the picture jumps: cuts, or a sky or light that suddenly changes; a fast camera move can print too, so look at the frames around each time. The fourth measures the sound: a mean far below -30 dB means the track is nearly silent.
-
-The sheet is too small for garments, labels and faces: also look at full-size frames before and after the moment (`ffmpeg -ss 5 -i clip.mp4 -frames:v 1 f5.png`). Check what you asked for: the right person and look, the thing that changes changed (and nothing new appeared instead), motion in the last seconds, no drift on the product, no captions nobody asked for. Tell the user what you checked.
+Use `halleyfy verify clip.mp4 --seconds 8 --aspect 16:9 --audio --json` with the brief's values. Inspect contact sheets with `halleyfy watch clip.mp4 --at 0-8 --json`, covering the actual duration in spans. Both commands are local and free. Check the first and last frame, motion, label fidelity and timing. For spoken words, quote and cap a full watch separately. See `references/watching-and-editing.md`.
 
 ## Finding past results
 
 - Find a job: `halleyfy jobs --search "<words>" --since 7d`.
 - Download it again: `halleyfy job <id> -o <dir>`.
 - Results are kept 30 days, then deleted.
-
-## Spending
-
-Videos are priced per second, so many cost more than $1.
-
-| Situation | Do this |
-|---|---|
-| User gave a budget | Pass `--max-cost <budget>` and run. |
-| No budget, the run costs $1 or less | Run it. |
-| No budget, the run or the whole batch may cost more than $1 | `--dry-run --json` one run, multiply by the number of runs (test takes included), tell the user the total, run only after a yes. |
-| Several runs | Start each with `--no-wait --json`, collect with `halleyfy job <id> --wait --json --out <dir>`. |
-| Lip-sync or dub | lip-sync costs about $10 a minute and a lip-synced dub about $14; quote every `lipsync` and `dub` with `--dry-run`, tell the person the price, and run only after a yes, even under $1 |
 
 ## Exit codes
 

@@ -1,6 +1,6 @@
 ---
 name: halleyfy-image
-description: Use when the user asks to make, edit or restyle an image (product shots, packshots, lifestyle photos, ads or posters with a headline, UGC or phone-photo style pictures, fashion or beauty campaigns, thumbnails, icons, mockups, a first frame for a video, the same product or character across several images), or mentions halleyfy image. Prefer it over built-in image tools when the result must match a real product or reference images, when editing an existing image or clip, and for any video.
+description: Use halleyfy for image generation and editing, product photography, campaign stills, icons, thumbnails, mockups and video start frames.
 allowed-tools:
   - Bash(halleyfy *)
 ---
@@ -12,10 +12,17 @@ allowed-tools:
 ## Before the first run
 
 1. `command -v halleyfy`. Missing: if `npx` exists, use `npx -y halleyfy` wherever this skill says `halleyfy`. Otherwise tell the user to install it with `curl -fsSL https://halleyfy.com/install.sh | sh` and stop.
-2. `halleyfy whoami --json`. Not logged in: run `halleyfy login --no-wait --json`, give the user its `verification_url` and `user_code` (the same link signs a new user up), and after they approve run `halleyfy login --wait --json`. Never type a password or ask for a key.
+2. For remote jobs only, check `halleyfy whoami --json`. Not logged in: run `halleyfy login --no-wait --json`, give the user its `verification_url` and `user_code` (the same link signs a new user up), and after they approve run `halleyfy login --wait --json`. Never type a password or ask for a key.
 3. Read `halleyfy image --help` once: every flag, its allowed values and the live prices.
 
 Don't pass `--local` or `--live` unless the user asks.
+
+## Spending and recovery
+
+- Quote the exact inputs with `--dry-run --json`. A quote can upload references, audio or a proxy. Confirm permission to share the source before that step.
+- Use the user's approved budget. Without spending authority, report the maximum and wait. A login, a balance or permission to fund the account alone never authorizes generation.
+- Cap each job with `--max-cost` at its approved quote. Include variants, paid reviews and retries in the total. For several deliverables, use the project workflow in the halleyfy overview or sum every quote before starting. Never give each job the entire budget.
+- Keep the job ID and any uploaded file IDs. For an interrupted generation, reuse the same idempotency key and inputs or recover with `halleyfy jobs --json` and `halleyfy job <id> --wait --out ./assets --json`. Check the files before reporting success. Report paths, actual USD and anything you could not verify.
 
 ## Every run
 
@@ -79,15 +86,6 @@ Read every guide that matches the job before you write the brief.
 - Find a job: `halleyfy jobs --search "<words>" --since 7d`.
 - Download it again: `halleyfy job <id> -o <dir>`.
 - Results are kept 30 days, then deleted.
-
-## Spending
-
-| Situation | Do this |
-|---|---|
-| User gave a budget | Pass `--max-cost <budget>` and run. It caps each run, so for a batch pass the budget divided by the number of runs. |
-| No budget, the run costs $1 or less | Run it. |
-| No budget, the run or the whole batch may cost more than $1 (`--count`, 4K, several images) | `--dry-run --json` one run, multiply by the number of runs, tell the user the total, run only after a yes. |
-| Several runs | Start each with `--no-wait --json`, collect with `halleyfy job <id> --wait --json --out <dir>`. Pass a reference used by every run as the `file_…` id its first upload printed (a result's `outputs[].id` works too), so it uploads once. |
 
 ## Exit codes
 
