@@ -119,6 +119,11 @@ try {
       const film=prism("render","animatic","--base",init.revision);
       assert.equal(film.frames,144);
       assert.equal(film.sha256,digest(join(cwd,film.path)));
+      const evidence=run(["prism","review","film","-"],{base:init.revision,output:"animatic",sha256:film.sha256});
+      assert.equal(evidence.film.frames,144);
+      assert.deepEqual(evidence.shots.map(s=>s.id),brief.shots.map(s=>s.id));
+      assert.equal(evidence.film.audio.samples,288000);
+      assert.equal(evidence.creative_review,"unassessed");
     }
   }
   console.log("Six editable studies, source ledgers, cues and overwrite refusals passed");
