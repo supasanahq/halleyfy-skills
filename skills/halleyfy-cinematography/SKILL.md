@@ -19,6 +19,8 @@ Use the [editable camera studies](assets/rigs.json) as camera objects for compat
 
 Render low-sample endpoints, quarter points and contact frames before a full take. Watch at normal speed to catch a pause, roll or focus hunt. Inspect motion blur and silhouettes at the narrowest crop. If framing fails, adjust the camera or blocking before spending on detail.
 
+For a 3D request on a compatible build, [render a scene from the harness](references/render.md). Start from the built-in example or customize the [original mechanical rotor](scripts/rotor.mjs) under the [MIT license](assets/LICENSE). Inspect the framing before requesting every frame.
+
 ## Protect the result
 
 Check actual tools and model inputs. A camera description in a Director board is a production note. Only use a compatible renderer or guidance route. Preserve the scene, camera samples and exact product layers. Compare the projected position of three landmarks at the start, turn and end of any generated take. Reject drifting labels or changing geometry. Fix the background separately where possible. Record the selected take, reason and remaining defects.

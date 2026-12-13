@@ -35,7 +35,7 @@ Local MCP equivalents for plan and initialization are `prism_direct` with `{brie
 
 ## Choose a technique per shot
 
-Keep exact labels, type and real UI as separate authoritative layers. Use editable 3D for camera paths, occlusion and physical interactions. Use procedural graphics for rules or data. For generated environments or image-to-3D, check actual model inputs and rights, then test one low-cost move before committing. Compare silhouettes, identity, depth order and camera trajectory against the approved preview. A method label never runs a service.
+Keep exact labels, type and real UI as separate authoritative layers. Use editable 3D for camera paths, occlusion and physical interactions. Use procedural graphics for rules or data. For generated environments or image-to-3D, check actual model inputs and rights, then test one low-cost move before committing. Compare silhouettes, identity, depth order and camera trajectory against the approved preview. A method label never runs a service. On builds with contract.protocols.blender version 1, use prism_blender to plan a 3D shot, render the reviewed plan locally and bind its returned asset to the board. The cinematography guide includes the complete procedure. Replan the cut after replacing a proxy.
 
 Estimate attempts and contingency in USD. Require permission for each transfer scope, including quotes that upload, plus a current quote, an authorized total and enforceable per-job limit before paid work. Reserve outstanding jobs against the total. Recover an uncertain job by ID before retrying. Never switch from local to paid execution silently.
 

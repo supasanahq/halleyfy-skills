@@ -71,11 +71,16 @@ try {
   const selected=["--harness","codex","--skill","halleyfy-director","--skill","halleyfy-cinematography"];
   await cli("skills","install",...selected);
   for(const name of ["halleyfy-director/scripts/board.mjs","halleyfy-director/assets/LICENSE",
-    "halleyfy-director/references/library.md","halleyfy-cinematography/assets/rigs.json"]) {
+    "halleyfy-director/references/library.md","halleyfy-cinematography/assets/rigs.json","halleyfy-cinematography/scripts/rotor.mjs"]) {
     assert.deepEqual(readFileSync(join(agents,name)),readFileSync(join("skills",name)));
   }
   execFileSync(process.execPath,[join(agents,"halleyfy-director/scripts/board.mjs"),"product","study"],{env,cwd:home});
   assert.equal(JSON.parse(readFileSync(join(home,"study/direction.json"))).project,"product");
+  const study=execFileSync(process.execPath,[join(agents,"halleyfy-cinematography/scripts/rotor.mjs"),"--preview"],{env,cwd:home});
+  const board=JSON.parse(execFileSync(launcher,["prism","blender","plan","-","--json"],{env,cwd:home,input:study}));
+  assert.deepEqual(board.frames,[0,15,30,45,59]);
+  assert.equal(board.cost_usd,0);
+  assert.equal(board.uploads,false);
   assert.equal((await cli("skills","remove",...selected)).removed.length,2);
   assert.deepEqual(readdirSync(agents),["keep.txt"]);
   assert.equal(requests,8);
