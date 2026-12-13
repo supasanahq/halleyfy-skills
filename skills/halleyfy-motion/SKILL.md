@@ -26,3 +26,12 @@ For example, on a 60-frame unlocked video layer starting at zero, use a short pu
 ```
 
 A curve replaces one whole channel. Retain any approved keys in that channel. A picture fade replaces the opacity curve. Inspect the proposal's edits, impacts and candidate revision. Submit the same request with `--apply PLAN_ID` for authorized changes. The local MCP equivalent is prism_timeline with request, then request and apply. Verify the resulting revision, play the affected intervals with handles and check untouched regions before accepting. A valid document alone cannot prove source duration, readability or sound quality.
+
+## Build a procedural shot
+
+When `halleyfy prism capabilities --json` exposes contract.protocols.graphics version 1, use contract.graphics.example for the Three.js cable rig or contract.graphics.shader for the animated WebGPU wave. Set width, height, fps and frames to the cut. Derive camera motion and shader uniforms from frame. Choose a poster index for a low-cost still. Keep brand text, real product recordings and sound on separate timeline layers.
+
+1. Inspect `halleyfy prism graphics setup --dry-run --json`. With installation permission, use `halleyfy prism graphics setup --json` for the optional local Docker worker. Never import project source into the agent process.
+2. Pipe the entire request object to `halleyfy prism graphics plan - --json`. Check the program, installed image, bounds and plan_id. The operation only describes the work. Obtain explicit permission to execute this code in the local container.
+3. With that permission, send the same request to `halleyfy prism graphics render - --allow-code PLAN_ID --json`. Local MCP uses prism_graphics with request. Execution also needs the host's session grant and a matching execute value. Changes to source, settings or image require a new plan and permission.
+4. Inspect the still. Remove poster for a silent MP4, plan again and obtain permission for the new render. Check the first and last frames, texture stability, overlaps and action at full speed. Keep the editable request and receipt, then insert the returned local-only asset into the timeline. Never substitute a remote backend on failure.
