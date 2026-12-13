@@ -33,3 +33,7 @@ Keep work local unless upload permission is explicit. Require a current quote, a
 If contract.protocols.mesh is 1, use `halleyfy prism blender mesh - --json` or local prism_mesh with a request. Supply version 1, a unique lowercase object id, source with a simple assets/ PNG path and its sha256, detail from 8 to 64, mode and channel. Use the renderer's verified media tools.
 
 For a turned product choose lathe with alpha on an upright transparent cutout, or luma on a white profile against black. Remove perspective, shadows and any detached elements first. The method revolves the full width of each occupied row. Never present the result as a reconstruction of unknown surfaces. For terrain or embossing choose relief with a bright-is-high luma height map. Preserve source permissions and the geometry digest. Add the returned object to scene.objects. Check scale, first contact, side view and label drift before final rendering. Keep exact type and logos separate.
+
+## Guide and check a generated take
+
+Use the [guided shot workflow](references/guidance.md) for a moving render, endpoint pair or precise edit. Prepare the picture offline, inspect it and obtain upload permission before a quote using media. Compare the result to the original at matching timestamps. Track distinct foreground and background landmarks separately. Preserve locked product layers and reject altered marks or invented obstructions.

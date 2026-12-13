@@ -210,3 +210,7 @@ If `watch` can't run, don't skip the check without a word:
 - Length, aspect or resolution written in the prompt instead of the flags.
 - An end frame generated separately instead of edited from the start frame.
 - Starting a vertical video from a 16:9 image, or the reverse: it gets cropped.
+
+## Use a Prism render
+
+When contract.protocols.guide is available, prepare a Blender or procedural MP4 with `halleyfy prism guide - --json` before upload. The command rebuilds streaming movie headers, strips audio and verifies every picture. Keep the original soundtrack separately. The halleyfy-cinematography skill covers motion, edit, endpoint preparation and local trajectory checks. Permission to render locally never authorizes transfer. Quote only authorized inputs and cap the job at the approved price.
