@@ -11,11 +11,11 @@ Try this brief with an approved product photo and an installed local renderer.
 | Environment | Available path |
 | --- | --- |
 | CLI 0.2 | Use `halleyfy doctor --json`, local `verify` and frame sampling with `watch --at`. The unversioned project planner requests remote quotes. |
-| Prism candidate | Check `halleyfy capabilities --offline --json`. Use the reported local operations and compatible components. The tested render candidate uses macOS arm64, Node 24, a verified browser and media tools. Installation is separate. |
+| Prism 0.1 with CLI 0.4 | Run `halleyfy capabilities --offline --json`. Portable project setup needs no downloads. macOS, glibc Linux and Windows have native media kits. Docker runs rendering in a networkless Linux container. |
 | Generic shell agent | Load the [overview](skills/halleyfy/SKILL.md) and selected guides, then use the same CLI and JSON results. |
 | No CLI or missing operation | Return an edit plan, setup requirements and outstanding approvals. Preserve the source. Never download a tool in response to a creative brief alone. |
 
-Prism and campaign v2 instructions here describe a local candidate. Confirm support before use. A quote cannot enable disabled execution. [Try both example briefs](skills/halleyfy/references/projects.md). Local editing needs no account. Remote generation or inspection requires permission to transmit the inputs, a quote and an approved cap. Only an operator may fund the account.
+Confirm support before use. A quote cannot enable disabled execution. [Try both example briefs](skills/halleyfy/references/projects.md). Local editing needs no account. Remote generation or inspection requires permission to transmit the inputs, a quote and an approved cap. Only an operator may fund the account.
 
 ## Choose one installation method
 

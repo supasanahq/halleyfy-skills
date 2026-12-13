@@ -17,6 +17,14 @@ Save the new revision as EDITED. Run `halleyfy prism snapshot poster --base "$ED
 
 For a real campaign, [revise the approved layers](references/revision.md). On transfer, run `halleyfy prism export --base "$EDITED" --json` only with redistribution rights. Include separately permitted brief, brand lock, checks, frame notes, unresolved decisions and receipt. Confirm the recipient can validate the exported folder and match its revision before editing. Never copy account configuration or temporary review links.
 
+## Choose the execution environment
+
+On CLI 0.4 and later, run `halleyfy prism setup --dry-run --json` to see the platform, external sources and disk requirements. For project-only work use `halleyfy prism setup --component runtime` after approval. It installs the bundled protocol without downloads. For native media on macOS, Windows x64 or glibc Linux, use `halleyfy prism setup` with permission. Check the installed operations before relying on them. Never download mask weights on your own.
+
+If the host lacks native media libraries, offer `halleyfy prism setup --docker`. It builds a Linux image using Docker and requires network access at setup time. Pass `--docker` explicitly to `snapshot` or `render`. Keep source media local. Never escalate a failed render to a paid service.
+
+For an explicitly requested hosted PNG or MP4, get permission to send output metadata, then add `--hosted --dry-run` to the snapshot or render command without progress flags. Confirm the recipient, revision, full asset list and USD price. Only submit after approval of the upload and spend, using `--hosted --approve DIGEST --max-cost USD`. A disabled service, restricted asset or changed quote means stop. Keep the resulting job ID to recover without duplicate spend.
+
 ## Operating limits
 
 Use `halleyfy capabilities --offline --json` on a compatible build. Check the actual installed operations. If a capability is missing, report its setup requirements and continue with supported local work. Install only with permission. Respect rights and locked sources. Get permission before uploading, including during a quote. Require an exact quote, approved total and per-job USD cap for any paid step. Recover an uncertain job by ID before attempting new work. Keep the revision, checks and receipt with the deliverables.

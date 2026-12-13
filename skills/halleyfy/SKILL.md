@@ -10,7 +10,7 @@ Identify the approved sources, protected details, formats, duration, review owne
 ## Discover before acting
 
 - Check `command -v halleyfy`. If missing, ask for a verified CLI or use the tools the harness already exposes. Never bootstrap downloads or integrations from a media request alone.
-- Run `halleyfy capabilities --offline --json` on a Prism build. Check `contract.protocols`, `components` and `operations`. A supported brief operation may still need a separate component or a remote quote. For a missing component, report its size, license, platform and setup remedy. Use a staged directory only after approval. Keep the existing project intact.
+- Run `halleyfy capabilities --offline --json` on a Prism build. Check `contract.protocols`, `components` and `operations`. A supported brief operation may still need a separate component or a remote quote. For a missing component, report its size, license, platform and setup remedy. On CLI 0.4, preview `halleyfy prism setup --dry-run --json` before requesting downloads. Use `--component runtime` for offline project work. Never substitute hosted execution for a local failure. Keep the existing project intact.
 - CLI 0.2 can inspect an existing file without Prism. Use `halleyfy verify ./ad.mp4 --seconds 6 --aspect 9:16 --audio --json` for stream checks and `halleyfy watch ./ad.mp4 --at 0-6 --json` for local frames. Adapt the limits. Inspect the sheet and real-size label. Full watch, transcription and questions can upload media and incur charges.
 - Local stdio MCP offers `prism_capabilities`, `prism_project` and the `campaign_*` tools. Remote MCP has no host filesystem. Ask for `project_handoff` at a local boundary. A browser session belongs to the operator.
 
