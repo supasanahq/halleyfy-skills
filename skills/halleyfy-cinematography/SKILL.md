@@ -37,3 +37,7 @@ For a turned product choose lathe with alpha on an upright transparent cutout, o
 ## Guide and check a generated take
 
 Use the [guided shot workflow](references/guidance.md) for a moving render, endpoint pair or precise edit. Prepare the picture offline, inspect it and obtain upload permission before a quote using media. Compare the result to the original at matching timestamps. Track distinct foreground and background landmarks separately. Preserve locked product layers and reject altered marks or invented obstructions.
+
+## Check local capacity
+
+When contract.protocols.compute is 1, use `halleyfy prism compute --json` or prism_compute with no arguments before a costly local render. Check the selected image, engine, reasons, memory and CPU allocation. A missing image or inaccessible engine needs local setup or recovery. On ARM, verify x64 emulation with one preview frame. Maximum slots are theoretical ceilings for one worker type on an otherwise empty engine. Never add them together or assume they are free. Start with a single batch and reuse its receipt. A software WebGPU adapter is not proof of GPU acceleration. Local limitations never authorize a remote job.
