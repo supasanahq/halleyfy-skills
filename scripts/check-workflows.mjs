@@ -15,6 +15,7 @@ assert.equal(catalog.length,15);
 for(const name of catalog) {
   const root=realpathSync(join("skills",name));
   const body=read(join(root,"SKILL.md"));
+  assert.doesNotMatch(body, /(?:needs? a yes|ask|approval required) only (?:when|if|above|over)[^\n]*\$\d/i, name);
   assert.equal(/^name: (.*)$/m.exec(body)?.[1],name);
   for(const [,ref] of body.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
     if(!/^https?:/.test(ref)) assert(realpathSync(resolve(root,ref)).startsWith(root+sep),ref);
