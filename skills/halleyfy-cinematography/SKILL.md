@@ -27,3 +27,9 @@ For a 3D request on a compatible build, [render a scene from the harness](refere
 Check actual tools and model inputs. A camera description in a Director board is a production note. Only use a compatible renderer or guidance route. Preserve the scene, camera samples and exact product layers. Compare the projected position of three landmarks at the start, turn and end of any generated take. Reject drifting labels or changing geometry. Fix the background separately where possible. Record the selected take, reason and remaining defects.
 
 Keep work local unless upload permission is explicit. Require a current quote, approved USD budget and enforced job cap before a paid render. Preserve rights and locked sources. Never install or pay as a fallback for missing tools.
+
+## Turn approved artwork into a model
+
+If contract.protocols.mesh is 1, use `halleyfy prism blender mesh - --json` or local prism_mesh with a request. Supply version 1, a unique lowercase object id, source with a simple assets/ PNG path and its sha256, detail from 8 to 64, mode and channel. Use the renderer's verified media tools.
+
+For a turned product choose lathe with alpha on an upright transparent cutout, or luma on a white profile against black. Remove perspective, shadows and any detached elements first. The method revolves the full width of each occupied row. Never present the result as a reconstruction of unknown surfaces. For terrain or embossing choose relief with a bright-is-high luma height map. Preserve source permissions and the geometry digest. Add the returned object to scene.objects. Check scale, first contact, side view and label drift before final rendering. Keep exact type and logos separate.
