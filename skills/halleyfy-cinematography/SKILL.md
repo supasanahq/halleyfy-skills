@@ -41,3 +41,7 @@ Use the [guided shot workflow](references/guidance.md) for a moving render, endp
 ## Check local capacity
 
 When contract.protocols.compute is 1, use `halleyfy prism compute --json` or prism_compute with no arguments before a costly local render. Check the selected image, engine, reasons, memory and CPU allocation. A missing image or inaccessible engine needs local setup or recovery. On ARM, verify x64 emulation with one preview frame. Maximum slots are theoretical ceilings for one worker type on an otherwise empty engine. Never add them together or assume they are free. Start with a single batch and reuse its receipt. A software WebGPU adapter is not proof of GPU acceleration. Local limitations never authorize a remote job.
+
+## Use optional distributed rendering
+
+Only when authorized for external rendering, follow the [GPU frame procedure](references/gpu.md). Local Blender remains available without a Halleyfy charge. The presence of the planning tool does not guarantee capacity. Never send a local-only mesh, scene, camera move or identifiable subject to a provider without the required rights.
