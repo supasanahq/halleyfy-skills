@@ -12,6 +12,7 @@ Try this brief with an approved product photo and an installed local renderer.
 | --- | --- |
 | CLI 0.2 | Use `halleyfy doctor --json`, local `verify` and frame sampling with `watch --at`. The unversioned project planner requests remote quotes. |
 | Prism 0.1 with CLI 0.4 | Run `halleyfy capabilities --offline --json`. Portable project setup needs no downloads. macOS, glibc Linux and Windows have native media kits. Docker runs rendering in a networkless Linux container. |
+| CLI 0.5 | Check the Director, editing, graphics, Blender and GPU protocols separately. Start with [cinematography](skills/halleyfy-cinematography/SKILL.md) and use the [GPU guide](skills/halleyfy-cinematography/references/gpu.md) only for authorized remote renders. |
 | Generic shell agent | Load the [overview](skills/halleyfy/SKILL.md) and selected guides, then use the same CLI and JSON results. |
 | No CLI or missing operation | Return an edit plan, setup requirements and outstanding approvals. Preserve the source. Never download a tool in response to a creative brief alone. |
 

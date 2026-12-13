@@ -2,6 +2,8 @@
 
 Check contract.protocols.gpu for version 1. Keep the editable scene locally. Test framing with a local preview first. Use a Blender request with clip and passes false, at most 120 selected frames, 128 samples and 2.07 megapixels. Put it under request alongside rights set to owned or licensed. This asserts that the scene and all derived geometry may be processed by the provider. Keep a record of that permission.
 
+For a quick Modal L4 preview, select a single frame with at most 230,400 pixels and eight samples. Keep the aspect ratio. Check `seconds_per_frame_limit` on the returned quote. A 15-second preview can time out on a complex scene. Discuss the higher bound before changing settings. A new selection requires fresh approval. Reuse an approved PNG by digest when exact pixels matter, as a second GPU render may round colors differently.
+
 1. Run `halleyfy prism gpu plan - --json` with that JSON or supply it to local prism_gpu. This prepares plan and upload_id offline.
 2. With authority to disclose the fingerprint and render metadata, use `halleyfy prism gpu quote - --json` on the same JSON. Confirm workspace, provider, worker, rate, maximum_usd and the full selection. A paused or unavailable service means stop. Keep the original customer budget across selections, including other pending work.
 3. After separate permission to transfer the exact scene and spend up to the total, use `halleyfy prism gpu render - --approve QUOTE --approve-upload UPLOAD_ID --max-cost USD --json`. Supply the same JSON. Use approval from the quote and upload_id from the local plan. Check complete, each frame, its charge and device. Keep receipts and original inputs.
