@@ -27,6 +27,8 @@ Load only relevant installed skills. Each name below has the prefix `halleyfy-`.
 | Compare proofs and decide on repairs | review |
 | Product accuracy and lighting | product |
 | Reusable identity, licenses and restrictions | brand |
+| Complete film from brief to delivery | director |
+| Camera paths, lens, focus and lighting | cinematography |
 | Shot list before generation | storyboard |
 | A finished advertisement | commercial |
 | Creator-led scripts, releases and claims | ugc |

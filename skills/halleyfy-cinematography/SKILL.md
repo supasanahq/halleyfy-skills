@@ -1,0 +1,26 @@
+---
+name: halleyfy-cinematography
+description: Design lens, lighting, focus pulls, physical camera paths and continuity for individual Prism shots, from 3D blocking to generated footage and live-action plates.
+---
+
+# Make the camera reveal something
+
+Choose the information revealed by moving and the frame on which it becomes legible. If the audience needs time to read, budget a settled hold. Keep a locked shot when motion obscures the proof.
+
+Record frame rate, sensor width, focal length, distance, subject height, horizon, focus target and light direction. Plot foreground, subject and background in a top view. Use a near occluder for parallax, then check it clears the action. Dolly to change perspective, change focal length to reframe from one position. Match eyelines and screen direction before crossing the action axis. Show the crossing or cut through a neutral angle.
+
+## Block the move
+
+Use the [editable camera studies](assets/rigs.json) as camera objects for compatible Prism Blender scene data. Each uses 48 frames at 24 fps and metre-scale geometry centered near Z=1. The angle and roll are in degrees. Radius is horizontal distance from the target. Height is relative to that target. Lens is in mm. Omit focus to follow the target, or key focal distance explicitly. When changing length, rescale key times to distinct integers, preserving frame zero and the final frame. The worker eases to rest at every key, so avoid intermediate keys during an uninterrupted sweep.
+
+- **Landing** moves from a high wide view into a low arc. Keep the shadow and both approach and rebound visible at contact. Use the warm key to describe shape and a cool edge to separate it from the floor.
+- **Threshold** moves straight through a foreground opening. Place the jambs between camera and subject. Check the lens clears the wall and the destination never jumps across the frame.
+- **Handoff** holds the viewpoint while shifting attention between two planes. Place details at both focus distances, offset laterally to avoid hiding the far subject. Inspect real depth of field before increasing blur.
+
+Render low-sample endpoints, quarter points and contact frames before a full take. Watch at normal speed to catch a pause, roll or focus hunt. Inspect motion blur and silhouettes at the narrowest crop. If framing fails, adjust the camera or blocking before spending on detail.
+
+## Protect the result
+
+Check actual tools and model inputs. A camera description in a Director board is a production note. Only use a compatible renderer or guidance route. Preserve the scene, camera samples and exact product layers. Compare the projected position of three landmarks at the start, turn and end of any generated take. Reject drifting labels or changing geometry. Fix the background separately where possible. Record the selected take, reason and remaining defects.
+
+Keep work local unless upload permission is explicit. Require a current quote, approved USD budget and enforced job cap before a paid render. Preserve rights and locked sources. Never install or pay as a fallback for missing tools.

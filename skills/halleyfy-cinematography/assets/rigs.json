@@ -1,0 +1,92 @@
+{
+  "landing": {
+    "fstop": 3.2,
+    "keys": [
+      {
+        "frame": 0,
+        "angle": -42,
+        "radius": 5.2,
+        "height": 2,
+        "target": [
+          0,
+          0,
+          1.14
+        ],
+        "lens": 43,
+        "roll": -6
+      },
+      {
+        "frame": 47,
+        "angle": 38,
+        "radius": 3.7,
+        "height": 0.3,
+        "target": [
+          0,
+          0,
+          0.65
+        ],
+        "lens": 56
+      }
+    ]
+  },
+  "threshold": {
+    "fstop": 8,
+    "keys": [
+      {
+        "frame": 0,
+        "angle": 0,
+        "radius": 6,
+        "height": 0,
+        "target": [
+          0,
+          0,
+          1
+        ],
+        "lens": 30
+      },
+      {
+        "frame": 47,
+        "angle": 0,
+        "radius": 2,
+        "height": 0,
+        "target": [
+          0,
+          0,
+          1
+        ],
+        "lens": 30
+      }
+    ]
+  },
+  "handoff": {
+    "fstop": 2,
+    "keys": [
+      {
+        "frame": 0,
+        "angle": 0,
+        "radius": 4,
+        "height": 0,
+        "target": [
+          0,
+          0,
+          1
+        ],
+        "lens": 65,
+        "focus": 2.4
+      },
+      {
+        "frame": 47,
+        "angle": 0,
+        "radius": 4,
+        "height": 0,
+        "target": [
+          0,
+          0,
+          1
+        ],
+        "lens": 65,
+        "focus": 4
+      }
+    ]
+  }
+}

@@ -72,6 +72,8 @@ Use `claude plugin update halleyfy@halleyfy` after refreshing the source. Remove
 | [halleyfy-product](skills/halleyfy-product/SKILL.md) | Photograph or recompose a product without changing its label |
 | [halleyfy-design](skills/halleyfy-design/SKILL.md) | Lay out posters, thumbnails and responsive variants |
 | [halleyfy-motion](skills/halleyfy-motion/SKILL.md) | Time movement, focus and captured software demonstrations |
+| [halleyfy-director](skills/halleyfy-director/SKILL.md) | Direct a film from research through six adaptable storyboard studies and final review |
+| [halleyfy-cinematography](skills/halleyfy-cinematography/SKILL.md) | Block, light and verify motivated camera moves with editable rigs |
 | [halleyfy-storyboard](skills/halleyfy-storyboard/SKILL.md) | Plan shots, transitions and reusable references |
 | [halleyfy-commercial](skills/halleyfy-commercial/SKILL.md) | Direct a finished spot with a matching poster |
 | [halleyfy-ugc](skills/halleyfy-ugc/SKILL.md) | Prepare a creator ad with consent and truthful claims |

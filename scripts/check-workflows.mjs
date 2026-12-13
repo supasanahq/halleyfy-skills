@@ -11,7 +11,7 @@ const read = file=>readFileSync(file,"utf8");
 const digest = file=>createHash("sha256").update(readFileSync(file)).digest("hex");
 const examples = file=>read(file).split("\x60\x60\x60json\n").slice(1).map(block=>JSON.parse(block.split("\n\x60\x60\x60")[0]));
 const catalog = readdirSync("skills").filter(name=>name.startsWith("halleyfy"));
-assert.equal(catalog.length,15);
+assert.equal(catalog.length,17);
 for(const name of catalog) {
   const root=realpathSync(join("skills",name));
   const body=read(join(root,"SKILL.md"));
@@ -83,7 +83,34 @@ try {
   assert.deepEqual(local("--resume",plan.plan_id,"--max-cost","0").steps,receipt.steps);
   const output=receipt.steps.find(s=>s.id==="save").artifact;
   assert.equal(digest(join(cwd,output.path)),snap.sha256);
-  console.log("15 workflows, no-budget and no-consent denials, missing runtime, editable poster, proof and replay passed");
+  console.log("17 workflows, no-budget and no-consent denials, missing runtime, editable poster, proof and replay passed");
+  const generator=resolve("skills/halleyfy-director/scripts/board.mjs");
+  for (const kind of ["launch","architecture","character","software","product","technical"]) {
+    cwd=join(home,"board-"+kind);
+    const generate=()=>spawnSync(process.execPath,[generator,kind,cwd],{env,encoding:"utf8",timeout:10000});
+    const result=generate();
+    assert.equal(result.status,0,result.stderr);
+    const brief=JSON.parse(read(join(cwd,"direction.json")));
+    const ledger=JSON.parse(read(join(cwd,"sources.json")));
+    assert.equal(ledger.generator_sha256,digest(generator));
+    assert.deepEqual(ledger.assets,brief.assets);
+    for(const asset of brief.assets) assert.equal(digest(join(cwd,asset.path)),asset.sha256);
+    const plan=run(["prism","direct","-"],brief);
+    assert.equal(plan.dispatch_enabled,false);
+    assert.equal(plan.duration_seconds,6);
+    assert.equal(plan.document.tracks[0].start,plan.shots[kind==="character"?2:1].start);
+    assert(!existsSync(join(cwd,"prism.json")));
+    const init=run(["prism","direct","-","--init",plan.plan_id],brief);
+    assert.equal(prism("validate").revision,init.revision);
+    assert.notEqual(generate().status,0);
+    assert.equal(prism("inspect").revision,init.revision);
+    if(process.env.PRISM_TEST_BOARDS==="1") {
+      const film=prism("render","animatic","--base",init.revision);
+      assert.equal(film.frames,144);
+      assert.equal(film.sha256,digest(join(cwd,film.path)));
+    }
+  }
+  console.log("Six editable studies, source ledgers, cues and overwrite refusals passed");
   if(process.env.PRISM_TEST_OREE) {
     const sample=tool("PRISM_TEST_OREE");
     cwd=join(home,"commercial");

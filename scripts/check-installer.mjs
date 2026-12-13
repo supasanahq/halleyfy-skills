@@ -68,6 +68,16 @@ try {
   assert.deepEqual(readdirSync(agents),["keep.txt"]);
   assert.equal(readFileSync(join(agents,"keep.txt"),"utf8"),"mine");
   assert(!existsSync(claude));
+  const selected=["--harness","codex","--skill","halleyfy-director","--skill","halleyfy-cinematography"];
+  await cli("skills","install",...selected);
+  for(const name of ["halleyfy-director/scripts/board.mjs","halleyfy-director/assets/LICENSE",
+    "halleyfy-director/references/library.md","halleyfy-cinematography/assets/rigs.json"]) {
+    assert.deepEqual(readFileSync(join(agents,name)),readFileSync(join("skills",name)));
+  }
+  execFileSync(process.execPath,[join(agents,"halleyfy-director/scripts/board.mjs"),"product","study"],{env,cwd:home});
+  assert.equal(JSON.parse(readFileSync(join(home,"study/direction.json"))).project,"product");
+  assert.equal((await cli("skills","remove",...selected)).removed.length,2);
+  assert.deepEqual(readdirSync(agents),["keep.txt"]);
   assert.equal(requests,8);
   console.log("CLI only, selected install, opt out, invalid update, launch and removal passed",before.skills_commit);
 } finally {
