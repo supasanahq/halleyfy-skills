@@ -39,6 +39,30 @@ Keep exact labels, type and real UI as separate authoritative layers. Use editab
 
 Estimate attempts and contingency in USD. Require permission for each transfer scope, including quotes that upload, plus a current quote, an authorized total and enforceable per-job limit before paid work. Reserve outstanding jobs against the total. Recover an uncertain job by ID before retrying. Never switch from local to paid execution silently.
 
+## Revise an approved cut
+
+On builds with contract.protocols.recut version 1 inspect the project, check its current revision and use the matching direction brief. Register new takes with their verified hashes and rights first. Keep the approved duration and media kind. Compare the chosen source against the outgoing and incoming shots. Check the proposed trim and the full tail of the clip.
+
+Write revision.json with version 1, base, brief and changes. The six studies include an accent cue. A change to that cue looks like this.
+
+```json
+{"cue":"accent","gainDb":-10,"reason":"Pull the accent below the spoken word."}
+```
+
+For a take use shot, asset, reason and optionally trim in project frames. For a campaign delivery include campaign with plan_id and step pointing to a completed delivery in this workspace. The CLI checks the private receipt and delivery bytes during planning and application.
+
+```sh
+halleyfy prism revise - --json < revision.json > decisions.json
+```
+
+Review the edits, reasons, affected shots and unchanged cues. Set DECISION to the returned plan_id only for the approved request.
+
+```sh
+halleyfy prism revise - --apply "$DECISION" --json < revision.json > applied.json
+```
+
+The local MCP tool is prism_revise with {request} and then {request,apply:plan_id}. Save the returned direction and revision together. Resolve conflicts against a fresh inspection. Check every continuity_review shot and listen across adjacent cuts. The planning command never pays for a new take or sends media.
+
 ## Finish in the harness
 
 Watch at speed, without sound, then listen without picture. Check first and last frames, contact, focus, subtitle timing, dialogue clarity, safe crops and feature accuracy. Compare takes at identical times and volume. Record a defect by revision, shot, frame range, region, expected outcome and protected elements. Fix the cheapest cause first. Reuse verified unchanged assets, rerender affected dependencies and check adjacent cuts plus the entire film. Stop buying takes at the authorized limit or when another attempt cannot fix the defect.

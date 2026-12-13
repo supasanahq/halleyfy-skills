@@ -104,6 +104,17 @@ try {
     assert.equal(prism("validate").revision,init.revision);
     assert.notEqual(generate().status,0);
     assert.equal(prism("inspect").revision,init.revision);
+    const [change]=examples("skills/halleyfy-director/SKILL.md");
+    const request={version:1,base:init.revision,brief,changes:[change]};
+    const proposal=run(["prism","revise","-"],request);
+    assert.deepEqual(proposal.changed_cues,["accent"]);
+    assert(proposal.shots.every(s=>s.status==="unchanged"));
+    assert.equal(prism("inspect").revision,init.revision);
+    const mix=run(["prism","revise","-","--apply",proposal.plan_id],request);
+    const edited=prism("inspect").document;
+    assert.deepEqual(edited.scenes,plan.document.scenes);
+    assert.equal(edited.tracks[0].gainDb,change.gainDb);
+    assert.equal(prism("restore",init.revision,"--base",mix.revision).revision,init.revision);
     if(process.env.PRISM_TEST_BOARDS==="1") {
       const film=prism("render","animatic","--base",init.revision);
       assert.equal(film.frames,144);
