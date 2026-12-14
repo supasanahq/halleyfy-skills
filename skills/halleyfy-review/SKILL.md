@@ -9,6 +9,10 @@ For a creative critique, a dull cut or a production in progress, use [Creative c
 
 Start with what the viewer can see or hear. Identify the strongest moment to preserve and the most consequential gap. Tie any suggested change to the requested outcome. Review-only work ends with findings. Within an authorized edit, compare a focused correction against the previous proof and recheck the result in context. Keep creative judgment in the skill. No score, tool call or additional approval stage is required for a creative opinion.
 
+## Check a still
+
+On a build with `image.still`, inspect the original, overlay and output through local MCP `prism_still` previews or open each CLI preview file in the harness. Check the full-size seam and any protected printing. Compare aligned lossless images with the exact edit selection and lock mask. A single changed protected pixel blocks an exact-preservation claim. Inspect fractional edges separately on light and dark backgrounds. If the harness cannot view images, report the measured facts and leave appearance unassessed. A visually poor result never authorizes another paid take.
+
 ## Inspect before choosing
 
 Identify the reference, revision, output digest, brief and acceptance criteria. Separate measured failures from opinions. Inspect the exported file, including audio streams and timing, then verify the actual picture. Use a voice stem to check speech gaps because music can hide them. A report marked unassessed still needs creative judgment.

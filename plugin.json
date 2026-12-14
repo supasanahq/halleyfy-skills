@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "halleyfy",
   "version": "0.5.1",
-  "description": "Plan media in USD, edit local images and video with Prism, review the results and resume an approved campaign in your harness.",
+  "description": "Edit photos and video with Prism, plan Halleyfy AI edits in USD, review masks and results, and resume approved work in your harness.",
   "license": "MIT",
   "repository": "https://github.com/supasanahq/halleyfy-skills"
 }

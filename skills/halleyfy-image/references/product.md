@@ -4,8 +4,8 @@ For packshots, hero shots, lifestyle scenes and catalog images of a physical pro
 
 ## With or without the real product
 
-- **The user has a product photo:** pass it as `--image` (Image 1) and lock it: "Image 1 is the product: keep its shape, proportions, cap, colors and label text exactly." A clean, evenly lit, front-on photo works best. Several angles help: pass them as Images 1-3 and say so.
-- **The photo is cluttered, dark or shows only part of the product:** first make a clean packshot from it ("Change only the background to a plain off-white seamless backdrop; keep the product exactly"), check it, then pass the clean packshot as Image 1 and the original photo as Image 2 "for detail". A clear photo can go in directly.
+- **Keep a real product exact.** Follow [Edit a photograph](stills.md). Start with an approved mask or request hosted isolation. Inspect every edge and restore approved pixels before checking the label. Change a dark background with a masked adjustment. If part of the product is missing, use a cleared alternate source or disclose any invented detail.
+- **Make a new rendition.** Pass approved references with `--image` and describe which details matter. Verify the result against the originals. A prompt alone cannot lock pixels.
 - **No photo (concept or made-up product):** describe it like a spec sheet: form, material, finish, color, cap or closure, and the exact label text in quotes. Keep that description word for word for every later image (see `consistency.md`).
 
 ## Hero shot
@@ -34,7 +34,7 @@ Show the moment of use: a real place, time of day, the hand or person using it, 
 ## Catalog and marketplace
 
 - Plain seamless white or light grey backdrop, even shadowless light, product filling about 80% of the frame, 1:1.
-- For a cutout (the product on nothing, to place on a site or in a layout), add `--transparent`. Describe the product alone, with no surface or studio: "Image 1 is the product: keep it exactly. Front-on, soft light from the left, completely visible and generously padded on every side." End with the transparency line from SKILL.md, and add any shadow in the layout.
+- For a photographed product use the approved selection with Prism cutout. For an original concept, `--transparent` requests a newly drawn subject on alpha. Add shadows in the layout.
 
 ## Effects that sell (one per image)
 

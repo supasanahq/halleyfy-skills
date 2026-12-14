@@ -17,9 +17,13 @@ Save the new revision as EDITED. Run `halleyfy prism snapshot poster --base "$ED
 
 For a real campaign, [revise the approved layers](references/revision.md). On transfer, run `halleyfy prism export --base "$EDITED" --json` only with redistribution rights. Include separately permitted brief, brand lock, checks, frame notes, unresolved decisions and receipt. Confirm the recipient can validate the exported folder and match its revision before editing. Never copy account configuration or temporary review links.
 
+## Edit a still
+
+For `image.still` on a compatible build, send one request at a time to `halleyfy prism still - --json` on standard input or to local MCP `prism_still` with the request object wrapped under the `request` key. Include the actual project revision as `base` and the registered source ID as `asset`. Preview before committing each change. The `halleyfy-image` skill covers named masks and hosted photo jobs. Preserve the editable source, accepted masks, adjustments and each proof digest. When revising, resume at the last verified revision.
+
 ## Choose the execution environment
 
-On CLI 0.4 and later, run `halleyfy prism setup --dry-run --json` to see the platform, external sources and disk requirements. For project-only work use `halleyfy prism setup --component runtime` after approval. It installs the bundled protocol without downloads. For native media on macOS, Windows x64 or glibc Linux, use `halleyfy prism setup` with permission. Check the installed operations before relying on them. Never download mask weights on your own.
+On CLI 0.4 and later, run `halleyfy prism setup --dry-run --json` to see the platform, external sources and disk requirements. For project-only work use `halleyfy prism setup --component runtime` after approval. It installs the bundled protocol without downloads. For native media on macOS, Windows x64 or glibc Linux, use `halleyfy prism setup` with permission. Check the installed operations before relying on them. AI extraction runs through Halleyfy. Never install or run local image models. Saved alpha masks remain ordinary assets.
 
 If the host lacks native media libraries, offer `halleyfy prism setup --docker`. It builds a Linux image using Docker and requires network access at setup time. Pass `--docker` explicitly to `snapshot` or `render`. Keep source media local. Never escalate a failed render to a paid service.
 

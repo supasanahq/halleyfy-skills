@@ -18,6 +18,12 @@ Try this brief with an approved product photo and an installed local renderer.
 
 Confirm support before use. A quote cannot enable disabled execution. [Try both example briefs](skills/halleyfy/references/projects.md). Local editing needs no account. Remote generation or inspection requires permission to transmit the inputs, a quote and an approved cap. Only an operator may fund the account.
 
+## Edit a photograph from your harness
+
+> Keep the printed label exactly as photographed. Isolate the bottle, show me the edges on light and dark backgrounds, then make the background warmer. Reuse the mask for a second crop. Quote any new work before spending.
+
+Follow the [photo editing walkthrough](skills/halleyfy-image/references/stills.md) with a compatible build. Check for `image.still` in offline discovery and the `photo` command for hosted work. Prism can refine existing masks, adjust colors and compare protected pixels offline. Halleyfy handles AI isolation, selection, removal, fill and relighting through separately authorized jobs. A missing route leaves existing assets usable. No local AI model is needed or offered.
+
 ## Choose one installation method
 
 Install the CLI separately with `npm install -g halleyfy` or the [documented installer](https://halleyfy.com/docs/quickstart). The installer defaults to CLI only. On Alpine install libstdc++ first. On Windows use the npm CLI and check platform support. Never assume a native component is available.
@@ -66,7 +72,7 @@ Use `claude plugin update halleyfy@halleyfy` after refreshing the source. Remove
 | Skill | When to use it |
 | --- | --- |
 | [halleyfy](skills/halleyfy/SKILL.md) | Plan a brief, discover tools and account for spend |
-| [halleyfy-image](skills/halleyfy-image/SKILL.md) | Generate or edit a source image |
+| [halleyfy-image](skills/halleyfy-image/SKILL.md) | Isolate, select, retouch and grade a photo or generate a new image |
 | [halleyfy-video](skills/halleyfy-video/SKILL.md) | Generate footage with reference continuity |
 | [halleyfy-audio](skills/halleyfy-audio/SKILL.md) | Direct speech, sound effects, music and dubbing |
 | [halleyfy-brand](skills/halleyfy-brand/SKILL.md) | Record rights, protected marks and approved identity |

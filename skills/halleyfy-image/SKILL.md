@@ -1,11 +1,13 @@
 ---
 name: halleyfy-image
-description: Create new imagery or a generative retouch with Halleyfy, including reference preparation, prompt direction and independent review of the exported still.
+description: Edit photos in Prism and Halleyfy. Remove backgrounds, select objects, remove or fill regions, relight, adjust colors, review and undo edits, or generate a new image.
 ---
 
-# halleyfy image
+# Image editing and generation
 
-`halleyfy image` turns a written brief, plus up to 16 reference images, into finished image files. halleyfy picks the model. Your job is the brief: the clearer it is, the less you pay for retakes.
+For an **existing photo**, start with [Edit a photograph](references/stills.md). Follow the examples for mask previews, selection refinement, regional color changes, protected edits, undo and handoff. Inspect the result in your harness. All AI operations go through Halleyfy. Use Prism offline for deterministic changes and approved assets.
+
+For a **new rendition**, `halleyfy image` turns a brief and up to 16 references into finished images. Reference generation may alter the original colors, lettering or geometry. For exact preservation isolate the subject and reuse the original pixels.
 
 ## Choose the local path first
 
@@ -15,14 +17,14 @@ For authorized remote work only, check `halleyfy whoami --json`. Let the operato
 
 Don't pass `--local` or `--live` unless the user asks.
 
-## Spending and recovery
+## Spending and recovery for generation
 
-- Quote the exact inputs with `--dry-run --json`. A quote can upload references, audio or a proxy. Confirm permission to share the source before that step.
+- For `halleyfy image`, quote the exact inputs with `--dry-run --json`. For hosted photo edits follow the separate plan and quote workflow above. A quote can upload references, audio or a proxy. Confirm permission to share the source before that step.
 - Use the user's approved budget. Without spending authority, report the maximum and wait. A login, a balance or permission to fund the account alone never authorizes generation.
 - Cap each job with `--max-cost` at its approved quote. Include variants, paid reviews and retries in the total. For several deliverables, use the project workflow in the halleyfy overview or sum every quote before starting. Never give each job the entire budget.
 - Keep the job ID and any uploaded file IDs. For an interrupted generation, reuse the same idempotency key and inputs or recover with `halleyfy jobs --json` and `halleyfy job <id> --wait --out ./assets --json`. Check the files before reporting success. Report paths, actual USD and anything you could not verify.
 
-## Quote the requested inputs
+## Quote a new rendition
 
 ```bash
 halleyfy image "<brief>" --aspect 4:5 --resolution 2K --dry-run --json --out ./assets
@@ -58,7 +60,7 @@ Write it in this order, as plain sentences or labeled lines:
 
 For people, give framing ("full body, feet included"), gaze, and how hands touch objects. Say "real skin texture" for faces that should not look airbrushed. Leave out keyword piles like "8k, masterpiece, hyper-detailed": they decide nothing and push toward glossy stock pictures. When a result misses, change the one thing that went wrong and run again.
 
-## Edit with reference images
+## Generate a variation from references
 
 - The order of `--image` flags is Image 1, Image 2 and so on. Name each one's role in the brief: "Image 1 is the product: keep its shape, cap, colors and label exactly. Image 2 is the lighting reference."
 - Say what changes, then what stays: "Change only the background to a sunlit kitchen. Keep the bottle, its label, the camera angle and the framing." New camera angles of the same product or scene turn this around: the camera changes and the rest stays (`references/angles.md`).

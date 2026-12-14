@@ -16,6 +16,7 @@ Use the installed skill for the **whole request** first. Then bring in a special
 - **Launch film, explainer or animated story** → `halleyfy-director` for the creative idea, proof and cut. Use motion for type and movement, cinematography for physical shots and audio for the score and mix.
 - **Week of Instagram assets or a coordinated rollout** → `halleyfy-social` for the editorial plan. Direct only the films that need it. Keep one calendar, shared sources and one total budget.
 - **One finished product ad** → `halleyfy-commercial`. **One poster or carousel** → `halleyfy-design`. **One source clip** → `halleyfy-video`. Keep a specified edit scoped to the requested change.
+- **Photo editing** → `halleyfy-image` for selections, background removal, cleanup, relighting, masked color adjustments and previews. Use `halleyfy-product` when original packaging must stay exact. Discover `image.still` for local work. For a new AI edit, check `halleyfy photo --help` and use the photo plan, authorized upload, quote and capped execution sequence. Keep AI work inside Halleyfy.
 - **Critique or weak cut** → `halleyfy-review`. Diagnose the existing work before proposing a new take.
 
 Use a lightweight creative review as you work. Try the concept against the evidence, inspect a rough sequence or layout, check the riskiest finished detail before scaling, then revisit the actual exports. Keep what works and repair the weakest point within scope. Fold these judgments into the work you already have permission to do. Follow requested review milestones. For a treatment or calendar alone, stay with the creative guidance. Skip tool discovery and production steps unless feasibility, pricing or execution is part of the request. If a specialist is absent, apply these principles with available tools.
@@ -34,6 +35,7 @@ Load only relevant installed skills. Each name below has the prefix `halleyfy-`.
 | Need | Skill |
 | --- | --- |
 | New source material | image, video or audio |
+| Existing photograph, selection or protected edit | image |
 | Layout, type and final-size stills | design |
 | Timed movement or software demos | motion |
 | Edit, render, restore or transfer source | prism |
@@ -53,7 +55,7 @@ Read [campaign planning and recovery](references/projects.md) when preparing, pr
 
 After explicit network permission, check `halleyfy whoami --json`. For an operator-approved login use `halleyfy login --no-wait --json`, share the verification link and code privately, then `halleyfy login --wait --json`. Keep keys and signed URLs out of briefs, chat, logs and exports. Read `halleyfy capabilities --json` for current recipes. Confirm permission to share each reference **before** a dry run, including audio or a proxy.
 
-Quote the exact job with `--dry-run --json`. Include variants, retries and paid review in the total. Require approval and enforce each share with `--max-cost` in USD. Never add funds. For a shortfall report required and available USD and leave funding to the operator. For remote MCP use `list_recipes`, `get_quote`, then an authorized `submit_job` with `max_cost_usd` and a stable `idempotency_key` where available. Respect narrower delegated permissions and disabled dispatch.
+For generation commands supporting `--dry-run --json`, quote the exact job with that flag pair. The photo workflow uses its own plan and quote commands. Include variants, retries and paid review in the total. Require approval and enforce each share with `--max-cost` in USD. Never add funds. For a shortfall report required and available USD and leave funding to the operator. For remote MCP use `list_recipes`, `get_quote`, then an authorized `submit_job` with `max_cost_usd` and a stable `idempotency_key` where available. Respect narrower delegated permissions and disabled dispatch.
 
 On uncertain completion recover the existing job by ID or `halleyfy jobs --json`. Use `halleyfy job JOB --wait --out ./assets --json` with the actual ID. Reuse the same inputs and key only for the same intent. A changed input, new take, expired quote or new actor requires a fresh decision. Stop at a failed check or exhausted budget. Return paths, revision, receipt, charges, holds, permissions and unresolved review notes.
 

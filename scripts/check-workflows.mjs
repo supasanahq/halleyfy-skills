@@ -84,6 +84,35 @@ try {
   const output=receipt.steps.find(s=>s.id==="save").artifact;
   assert.equal(digest(join(cwd,output.path)),snap.sha256);
   console.log("17 workflows, no-budget and no-consent denials, missing runtime, editable poster, proof and replay passed");
+
+  // Execute the local example from the public photo guide without sending the fixture anywhere.
+  const guide=read("skills/halleyfy-image/references/stills.md");
+  const requests=guide.split("## Select, preview and adjust locally")[1].split("## Request a hosted edit")[0]
+    .split("\x60\x60\x60jsonl\n").slice(1).flatMap(block=>block.split("\n\x60\x60\x60")[0].split("\n").map(line=>JSON.parse(line)));
+  const [photo]=examples("skills/halleyfy-image/references/stills.md");
+  assert.equal(photo.sha256,"DIGEST");
+  if (join(cwd,photo.path)!==join(cwd,proof.assets.source.path)) copyFileSync(source,join(cwd,photo.path));
+  const imported=run(["prism","import","--base",base,"--asset","-"],{...photo,sha256:snap.sha256});
+  let current=imported.revision;
+  const actions=[];
+  for(const request of requests) {
+    assert.equal(request.base,"REV");
+    const result=run(["prism","still","-"],{...request,base:current});
+    actions.push(request.action);
+    if(request.save || request.action==="accept") {
+      assert(result.revision && result.revision!==current);
+      current=result.revision;
+    }
+    if(request.action==="preview") assert.equal(digest(join(cwd,result.path)),result.sha256);
+    if(request.action==="compare") {
+      assert.equal(result.comparison.changed_protected_pixels,0);
+      assert(result.comparison.changed_pixels>0);
+    }
+  }
+  assert.deepEqual(actions,["preview","select","preview","select","preview","accept","adjust","preview","compare","inspect"]);
+  assert.equal(prism("restore",imported.revision,"--base",current).revision,imported.revision);
+  assert.equal(digest(join(cwd,photo.path)),snap.sha256);
+  console.log("Photo skill selection, previews, review, adjustment, protected comparison and restore passed");
   const generator=resolve("skills/halleyfy-director/scripts/board.mjs");
   for (const kind of ["launch","architecture","character","software","product","technical"]) {
     cwd=join(home,"board-"+kind);
