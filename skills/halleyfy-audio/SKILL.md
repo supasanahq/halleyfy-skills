@@ -5,6 +5,8 @@ description: Create Halleyfy narration, sound effects or music, isolate speech o
 
 # halleyfy audio
 
+For a scored launch, sound design across shots or a music-driven edit, read [Score, sync and silence](references/score.md) before choosing or generating individual sounds. For a single voice or effect, go directly to its guide.
+
 Three commands work with a voice:
 
 - `halleyfy speak` turns text into an .mp3, in one of 21 voices.

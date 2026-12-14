@@ -1,11 +1,15 @@
 ---
 name: halleyfy-commercial
-description: Direct a finished product commercial from approved photography through a matching poster, timed reel, audio mix, review and delivery.
+description: Direct a finished product ad, conversion spot or commercial from approved sources through edit, mix, creative review and requested variants.
 ---
 
 # Produce one campaign master
 
-Agree on one visible promise, the product facts, the ending line and the intended placements. Use a 15-second example at 30 fps. Let the audience recognize the bottle in the first five seconds, show a material detail in the next five and hold the final identity for the last five. Record shot IDs and match the mark and light across cuts. Use one protected photo and editable type.
+Agree on one visible promise, the product facts, the ending line and the intended placements. Use [Choose the argument](references/advertising.md) for a new spot or a weak hook. For a full launch film consult halleyfy-director if installed. For a rollout consult halleyfy-social. Review a rough sequence for credibility, test the most demanding detail, then compare the finished edit with and without sound. Keep the work to the requested formats.
+
+## Example for a matching reel and poster
+
+For a 15-second fragrance ad at 30 fps, one possible rhythm is reveal, detail and recognition. Let the audience recognize the bottle in the first five seconds, show a material detail in the next five and hold the final identity for the last five. Record shot IDs and match the mark and light across cuts. Use one protected photo and editable type.
 
 Create independent plates, subject, shadow, logo, title, narration and music. Build the 1080 × 1350 poster from frame 360 of a 1080 × 1920 reel using a dedicated crop. Confirm that voice ends inside each shot. Duck music under speech. Export the reel with captions and compare the title and label against the poster.
 

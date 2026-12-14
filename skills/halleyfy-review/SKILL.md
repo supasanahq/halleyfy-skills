@@ -1,9 +1,15 @@
 ---
 name: halleyfy-review
-description: Review image and video proofs, compare protected pixels, assess narration and captions, and turn frame comments into bounded Prism revisions.
+description: Critique a film, design or social campaign for story, pacing, motion, sound and impact. Review proofs, protected pixels and captions and plan bounded Prism revisions.
 ---
 
-# Inspect before choosing
+# Review the work against the brief
+
+For a creative critique, a dull cut or a production in progress, use [Creative critique and revision](references/critique.md). Use the part suited to the evidence available. A narrow technical check can go straight to the relevant operation below.
+
+Start with what the viewer can see or hear. Identify the strongest moment to preserve and the most consequential gap. Tie any suggested change to the requested outcome. Review-only work ends with findings. Within an authorized edit, compare a focused correction against the previous proof and recheck the result in context. Keep creative judgment in the skill. No score, tool call or additional approval stage is required for a creative opinion.
+
+## Inspect before choosing
 
 Identify the reference, revision, output digest, brief and acceptance criteria. Separate measured failures from opinions. Inspect the exported file, including audio streams and timing, then verify the actual picture. Use a voice stem to check speech gaps because music can hide them. A report marked unassessed still needs creative judgment.
 

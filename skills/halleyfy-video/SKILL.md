@@ -5,6 +5,8 @@ description: Generate or transform a shot with Halleyfy, including start frames,
 
 # halleyfy video
 
+For a complete launch, use halleyfy-director if installed. For a week of assets start with halleyfy-social. In a sequence, take the shot's purpose, first and last image, cut direction and protected details from the board. Translate only this take into the prompt below. Check the return against both neighboring shots before requesting more footage. Keep exact UI and typography in the editable composition.
+
 `halleyfy video` makes a 2-30 second clip with sound from a prompt: on its own, from a start image (and an end image), from reference images and videos, or as an edit of a video of up to 15 seconds. halleyfy picks the model. You write the prompt.
 
 The model rewrites and plans every prompt before it renders, and it fills in whatever the prompt leaves open. "A woman" becomes whoever it likes. "The wave turns into glass" becomes new glass shapes next to a wave that keeps moving. A clip with nothing named after its main event stands still to the end. So the prompt's job is to state, plainly and completely, everything that has to be true. The model takes care of physics, in-between frames and the sounds of what it shows.

@@ -7,6 +7,8 @@ description: Design lens, lighting, focus pulls, physical camera paths and conti
 
 Choose the information revealed by moving and the frame on which it becomes legible. If the audience needs time to read, budget a settled hold. Keep a locked shot when motion obscures the proof.
 
+For material, scale or dramatic lighting, read [Light the subject](references/lighting.md). For macro reveals, architectural depth or a move through an object, read [Perspective and travel](references/travel.md). Treat these as shot design. Check what the installed renderer can express before promising the effect.
+
 Record frame rate, sensor width, focal length, distance, subject height, horizon, focus target and light direction. Plot foreground, subject and background in a top view. Use a near occluder for parallax, then check it clears the action. Dolly to change perspective, change focal length to reframe from one position. Match eyelines and screen direction before crossing the action axis. Show the crossing or cut through a neutral angle.
 
 ## Block the move

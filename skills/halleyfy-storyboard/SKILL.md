@@ -5,7 +5,9 @@ description: Break a launch, advertisement or software demo into shots, timed pa
 
 # Plan the shots before paying
 
-Start with the claim and the proof a viewer must see. Give each panel a stable shot ID, time range, source, opening and closing pose, movement, line or sound cue, protected region, intended crop and approval state.
+For a sequence, use [Shot progression and rhythm](references/sequence.md) to choose shot size, order, transitions and pauses. For an entire film, consult halleyfy-director if installed. Start with the claim and the proof a viewer must see. Give each panel a stable shot ID, time range, source, opening and closing pose, movement, line or sound cue, protected region, intended crop and approval state.
+
+One possible product study follows. Adapt the rhythm to the action and the time needed to read the ending.
 
 | Panel at 30 fps | Action | Continuity check |
 | --- | --- | --- |

@@ -1,11 +1,21 @@
 ---
 name: halleyfy-motion
-description: Animate existing layers, plan camera timing or turn a real software recording into an accessible motion demo with Prism.
+description: Design motion graphics, kinetic typography, shape transitions, mixed 2D and 3D shots or an accessible software demo with Prism.
 ---
 
 # Time the movement
 
-Set frame rate and duration first. In a 30 fps software walkthrough, hold the starting state on frames 0–29, show the recorded action on 30–89 and let the visible result settle on 90–149. Keep cursor travel and the actual click in sync. Crop private data before sharing. Label simulations and never imply that scripted output came from a live service.
+Set frame rate and duration first. Decide what the eye should follow, what changes and where it rests. Check the starting composition, the moment of greatest overlap and the settled result. If the end frame is weak, solve the layout before easing the move.
+
+- For choreography, weight, shape changes or procedural motion, read [Movement and form](references/choreography.md).
+- For a type-led launch, title or animated captions, read [Kinetic typography](references/typography.md).
+- For transitions, depth, a 3D handoff or a camera move into real UI, read [Continuity across layers](references/handoffs.md).
+
+For an edit driven by music, consult halleyfy-audio if installed. Review the move at speed in context and change the smallest thing that redirects attention. Treat the playbooks as design choices. Use only supported operations on the installed build.
+
+## Demonstrate an action
+
+For example, in a 30 fps software walkthrough, hold the starting state on frames 0–29, show the recorded action on 30–89 and let the visible result settle on 90–149. Keep cursor travel and the actual click in sync. Crop private data before sharing. Label simulations and never imply that scripted output came from a live service.
 
 Anchor zooms to the subject. Start the camera move before the click and finish it before a result needs reading. Avoid animated copy during a short reading interval. For a product shot animate the light behind a locked label. Inspect each crop at both endpoints and the midpoint. Keep a reduced-motion option using cuts, static crops and generous holds. Provide captions and a still.
 

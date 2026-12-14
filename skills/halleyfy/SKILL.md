@@ -1,11 +1,24 @@
 ---
 name: halleyfy
-description: Plan a Halleyfy media brief, discover local tools, estimate USD costs, inspect clips or recover a previous campaign in an agent harness.
+description: Start a Halleyfy brief, route a launch or campaign to creative skills, discover local tools, estimate USD costs, inspect clips or recover previous work.
 ---
 
 # Start from the requested deliverable
 
 Identify the approved sources, protected details, formats, duration, review owner and budget. Work inside the agent's authorized directory. A website link is for account setup, permission or review. Keep production in the harness.
+
+For a creative brief, start with the audience, the change they should notice and the evidence you can show. Use the existing project and approved brand material. State reasonable creative assumptions. Ask only about missing decisions that materially affect the result, rights or spend.
+
+## Choose the lead skill
+
+Use the installed skill for the **whole request** first. Then bring in a specialist where a shot, post or revision needs it. A video command makes a take. The agent still directs the finished piece.
+
+- **Launch film, explainer or animated story** → `halleyfy-director` for the creative idea, proof and cut. Use motion for type and movement, cinematography for physical shots and audio for the score and mix.
+- **Week of Instagram assets or a coordinated rollout** → `halleyfy-social` for the editorial plan. Direct only the films that need it. Keep one calendar, shared sources and one total budget.
+- **One finished product ad** → `halleyfy-commercial`. **One poster or carousel** → `halleyfy-design`. **One source clip** → `halleyfy-video`. Keep a specified edit scoped to the requested change.
+- **Critique or weak cut** → `halleyfy-review`. Diagnose the existing work before proposing a new take.
+
+Use a lightweight creative review as you work. Try the concept against the evidence, inspect a rough sequence or layout, check the riskiest finished detail before scaling, then revisit the actual exports. Keep what works and repair the weakest point within scope. Fold these judgments into the work you already have permission to do. Follow requested review milestones. For a treatment or calendar alone, stay with the creative guidance. Skip tool discovery and production steps unless feasibility, pricing or execution is part of the request. If a specialist is absent, apply these principles with available tools.
 
 ## Discover before acting
 
@@ -32,11 +45,11 @@ Load only relevant installed skills. Each name below has the prefix `halleyfy-`.
 | Shot list before generation | storyboard |
 | A finished advertisement | commercial |
 | Creator-led scripts, releases and claims | ugc |
-| Multiple formats or languages | social or localization |
+| Editorial campaigns, multiple formats or languages | social or localization |
 
 ## Separate local work from new spend
 
-Read [campaign planning and recovery](references/projects.md) for a set of deliverables. Without transfer or spend authority, finish supported local steps and return the missing inputs or a bounded proposal. A login, prepaid funds, an earlier job and a request for a quote never authorize a new charge.
+Read [campaign planning and recovery](references/projects.md) when preparing, pricing or resuming actual production of a set of deliverables. Without transfer or spend authority, finish supported local steps and return the missing inputs or a bounded proposal. A login, prepaid funds, an earlier job and a request for a quote never authorize a new charge.
 
 After explicit network permission, check `halleyfy whoami --json`. For an operator-approved login use `halleyfy login --no-wait --json`, share the verification link and code privately, then `halleyfy login --wait --json`. Keep keys and signed URLs out of briefs, chat, logs and exports. Read `halleyfy capabilities --json` for current recipes. Confirm permission to share each reference **before** a dry run, including audio or a proxy.
 

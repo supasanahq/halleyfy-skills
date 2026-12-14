@@ -72,15 +72,15 @@ Use `claude plugin update halleyfy@halleyfy` after refreshing the source. Remove
 | [halleyfy-brand](skills/halleyfy-brand/SKILL.md) | Record rights, protected marks and approved identity |
 | [halleyfy-product](skills/halleyfy-product/SKILL.md) | Photograph or recompose a product without changing its label |
 | [halleyfy-design](skills/halleyfy-design/SKILL.md) | Lay out posters, thumbnails and responsive variants |
-| [halleyfy-motion](skills/halleyfy-motion/SKILL.md) | Time movement, focus and captured software demonstrations |
-| [halleyfy-director](skills/halleyfy-director/SKILL.md) | Direct a film from research through six adaptable storyboard studies and final review |
+| [halleyfy-motion](skills/halleyfy-motion/SKILL.md) | Choreograph kinetic type, shape changes and joins between 2D, 3D and live footage |
+| [halleyfy-director](skills/halleyfy-director/SKILL.md) | Choose a launch concept, demonstrate real software and critique the cut through delivery |
 | [halleyfy-cinematography](skills/halleyfy-cinematography/SKILL.md) | Block, light and verify motivated camera moves with editable rigs |
 | [halleyfy-storyboard](skills/halleyfy-storyboard/SKILL.md) | Plan shots, transitions and reusable references |
 | [halleyfy-commercial](skills/halleyfy-commercial/SKILL.md) | Direct a finished spot with a matching poster |
 | [halleyfy-ugc](skills/halleyfy-ugc/SKILL.md) | Prepare a creator ad with consent and truthful claims |
 | [halleyfy-prism](skills/halleyfy-prism/SKILL.md) | Assemble, edit, restore and transfer source projects |
-| [halleyfy-review](skills/halleyfy-review/SKILL.md) | Locate defects and bound repairs |
-| [halleyfy-social](skills/halleyfy-social/SKILL.md) | Plan channel crops and selective variants |
+| [halleyfy-review](skills/halleyfy-review/SKILL.md) | Critique story, motion, design, sound and campaign cohesion and bound repairs |
+| [halleyfy-social](skills/halleyfy-social/SKILL.md) | Plan weekly Instagram content, campaign arcs, placement copy and selective variants |
 | [halleyfy-localization](skills/halleyfy-localization/SKILL.md) | Review translations, speech timing and pronunciation |
 
 [Agent guide](https://halleyfy.com/docs/for-agents) · [Pricing](https://halleyfy.com/docs/pricing) · [License](LICENSE)

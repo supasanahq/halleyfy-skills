@@ -5,7 +5,15 @@ description: Direct a complete launch film, ad, animation or explainer from a br
 
 # Direct the production
 
-Use this for the whole film. For just a board, camera move or edit, use the relevant discipline if installed. Keep decisions and work in the customer's harness. A visual review is optional.
+Use this for the whole film. For just a board, camera move or edit, use the relevant discipline if installed. Keep decisions and work in the customer's harness. Studio and extra review meetings are optional. Critique the work yourself as far as the available evidence allows.
+
+## Pick the playbook for this brief
+
+- For an open concept, story, hook or pacing problem, read [Story and attention](references/story.md).
+- For a launch, choose the relevant treatment in [Launch films](references/launch.md). For a real app or feature walkthrough, use [Software proof](references/software.md). Combine them when the product action carries the launch.
+- For a finished production, use [Creative review through delivery](references/creative-review.md) as you work. For a small recut use only the relevant checks. Preserve any locked idea, duration or approved edit. For a treatment alone, return the creative direction and proposed timing, identifying unverified assumptions. Skip project creation and production.
+
+Use installed specialists where they add something. Consult halleyfy-design for composition, halleyfy-storyboard for cuts, halleyfy-motion for movement and type, halleyfy-cinematography for light and depth, halleyfy-audio for score and cues, and halleyfy-review for an evidence-based critique.
 
 ## Establish evidence and choose an idea
 
@@ -18,7 +26,7 @@ Use this for the whole film. For just a board, camera move or edit, use the rele
 
 Check `halleyfy prism capabilities --json` for `contract.protocols.director` equal to 1. If absent, keep the plan, use supported local project commands and report the missing operation. Never install components without permission.
 
-Start from the [original reference library](references/library.md) or adapt `contract.director.example`. Save direction.json beside the assets. Use real hashes. Name every shot, its purpose, camera, media method and sound. Record cuts in integer frames. Keep speech, score, room tone and sync effects separate. Check cue tails across cuts. Clip audio needs explicit cues.
+Author the cut around the selected idea. For timing studies consult the [existing boards](references/library.md) or adapt `contract.director.example`. Save direction.json beside the assets. Use real hashes. Name every shot, its purpose, camera, media method and sound. Record cuts in integer frames. Keep speech, score, room tone and sync effects separate. Check cue tails across cuts. Clip audio needs explicit cues.
 
 ```sh
 halleyfy prism direct - --json < direction.json > plan.json
@@ -33,11 +41,13 @@ halleyfy prism render animatic --base "$BASE" --json
 
 Local MCP equivalents for plan and initialization are `prism_direct` with `{brief}` then `{brief,init:plan_id}`. Use local project operations for rendering. Preserve existing edits with revision-checked operations. Never initialize over an existing cut.
 
+Play the rough cut before committing to expensive shots. Check the first moment the promise is clear, the first unnecessary beat and whether the ending earns the opening. Adjust the board or timing while it is cheap. Held panels cannot establish motion quality.
+
 ## Choose a technique per shot
 
 Keep exact labels, type and real UI as separate authoritative layers. Use editable 3D for camera paths, occlusion and physical interactions. Use procedural graphics for rules or data. For generated environments or image-to-3D, check actual model inputs and rights, then test one low-cost move before committing. Compare silhouettes, identity, depth order and camera trajectory against the approved preview. A method label never runs a service. On builds with contract.protocols.blender version 1, use prism_blender to plan a 3D shot, render the reviewed plan locally and bind its returned asset to the board. The cinematography guide includes the complete procedure. Replan the cut after replacing a proxy.
 
-Estimate attempts and contingency in USD. Require permission for each transfer scope, including quotes that upload, plus a current quote, an authorized total and enforceable per-job limit before paid work. Reserve outstanding jobs against the total. Recover an uncertain job by ID before retrying. Never switch from local to paid execution silently.
+For a new visual treatment, test the most uncertain moment with its incoming and outgoing cuts. Use an existing proof when possible. Inspect it in context before repeating the technique across the film. Estimate attempts and contingency in USD. Require permission for each transfer scope, including quotes that upload, plus a current quote, an authorized total and enforceable per-job limit before paid work. Reserve outstanding jobs against the total. Recover an uncertain job by ID before retrying. Never switch from local to paid execution silently.
 
 ## Revise an approved cut
 
