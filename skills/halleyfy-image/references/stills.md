@@ -49,7 +49,25 @@ Require zero `changed_protected_pixels` and verify the requested change is visib
 
 ## Request a hosted edit through Halleyfy
 
-Reuse an approved mask, source or candidate locally when it meets the request. When AI is needed, choose one operation per request. For authorized online discovery use `halleyfy whoami --json` for the workspace ID and `halleyfy photo projects --json` for a permitted project slug, dispatch status and current routes. Check that the selected operation is quotable. Supply the actual asset ID and current revision. Use the approved source with transferable rights, separate from the local-only sample above. Save the exact request as photo.json. This example keeps the bag and its strap. Omit the prompt for plain foreground isolation.
+Reuse an approved mask, source or candidate locally when it meets the request. When AI is needed, choose one operation per request. For authorized online discovery use `halleyfy whoami --json` for the workspace ID and `halleyfy photo projects --json` for a permitted project slug, dispatch status and current routes. Check that the selected operation is quotable. Supply the actual asset ID and current revision. Use the approved source with transferable rights, separate from the local-only sample above.
+
+### Check the working size before selecting
+
+Inspect the oriented pixels with `halleyfy prism image inspect photo --base REV --json`. For `isolate`, `remove`, `fill` and `relight`, check `contract.photo.edit_sizes` in `halleyfy capabilities --offline --json`. The verified canvases are **1248×832, 832×1248 and 1024×1024**. This list does not restrict `select`, general `halleyfy image --image` reference edits or local Prism tools.
+
+If the original already fits, keep it. Otherwise, when the requested output allows a resized copy, match its aspect ratio. For a 1600×2400 photo, send this deterministic recipe to `halleyfy prism image edit photo --base REV --recipe - --json`.
+
+```json
+{"resize":{"width":832,"height":1248,"fit":"contain"},"export":{"format":"png"}}
+```
+
+- Keep the original unchanged. `contain` preserves framing and adds transparent padding if ratios differ. Use padding only when approved. Never crop or stretch automatically. If the required dimensions or framing rule out a working copy, keep the full-size source and use local tools or propose a change for approval.
+- Copy the receipt's file to a fresh path such as `assets/working.png`. Register its SHA-256 with `prism import` under a new ID such as `working`, preserving source rights. Inspect the new dimensions. Use this ID and the new revision in every following request.
+- Recreate selections and locks at the working size. Review their overlays there and accept each before use. Compare the result against the working copy. Reject any shifted or resized candidate. Protected pixels are verified at the working size only.
+
+### Plan and authorize
+
+Save the exact request as photo.json. This example keeps the bag and its strap. Omit the prompt for plain foreground isolation.
 
 ```json
 {"workspace":"WORKSPACE","project":"catalog","base":"REV","asset":"photo","op":"isolate","prompt":"Keep only the bag and its strap."}
@@ -86,7 +104,7 @@ Replace the operation and its settings in the photo request, keeping the real wo
 {"op":"relight","mask":"surroundings","lock":"label","direction":"side","lighting":"soft overcast daylight lighting"}
 ```
 
-For selection, use a text description, source-pixel points such as `"points":[{"x":224,"y":165,"label":1}]` or boxes such as `"boxes":[{"x_min":200,"y_min":120,"x_max":250,"y_max":180}]`. Adapt the coordinates to the oriented image. Label 1 includes a point and 0 excludes it. Inspect returned masks individually, especially if multiple objects match. Use `mode:"gray"` for white-on-black coverage and `mode:"alpha"` for transparency. In a still selection opaque means **edit this area**. A legacy retouch keep mask has the opposite purpose. Review the overlay before committing. For masked removal or fill, the source, selection and any lock used to produce the transfer mask need permission to transfer. If authorized, set `rights` and `redistribute` explicitly on the saved selection. Derived assets cannot exceed their inputs’ rights. Relighting sends the source and uses the mask locally. Check supported dimensions in the current capability response. For unsupported dimensions use a local exposure or temperature adjustment if that meets the brief. Otherwise leave the original intact and propose a new framing for approval. Never stretch a mismatched candidate. A full redraw requires explicit scope with no protected pixels. Use `redraw:true` instead of a mask and lock only for that case.
+For selection, use a text description, source-pixel points such as `"points":[{"x":224,"y":165,"label":1}]` or boxes such as `"boxes":[{"x_min":200,"y_min":120,"x_max":250,"y_max":180}]`. Adapt the coordinates to the oriented image. Label 1 includes a point and 0 excludes it. Inspect returned masks individually, especially if multiple objects match. Use `mode:"gray"` for white-on-black coverage and `mode:"alpha"` for transparency. In a still selection opaque means **edit this area**. A legacy retouch keep mask has the opposite purpose. Review the overlay before committing. For masked removal or fill, the source, selection and any lock used to produce the transfer mask need permission to transfer. If authorized, set `rights` and `redistribute` explicitly on the saved selection. Derived assets cannot exceed their inputs’ rights. Relighting sends the source and uses the mask locally. For a local alternative, adjust exposure or temperature. A full redraw requires explicit scope with no protected pixels. Use `redraw:true` instead of a mask and lock only for that case.
 
 For removal and fill, Halleyfy receives a matching white-on-black edit mask. Returned images may still change pixels outside the region. Check the framing before use. With the approved selection and an aligned result registered as `replacement`, composite from the original, then compare the finished edit with that same mask and lock.
 

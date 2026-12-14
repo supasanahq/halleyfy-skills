@@ -113,6 +113,22 @@ try {
   assert.equal(prism("restore",imported.revision,"--base",current).revision,imported.revision);
   assert.equal(digest(join(cwd,photo.path)),snap.sha256);
   console.log("Photo skill selection, previews, review, adjustment, protected comparison and restore passed");
+  // The 4:5 poster exercises the guide's explicitly permitted transparent-padding case.
+  const resize=examples("skills/halleyfy-image/references/stills.md").find(entry=>entry.resize);
+  assert.deepEqual(resize.resize,{width:832,height:1248,fit:"contain"});
+  const copy=run(["prism","image","edit",photo.id,"--base",imported.revision,"--recipe","-"],resize);
+  const working={...photo,id:"working",path:"assets/working.png",sha256:copy.sha256};
+  copyFileSync(join(cwd,copy.path),join(cwd,working.path));
+  const registered=run(["prism","import","--base",imported.revision,"--asset","-"],working);
+  const inspected=prism("image","inspect","working","--base",registered.revision);
+  assert.deepEqual([inspected.width,inspected.height],[832,1248]);
+  assert(inspected.alpha.transparent>0 && inspected.alpha.opaque>0);
+  const selected=run(["prism","still","-"],{base:registered.revision,asset:"working",action:"select",
+    shape:{kind:"rect",x:192,y:248,width:300,height:300},save:"working-area"});
+  const overlay=run(["prism","still","-"],{base:selected.revision,asset:"working",action:"preview",view:"overlay",mask:"working-area"});
+  assert.equal(digest(join(cwd,overlay.path)),overlay.sha256);
+  assert.equal(digest(join(cwd,photo.path)),snap.sha256);
+  console.log("Working copy, reviewed dimensions, independent selection overlay and original digest passed");
   const generator=resolve("skills/halleyfy-director/scripts/board.mjs");
   for (const kind of ["launch","architecture","character","software","product","technical"]) {
     cwd=join(home,"board-"+kind);
