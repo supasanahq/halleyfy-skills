@@ -30,14 +30,14 @@ Don't pass `--local` or `--live` unless the user asks.
 halleyfy image "<brief>" --aspect 4:5 --resolution 2K --dry-run --json --out ./assets
 ```
 
-- Defaults when you pass nothing: `--aspect 1:1`, `--resolution 1K`, one image, the best-quality model (no `--fast`). Pick the aspect and resolution from the use instead, and say what you picked.
+- Defaults when you pass nothing: `--aspect 1:1`, `--resolution 1K`, one image, standard processing. Pick the aspect and resolution from the use instead, and say what you picked.
 - `--aspect`: the shape of the place it will be used. 1:1 or 4:5 for feeds, 9:16 for stories, reels and vertical video frames, 16:9 for web heroes, thumbnails and video frames, 21:9 for banners. Make it at the final shape; cropping later loses the composition.
-- `--resolution`: the size the image will be used at. 1K (about 1 megapixel) for chat, feeds and thumbnails; 2K (about 4) for product pages, ads, web heroes and video start frames; 4K (about 8) only when the user asks (print, big screens). The model draws every size at that size, nothing is upscaled. There is no draft mode: never make a lower-resolution test version first. Make the image at its real size on the first run.
-- **The default model gives the best quality.** Use it whenever the result has to be right: finished images, anything production-facing (ads, product pages, social posts, websites, thumbnails, client work), video start frames, and images whose text, product label or face must hold.
-- `--fast`: a quicker model, about two to three times faster, with less detail and less exact text, faces and labels. Use it only when quality isn't needed (rough ideas, mood boards, casual images, proofs of concept) or when the user asks for drafts. Not for production-facing content, and not as an automatic first step: a normal request gets the default model straight away. If the user asked for fast drafts and approves one, make the final without `--fast`.
-- `--image <path|file id|url>`, repeatable up to 16: reference images. With at least one, the run edits instead of drawing from scratch. Each extra reference adds to the price (2-4 cost more per image than one, 5-16 more again), so pass only the ones that matter.
+- `--resolution`: the size the image will be used at. 1K (about 1 megapixel) for chat, feeds and thumbnails; 2K (about 4) for product pages, ads, web heroes and video start frames; 4K (about 8) only when the user asks (print, big screens). Use the requested size on the first run and verify the actual returned dimensions.
+- For finals, use the standard route. Verify text, labels and faces independently. For a product that must match the photograph, preserve the original layer in Prism.
+- Use `--fast` for requested drafts. After approval, requote the final without `--fast`.
+- `--image <path|file id|url>` supplies a reference. Use the fewest useful references, up to 16. The standard edit route accepts up to 14 with a prompt of at least three characters. Shorter prompts or 15–16 references use a compatibility route by default. Standard reference edits use token billing capped per image. Quote the exact request and read the billed USD from the receipt.
 - `--count 2-4` gives small variations of one brief. For a new alternative, change the brief and obtain a fresh quote and approval.
-- `--transparent`: a PNG with no background, for logos, icons, stickers, cutouts and anything laid over other content. It costs the same. The brief decides whether the cutout is clean. A brief that sets a scene (studio light, a product render, a still life, a surface) gets that scene drawn and then cut out badly, which leaves a cloudy haze that shows on any page that isn't white. So:
+- `--transparent`: a PNG with no background, for logos, icons, stickers, cutouts and anything laid over other content. Confirm the quote for the actual inputs. The brief decides whether the cutout is clean. A brief that sets a scene (studio light, a product render, a still life, a surface) gets that scene drawn and then cut out badly, which leaves a cloudy haze that shows on any page that isn't white. So:
   - Describe the object alone, and light it by direction only: "soft light from the upper right".
   - Ask for it "completely visible and generously padded on every side".
   - End the brief with this line: `Transparency: an isolated object on actual, fully transparent alpha. No backdrop, no floor, no rectangle, no plinth and no cast shadow.` Glass or water can add "the clear water droplets keep their natural transparency".
@@ -46,7 +46,7 @@ halleyfy image "<brief>" --aspect 4:5 --resolution 2K --dry-run --json --out ./a
 
 ## Write the brief
 
-The model fills what the brief leaves open with a default: a generic backdrop, flat light, a centered stock composition, a made-up label. Spend your words on what makes this image this one: the subject and what it is made of, where it sits, the light, the one striking element, the exact text. Concrete, visible words beat adjectives, and no two lines may conflict. OpenAI's guide for GPT Image asks for visible details (materials, light, color, framing, texture), so images take more detail than video prompts do.
+The model fills what the brief leaves open with a default: a generic backdrop, flat light, a centered stock composition, a made-up label. Spend your words on what makes this image this one: the subject and what it is made of, where it sits, the light, the one striking element, the exact text. Concrete, visible words beat adjectives, and no two lines may conflict.
 
 Write it in this order, as plain sentences or labeled lines:
 
@@ -58,7 +58,7 @@ Write it in this order, as plain sentences or labeled lines:
 6. **Text:** the exact words in quotes, where they go, the type style, "exactly once", then "no other text".
 7. **Exclude:** "no logos, no watermark, no extra props", whatever must not appear.
 
-For people, give framing ("full body, feet included"), gaze, and how hands touch objects. Say "real skin texture" for faces that should not look airbrushed. Leave out keyword piles like "8k, masterpiece, hyper-detailed": they decide nothing and push toward glossy stock pictures. When a result misses, change the one thing that went wrong and run again.
+For people, give framing ("full body, feet included"), gaze, and how hands touch objects. Say "real skin texture" for faces that should not look airbrushed. Leave out keyword piles like "8k, masterpiece, hyper-detailed": they decide nothing and push toward glossy stock pictures. When a result misses, revise one instruction and check the new quote and spending authority before another take.
 
 ## Generate a variation from references
 
