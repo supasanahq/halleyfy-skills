@@ -2,7 +2,7 @@
 
 ## References: who, what and how it moves
 
-`--ref` (up to 10 images) and `--ref-video` (up to 5 clips, 15 s in all) tell the model what people, products, places and movement look like, while it frames the scene itself. They can't be combined with `--image`. Reference videos must be local .mp4/.mov files (or `file_` ids); their seconds are billed on top of the clip's, so trim them to the part that matters.
+For a new shot use up to 50 images (`--ref`), 10 MP4/MOVs (`--ref-video`) and 10 MP3/WAVs (`--ref-audio`). Keep inputs to 45 seconds total per medium. Separate references from first and last frame controls. Name Audio 1 in the prompt and state whether it guides rhythm, voice or mood. Obtain consent before using a voice.
 
 Each kind is numbered in flag order: `--ref a.png --ref b.png --ref-video dance.mp4` gives Image 1, Image 2 and Video 1. In [Core Task], give each reference one job and say what to take from it:
 
@@ -42,7 +42,7 @@ One continuous full-body shot, the camera slowly circling her at waist height.
 
 ## Editing a video
 
-`--video` changes an existing clip of up to 15 s and keeps everything else: its motion, timing, length and shape. It takes the clip, the instruction and `--resolution` (360p, 720p, 1080p or 4K); no `--seconds`, `--aspect` or `--ref`. To edit part of a longer clip, cut that part out first.
+Use `--video` for a same-length edit. Omit `--seconds` and `--aspect`. At 480p, 720p or 1080p you can add reference images, video and audio. For 360p and 4K use only the source up to 15 seconds. The source counts as Video 1 and is billed alongside the output.
 
 Write one short instruction, then what stays. No labelled parts.
 
@@ -53,9 +53,19 @@ Write one short instruction, then what stays. No labelled parts.
 | Change the setting | "Change the background to a snowy mountain pass at dawn. Keep the woman and her movement the same." |
 | Weather, season, time of day | "Make it a heavy snowfall at night, with snow settling on the street." |
 | Restyle the whole clip | "Turn the whole video into stop-motion clay animation." |
-| Change to something exact | Describe it in words, no reference image: "Replace her jacket with a cropped black leather biker jacket with silver zips. Keep everything else the same." |
+| Match a product reference | "Replace the jacket in Video 1 with the one in Image 1. Preserve pose, framing and light." |
 
 - One change per run. For two, edit, look, then edit the result.
 - Say what must not change when it is at risk: "Keep his face and the camera move the same."
 - The original sound may be regenerated; if the clip's own sound matters, keep it in editing: `ffmpeg -i edited.mp4 -i original.mp4 -map 0:v -map 1:a -c:v copy -shortest out.mp4`.
 - Editing can't add length, cut out the middle of a clip or change what happens. To change the action, make a new clip from a start frame instead.
+
+## Continue a shot
+
+After transfer approval, quote the continuation separately.
+
+```sh
+halleyfy video "Continue Video 1 as the camera passes the pier and follows the boat." --extend ./boat.mp4 --seconds 6 --dry-run --json
+```
+
+Only six new seconds come back. A ten-second source plus six generated seconds means sixteen video seconds before any extra video references. Add only `--ref-video` guides, numbered from Video 2. Keep the source and guides within 45 seconds total. Review the cut, movement and audio at the join. Assemble the two parts locally when the deliverable includes the original.

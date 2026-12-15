@@ -10,12 +10,12 @@ Check `halleyfy prism capabilities --json` for contract.protocols.guide version 
 {"version":1,"mode":"motion","source":{"path":"assets/blocking.mp4","sha256":"SOURCE_SHA256"}}
 ```
 
-Use a 1–15 second constant-rate H.264 MP4 at 8–60 fps with upright square pixels and even sides, up to 2,073,600 pixels. Use at least 16 fps for motion references. The command rebuilds the movie index without re-encoding, removes audio and checks every decoded RGB frame. Outputs are local-only. Select the method before authorizing any disclosure.
+Use a 1–45 second constant-rate H.264 MP4 at 8–60 fps with upright square pixels and even sides, up to 2,073,600 pixels. For motion references use 2–45 seconds at 24–60 fps. The command rebuilds the movie index without re-encoding, removes audio and checks every decoded RGB frame. Outputs are local-only. Select the method before authorizing any disclosure.
 
 | Mode | Output | Intended use |
 | --- | --- | --- |
 | motion | motion_1 | Guide the action with `--ref-video`. Reference seconds count toward price. |
-| edit | video | Change a specific detail with `--video`. Omit aspect, seconds and other references. |
+| edit | video | Change a specific detail with `--video`. Omit aspect and seconds. Use references for supported sizes. |
 | endpoints | image and end_image | Anchor the first and final frames with `--image` and `--end-image`. Motion in between is invented. |
 
 ## Authorize and price the take
@@ -28,7 +28,7 @@ halleyfy video "Follow Video 1. Keep the sphere and orbit. Change only the backg
 
 Review the exact quote including input seconds. For an authorized take replace --dry-run with --idempotency-key followed by a unique, stable take key and reduce --max-cost to the quoted dollars. Save the receipt. Recover an uncertain submission with the same key and inputs. Never retry under a new key until the previous charge is resolved.
 
-For a version 2 campaign video step bind image with optional end_image, video alone, or consecutive reference_1 through reference_10 and motion_1 through motion_5 as needed. Number each family from one. Name them Image 1 and Video 1 in prompt order. All motion guides together have a 15 second maximum. Retain the reviewed digests. Check the returned operation and guidance on grouped production quotes. Stop on unsupported routes, changed files, a higher price or paused dispatch.
+For a version 2 campaign video step bind image, end_image or both for frame constraints. For references use consecutive reference_1 through reference_50, motion_1 through motion_10 and audio_1 through audio_10 as needed. Name them Image 1, Video 1 and Audio 1 in order. With an edit, video is Video 1 and up to nine motion guides follow. Total input video and audio each have a 45 second maximum. The continuation step returns only new footage. Use the local extend step to join compatible source and tail clips. Retain the reviewed digests. Check the returned operation and guidance on grouped production quotes. Stop on unsupported routes, changed files, a higher price or paused dispatch.
 
 ## Compare the result
 

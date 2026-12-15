@@ -1,15 +1,15 @@
 ---
 name: halleyfy-video
-description: Generate or transform a shot with Halleyfy, including start frames, reference clips, lip sync and dubbing. Use for new footage or changed performance.
+description: Generate from text, first or last frames or mixed references, edit a video or extend it. Direct motion, dialogue, sound and continuity.
 ---
 
 # halleyfy video
 
 For a complete launch, use halleyfy-director if installed. For a week of assets start with halleyfy-social. In a sequence, take the shot's purpose, first and last image, cut direction and protected details from the board. Translate only this take into the prompt below. Check the return against both neighboring shots before requesting more footage. Keep exact UI and typography in the editable composition.
 
-`halleyfy video` makes a 2-30 second clip with sound from a prompt: on its own, from a start image (and an end image), from reference images and videos, or as an edit of a video of up to 15 seconds. halleyfy picks the model. You write the prompt.
+`halleyfy video` generates 2–45 seconds, edits an existing clip or returns a continuation. The inputs select the mode. Check `halleyfy video --help` and the live recipe schema before using new flags on an older install.
 
-The model rewrites and plans every prompt before it renders, and it fills in whatever the prompt leaves open. "A woman" becomes whoever it likes. "The wave turns into glass" becomes new glass shapes next to a wave that keeps moving. A clip with nothing named after its main event stands still to the end. So the prompt's job is to state, plainly and completely, everything that has to be true. The model takes care of physics, in-between frames and the sounds of what it shows.
+The model fills in whatever the prompt leaves open. "A woman" becomes whoever it likes. "The wave turns into glass" becomes new glass shapes next to a wave that keeps moving. A clip with nothing named after its main event stands still to the end. So the prompt's job is to state, plainly and completely, everything that has to be true. The model takes care of physics, in-between frames and the sounds of what it shows.
 
 ## Choose the local path first
 
@@ -33,16 +33,18 @@ halleyfy video "<prompt>" --seconds 8 --aspect 16:9 --resolution 1080p --dry-run
 ```
 
 - `--image`: one start image, the clip's first frame. It is cropped to `--aspect`, so make it that shape to begin with.
-- `--end-image`: one end image (needs `--image`), the clip's last frame. The model fills in the motion between the two.
-- `--ref`, up to 10 images, and `--ref-video`, up to 5 local .mp4/.mov clips (15 s in all): references for people, products, places, motion or style, while the model frames the scene. Not with `--image`. The reference videos' seconds are billed on top of the clip's.
-- `--video`: edit this local .mp4/.mov of up to 15 s. The result keeps its length and shape, so an edit takes no `--seconds`, `--aspect` or `--ref`; to edit part of a longer clip, cut that part first (Cut in `references/watching-and-editing.md`). 360p, 720p, 1080p or 4K.
-- `--seconds 2-30` (default 5), `--aspect 16:9|9:16|4:3|1:1|3:4` (default 16:9), `--resolution 480p|720p|1080p` (default 1080p). 1080p is the size the model draws, nothing is upscaled.
+- Use `--end-image` on its own for a required final composition or pair it with `--image` for two fixed endpoints. Keep frame constraints separate from references.
+- Use up to 50 `--ref` images, 10 `--ref-video` clips and 10 `--ref-audio` clips. Supply MP4/MOV at 24–60 fps up to 100 MB each and MP3/WAV up to 15 MB each, as local files or uploaded IDs. Each clip must be 2–45 seconds. Allow at most 45 seconds of video and separately 45 seconds of audio.
+- `--video` edits the original at its length and shape. Omit `--seconds` and `--aspect`. You may guide edits with image, audio and video references. At 360p or 4K use a single source up to 15 seconds without references or `--no-audio`.
+- `--extend` generates only the continuation. Set `--seconds` to the new footage length and omit `--aspect`. Only extra video references are supported. Keep the original and inspect the join before assembly.
+- For both edit and extension, the source is Video 1 and counts toward the ten clips and 45 seconds. Extra clips start at Video 2. Quote the source, additional input video and generated seconds together. Images and audio add no video seconds.
+- Use `--seconds 2-45` (default 5), `--aspect 16:9|9:16|4:3|1:1|3:4|21:9|adaptive` (default 16:9), `--resolution 480p|720p|1080p` (default 1080p).
 - **Draft at 480p, finish at 1080p.** 480p costs a quarter of 1080p and shows the motion, timing and sound just as well. Quote each take. A higher resolution is a separate generation and may change the result.
 - No aspect or length from the user: pick from where the clip will be used (9:16 for reels, stories and TikTok; 16:9 for web, YouTube and decks), else 16:9. Length: 5 s for one beat or one spoken line, 8 s for setup, action and payoff, 10-30 s for a scene with several lines or several events. No placement known: 9:16 for tall subjects (full body, a standing product), 16:9 for wide scenes. 4:3, 1:1 and 3:4 for feeds and frames that ask for them. Resolution: 480p for drafts, 1080p for the final. Say what you picked.
-- Every clip has a sound track. For silent uses (a website background, a muted loop), still direct quiet sound, then strip it: `ffmpeg -i clip.mp4 -an -c:v copy silent.mp4`.
+- Sound is on by default. Choose `--no-audio` for a silent deliverable.
 - Files are saved in `--out` as `<job id>-<n>.<ext>`; the paths are in `files` of the JSON. Use those paths (or rename the files) in the next command.
 - `--dry-run` uploads any files and prints the price without running. A clip from a prompt or images costs by seconds and resolution only, so you can quote it before the frames exist.
-- Not available yet: extending a clip, voice or music references. If the user needs one of these, say so.
+- In MCP use `generate_video`. Use `image`, `end_image`, `references`, `reference_videos`, `reference_audios`, `video` or `extend` as appropriate. Set `audio` to false for silence. Upload video and audio first and quote the identical recipe input before spending.
 
 ## Pick the mode
 
@@ -53,7 +55,10 @@ halleyfy video "<prompt>" --seconds 8 --aspect 16:9 --resolution 1080p --dry-run
 | The last frame must be exact too: an orbit to a set side, a push into a detail, a loop | `--image` + `--end-image` |
 | The same person, product or place across clips, framing left to the model | `--ref` |
 | A dance, a move or a camera move copied from a clip | `--ref-video`, with `--ref` for who does it |
-| Change something in an existing clip | `--video` |
+| Reach a specific ending | `--end-image` |
+| Follow a sound | `--ref-audio` and identify Audio 1 in the prompt |
+| Change something in an existing clip | `--video` with optional references |
+| Continue beyond the last frame | `--extend` and the number of new seconds |
 | Several shots that must each look exact | One clip per shot, each from its own start frame, joined in editing. One multi-shot clip keeps in-camera transitions but only its first shot is pinned. Offer the user the choice. |
 
 **An end frame is a constraint.** The model spends the clip getting there: motion slows as it arrives, and an effect morphs toward the picture instead of happening its own way. Use one when the final picture matters more than the energy on the way. Make it by editing the start frame with `halleyfy image` (same shape), changing only what differs at the end. Two frames made separately differ in small ways, and the model morphs between them. The same image as start and end gives a loop.
@@ -90,7 +95,7 @@ Generate a <kind of video> of <who or what, specifically> <doing what, where>. T
 
 **From a start image (`--image`).** The picture already fixes the person, outfit, set and light. Make [Core Task] one sentence about what happens ("Animate the image: steam rises from the coffee as the morning light moves across the table"), refer to things briefly (she, the cup, the wave), and spend the steps on what moves and the camera. Describe only what is new or changes; put what must stay exact in the constraints.
 
-**With references (`--ref`, `--ref-video`).** Each kind is numbered in flag order: the first `--ref` is Image 1, the first `--ref-video` is Video 1. In [Core Task], bind each reference to one thing and say what to take from it:
+**With references (`--ref`, `--ref-video`, `--ref-audio`).** Each kind is numbered in flag order: the first `--ref` is Image 1, the first audio is Audio 1. Video 1 is the source when present, otherwise the first video reference. In [Core Task], bind each reference to one thing and say what to take from it:
 
 ```text
 The woman corresponds to Image 1, adopting her face, hair and clothing.
@@ -101,7 +106,7 @@ The kitchen references Image 3, adopting its layout and light; the person in it 
 
 Two images of one person or product (front and side): say they show the same one and that it appears once. After the bindings, call things by their names (the woman, the bottle) in the steps.
 
-**Editing a video (`--video`).** Skip the labelled parts. Write one short instruction, then what stays: "Replace the red car with a vintage green convertible. Keep everything else the same." One change per run; chain runs for more. An edit takes no reference image, so describe the new thing in words. More in `references/edits-and-references.md`.
+**Editing a video (`--video`).** Skip the labelled parts. Write one short instruction, then what stays: "Replace the red car with a vintage green convertible. Keep everything else the same." Name any reference explicitly, for example "Replace the jacket in Video 1 with the jacket from Image 1. Preserve the pose and lighting." More in `references/edits-and-references.md`.
 
 ### Example: a material change (8 s, prompt only)
 
@@ -162,14 +167,14 @@ Read every guide that matches the job before you write the prompt (a vertical UG
 | Fashion films, lookbooks, beauty, models | `references/fashion.md` |
 | Transformations, reveals, freezes, transitions, loops | `references/effects-and-transitions.md` |
 | Reels, TikToks, Shorts, vertical hooks | `references/social-vertical.md` |
-| Reference images and videos, motion transfer, editing a clip | `references/edits-and-references.md` |
+| Mixed references, motion transfer, editing or extending a clip | `references/edits-and-references.md` |
 | Watching a video, finding a moment, checking a clip, cutting with ffmpeg | `references/watching-and-editing.md` |
 | Making a person in a clip say new words, fixing a clip's dialogue, dubbing into other languages | `references/lipsync-and-dubbing.md` |
 | Voices, sound effects and music | the `halleyfy-audio` skill |
 
 ## Check the clip
 
-Use `halleyfy verify clip.mp4 --seconds 8 --aspect 16:9 --audio --json` with the brief's values. Inspect contact sheets with `halleyfy watch clip.mp4 --at 0-8 --json`, covering the actual duration in spans. Both commands are local and free. Check the first and last frame, motion, label fidelity and timing. For spoken words, quote and cap a full watch separately. See `references/watching-and-editing.md`.
+Use `halleyfy verify clip.mp4 --seconds 8 --aspect 16:9 --audio --json` with the brief's values. Omit `--audio` for a silent request and check for silence. For extensions, verify only the new duration. Inspect contact sheets with `halleyfy watch clip.mp4 --at 0-8 --json`, covering the actual duration in spans. Both commands are local and free. Check the first and last frame, motion, label fidelity and timing. For spoken words, quote and cap a full watch separately. See `references/watching-and-editing.md`.
 
 ## Finding past results
 
