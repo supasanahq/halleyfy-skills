@@ -17,6 +17,16 @@ A fourth, `halleyfy sound`, makes sound effects and soundtracks (see "Sound effe
 
 halleyfy picks the model. You write the line and choose the voice. The voice reads the words you give it, so the text is the whole brief: write it the way it is said, with the pauses and the delivery you want.
 
+## Audition and direct reusable voices
+
+Check `halleyfy cast discover --json`, then authenticated `cast discover --hosted` when allowed. Keep the 21 preset choices unchanged. Use `cast search` for eligible licensed candidates by language and title. Listen to a free `preview`, verify the commercial license for the intended use and select explicitly. For a designed voice, request one to four candidates in one design plan and save only a chosen candidate with authorization. A preview is temporary.
+
+For a real speaker, verify the release, exact samples, recipients and expiry with the owner. A one-off reference can authorize one reading. Reusable enrollment needs separate private permission, free capacity and a ready status. Never substitute another voice. For comparison, plan the same short line per selected voice. Approve only that number of auditions. Use `cast plan` and `cast execute` with the same request, transfer hash and USD limit. Resume the plan to find speech, duration and review state.
+
+Assign each speaker to turns. Keep spoken phrases separate from delivery cues, speed and English pronunciation overrides. Listen for name, stress, pauses and the final consonant. Time plain captions against the recording. Transcribe with locale, key terms, written or spoken numbers and verbatim choice. Preserve turn labels, events and chunk offsets. Reopen existing transcripts without new charges.
+
+If a requested effect route is unavailable, state the gap. Offer a separate quote for original generated sound. Verify duration and loop boundaries before use. Never search stock or borrow personal credits. Use the existing recording-to-recording operation for timed voice replacement.
+
 ## Choose the local path first
 
 Check `command -v halleyfy` and `halleyfy capabilities --offline --json` on a compatible build. If the CLI or component is missing, report the platform and approved setup option. Avoid automatic downloads, sign-in or remote fallback. Verify rights to voices, music and territory before processing. Check speaker consent and expiry before every use. For existing material inspect `halleyfy verify ./line.mp3 --audio --json`. Use Prism tracks for local trim, gain, fades and ducking. Measure narration length against its scene. Keep original stems, transcript, mix revision and cue timings. Flag pronunciation for listening review.
@@ -45,7 +55,6 @@ halleyfy speak "<text>" --voice Rachel --dry-run --json --out ./audio
 - `--language <code>`: a 2-letter code like `en`, `de` or `ja`. See "Write the line".
 - Files are saved in `--out` as `<job id>-<n>.mp3`. stdout is one absolute path per line; the cost goes to stderr. With `--json`, the paths are in `files` and the price is `cost_usd`. Use those paths in the next command.
 - `--dry-run` quotes without starting the job. It can transfer media. Check permission first.
-- Not available yet: a voice copied from a recording. If the user needs one, say so.
 
 ## Which command
 

@@ -9,6 +9,12 @@ Identify the approved sources, protected details, formats, duration, review owne
 
 For a creative brief, start with the audience, the change they should notice and the evidence you can show. Use the existing project and approved brand material. State reasonable creative assumptions. Ask only about missing decisions that materially affect the result, rights or spend.
 
+## Direct an editable presenter sequence
+
+Start with `halleyfy cast discover --json` on a compatible build. Keep local work offline. For authorized hosted work, use `halleyfy cast discover --hosted --json` to check schemas, recipients and availability. Match the workspace, project, voice revision, approved look, locale and rights before each use. Never install components, sign up, transfer a recording or make a paid call from discovery.
+
+Plan and approve auditions, final speech and each appearance separately in USD. Use `cast resume` with the project and plan after an interruption. If a submission is unsettled, preserve its hold and original audio. A new take needs a new decision. Use `cast sequence` with measured lines and prior links for each locale. Keep screen capture, speech, captions, music and generated effects editable. An opening and closing of six seconds each around 48 seconds of demo need 12 seconds of presenter video. A change to the German closing line affects that line and its own picture, timing, captions, mix and review.
+
 ## Choose the lead skill
 
 Use the installed skill for the **whole request** first. Then bring in a specialist where a shot, post or revision needs it. A video command makes a take. The agent still directs the finished piece.

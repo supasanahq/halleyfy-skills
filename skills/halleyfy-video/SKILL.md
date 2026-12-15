@@ -11,6 +11,12 @@ For a complete launch, use halleyfy-director if installed. For a week of assets 
 
 The model fills in whatever the prompt leaves open. "A woman" becomes whoever it likes. "The wave turns into glass" becomes new glass shapes next to a wave that keeps moving. A clip with nothing named after its main event stands still to the end. So the prompt's job is to state, plainly and completely, everything that has to be true. The model takes care of physics, in-between frames and the sounds of what it shows.
 
+## Direct a photo presenter
+
+For a recurring speaking host use `halleyfy cast discover --json`. A permitted local recording can supply a still through `cast prepare`. Review the subject and framing first. Keep the full recording local. The photo route accepts one approved portrait and finished speech. It cannot learn mannerisms or train a twin. Direct a small smile or one open palm against a phrase. Check the exact tier, resolution, movement, transfer and measured seconds before approving each shot.
+
+Run `cast check` with clip and audio. For the edit, request a silent picture copy at the timeline frame rate. Listen once to the speech track alone and check it against the lips at the first and last words. Inspect identity, wardrobe and fingers at cuts. Record uncertain gestures separately from measured defects. A motion retake reuses the speech digest and requires its own quote.
+
 ## Choose the local path first
 
 Check `command -v halleyfy` and `halleyfy capabilities --offline --json` on a compatible build. If the CLI or component is missing, report the platform and approved setup option. Avoid automatic downloads, sign-in or remote fallback. For existing clips inspect local frames with `halleyfy watch ./clip.mp4 --at 0-3 --json`. Use Prism for cuts, typography, captions and assembly. Keep approved source layers intact. Require permission for any identifiable person, performance, likeness and voice. Verify the first and last frame, both sides of each cut, any face and all protected text. Return shot IDs, timings, editable source and review notes.
