@@ -42,7 +42,7 @@ One continuous full-body shot, the camera slowly circling her at waist height.
 
 ## Editing a video
 
-Use `--video` for a same-length edit. Omit `--seconds` and `--aspect`. At 480p, 720p or 1080p you can add reference images, video and audio. For 360p and 4K use only the source up to 15 seconds. The source counts as Video 1 and is billed alongside the output.
+Use `--video` to edit a clip in place. Check the returned duration and audio sync before joining clips. An edit can differ by a few frames. Omit `--seconds` and `--aspect`. At 480p, 720p or 1080p you can add reference images, video and audio. For 360p and 4K use only the source up to 15 seconds. The source counts as Video 1 and is billed alongside the output.
 
 Write one short instruction, then what stays. No labelled parts.
 
