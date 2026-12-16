@@ -1,15 +1,19 @@
 ---
 name: halleyfy-video
-description: Generate from text, first or last frames or mixed references, edit a video or extend it. Direct motion, dialogue, sound and continuity.
+description: Direct a Halleyfy video take, realistic performance or guided camera move. Generate from text, images or motion references, refine a render, edit footage or continue a shot.
 ---
 
 # halleyfy video
 
-For a complete launch, use halleyfy-director if installed. For a week of assets start with halleyfy-social. In a sequence, take the shot's purpose, first and last image, cut direction and protected details from the board. Translate only this take into the prompt below. Check the return against both neighboring shots before requesting more footage. Keep exact UI and typography in the editable composition.
+For a complete commercial consult `halleyfy-commercial`, for a film `halleyfy-director` and for a rollout `halleyfy-social`. In a sequence, take the shot's purpose, cut direction and protected details from the board. Check the result against both neighboring shots before requesting more footage.
 
 `halleyfy video` generates 2–45 seconds, edits an existing clip or returns a continuation. The inputs select the mode. Check `halleyfy video --help` and the live recipe schema before using new flags on an older install.
 
-The model fills in whatever the prompt leaves open. "A woman" becomes whoever it likes. "The wave turns into glass" becomes new glass shapes next to a wave that keeps moving. A clip with nothing named after its main event stands still to the end. So the prompt's job is to state, plainly and completely, everything that has to be true. The model takes care of physics, in-between frames and the sounds of what it shows.
+## Decide what the model can invent
+
+- **A feeling or an action.** A prompt may be enough. For a human moment, [direct the performance](references/performance.md) through intention, gesture, light and the timing of the cut. For a chosen starting pose or look, work from a checked still.
+- **A specific path, depth change or timed contact.** Prefer approved footage or design the move in Blender with `halleyfy-cinematography`. Weigh local previews against an authorized cloud GPU quote for demanding sequences. The silent render can guide a new take with `--ref-video` or become the source of a selective `--video` edit. See [using a render](#use-a-prism-render) and [binding references](references/edits-and-references.md).
+- **An exact result.** Generated movement can drift even between correct endpoints. Preserve the measured render or footage wherever the path or contact must hold. Use generated surroundings where they match. Keep exact [product views](references/product.md), UI and lettering in verified source layers.
 
 ## Direct a photo presenter
 
@@ -45,7 +49,7 @@ halleyfy video "<prompt>" --seconds 8 --aspect 16:9 --resolution 1080p --dry-run
 - `--extend` generates only the continuation. Set `--seconds` to the new footage length and omit `--aspect`. Only extra video references are supported. Keep the original and inspect the join before assembly.
 - For both edit and extension, the source is Video 1 and counts toward the ten clips and 45 seconds. Extra clips start at Video 2. Quote the source, additional input video and generated seconds together. Images and audio add no video seconds.
 - Use `--seconds 2-45` (default 5), `--aspect 16:9|9:16|4:3|1:1|3:4|21:9|adaptive` (default 16:9), `--resolution 480p|720p|1080p` (default 1080p).
-- **Draft at 480p, finish at 1080p.** 480p costs a quarter of 1080p and shows the motion, timing and sound just as well. Quote each take. A higher resolution is a separate generation and may change the result.
+- An authorized 480p draft can answer a motion question cheaply. Fine detail or lettering needs inspection at delivery size. A higher resolution is a separate generation and may change the result. Quote each take.
 - No aspect or length from the user: pick from where the clip will be used (9:16 for reels, stories and TikTok; 16:9 for web, YouTube and decks), else 16:9. Length: 5 s for one beat or one spoken line, 8 s for setup, action and payoff, 10-30 s for a scene with several lines or several events. No placement known: 9:16 for tall subjects (full body, a standing product), 16:9 for wide scenes. 4:3, 1:1 and 3:4 for feeds and frames that ask for them. Resolution: 480p for drafts, 1080p for the final. Say what you picked.
 - Sound is on by default. Choose `--no-audio` for a silent deliverable.
 - Files are saved in `--out` as `<job id>-<n>.<ext>`; the paths are in `files` of the JSON. Use those paths (or rename the files) in the next command.
@@ -57,21 +61,21 @@ halleyfy video "<prompt>" --seconds 8 --aspect 16:9 --resolution 1080p --dry-run
 | The job | Use |
 |---|---|
 | A scene that words describe well | Prompt only |
-| The opening shot must look exactly right (most ads) | `--image` start frame |
-| The last frame must be exact too: an orbit to a set side, a push into a detail, a loop | `--image` + `--end-image` |
+| An approved starting composition | `--image` start frame |
+| Known start and finish with freedom between them | `--image` + `--end-image` |
 | The same person, product or place across clips, framing left to the model | `--ref` |
 | A dance, a move or a camera move copied from a clip | `--ref-video`, with `--ref` for who does it |
 | Reach a specific ending | `--end-image` |
 | Follow a sound | `--ref-audio` and identify Audio 1 in the prompt |
 | Change something in an existing clip | `--video` with optional references |
 | Continue beyond the last frame | `--extend` and the number of new seconds |
-| Several shots that must each look exact | One clip per shot, each from its own start frame, joined in editing. One multi-shot clip keeps in-camera transitions but only its first shot is pinned. Offer the user the choice. |
+| Independent control of several shots | Plan separate takes with their own sources, joined in editing. A single multi-shot take gives the model more freedom over transitions. |
 
-**An end frame is a constraint.** The model spends the clip getting there: motion slows as it arrives, and an effect morphs toward the picture instead of happening its own way. Use one when the final picture matters more than the energy on the way. Make it by editing the start frame with `halleyfy image` (same shape), changing only what differs at the end. Two frames made separately differ in small ways, and the model morphs between them. The same image as start and end gives a loop.
+An end frame may slow a landing or cause a morph. Match aspect, perspective and lighting where appropriate. For a loop, matching endpoints can help, but also check speed and direction across the join.
 
 ## Write the prompt
 
-Write it in labelled parts, the shape the model's makers use to hand it a request. Leave out a part you have nothing for.
+For a simple take, describe the action and what matters at the cut. For a more involved generation, these optional sections can help separate appearance, action and sound. For edits, concentrate on the change.
 
 ```text
 [Core Task]
@@ -89,15 +93,15 @@ Generate a <kind of video> of <who or what, specifically> <doing what, where>. T
 <Shot size, lens, one camera move; "one continuous shot" if there should be no cuts; what must not change.>
 ```
 
-1. **Decide every fact that shows on screen, and write it down.** Who (age, ethnicity, hair, outfit with colors and fabrics), where, when, the light and the palette. Keep the user's words for everything they gave you. Where they left a gap that will show, choose something concrete that fits the brief and tell them what you chose. Write the look in real terms (a lens, a light source, a palette); "cinematic" and "epic" give the model nothing.
-2. **Tell the events in order, as numbered steps.** One visible event per step, with strong verbs and real materials: "the wind lifts the silk train and her hair streams with it", not "elegant movement". Most clips have one main event; two to four steps fill 5-10 seconds. A change that happens during an action belongs in that action's step ("she spins once in place; mid-spin her jacket itself ..."): split into two steps, the action can happen twice.
+1. **Describe what distinguishes this shot.** Keep the brief's facts. Supply useful missing context such as point of view, fabric, light direction and palette. Make consequential assumptions clear.
+2. **Put events in order.** Use strong verbs and real materials. “The wind lifts the silk train and her hair streams with it.” Keep simultaneous changes in one beat so an action like a turn happens once.
 3. **Write a change as a visible process.** Name the one thing that changes and say it stays the same thing ("the wave itself: same shape, same size, same place"). Say where the change starts and how it spreads ("from the crest down through the whole wave"), the end state in physical terms ("clear, solid glass catching the pale light"), and what carries on around it ("the sea at its base keeps moving"). "The wave turns into glass" on its own reads as "add glass near the wave".
-4. **Give the last step something that moves.** The camera still drifting, hair and fabric in the wind, light sliding across a surface, a second small action. A clip that ends on a finished state with nothing named holds a still picture for its last seconds.
+4. **Choose the landing.** A reading hold may need stillness. To carry momentum through a cut, describe what keeps moving, such as a sleeve settling or light sliding across a surface.
 5. **Tie each sound to what makes it.** "The roar of the rising wave; the instant it turns to glass the roar cuts out, leaving one high glass ring and faint wind." Choose the music on purpose: name its style and tempo when the piece would normally have music (fashion films, lookbooks, reels, hype edits), and write "no music" when a voice or the sound effects carry the clip. Then the dialogue, or "she stays silent" (silence is not the default). The model adds the ambience of whatever is on screen by itself.
 6. **One camera move per shot, in film terms.** Push in, dolly back, orbit, crane up, tracking, handheld, locked off; name a lens when the look depends on it. Write "one continuous shot" unless you want cuts: otherwise the model may cut on its own.
 7. **Constraints are for what is at risk.** The client's product or garment, by its defining features ("her strapless crimson gown keeps its long train"), or a background an effect could drag along. Say it once, positively. Generic bans (no blur, no distortion, no watermark) add nothing. If the user wants something kept out, add a last part, `[Negative Prompts]`, listing just that.
 8. **Length, aspect and resolution are flags, not prompt text.** Fit the number of steps to the length.
-9. **Add times only for exact timing.** When a moment must land at a given second, or the clip has several shots, start the step with its time: `2. Shot 2 3-6 sec: ...`. Keep the times back to back and inside the clip's length. Otherwise the numbered order is enough.
+9. **Use times to suggest pacing.** When a moment needs a cue, include its time, e.g. `Shot 2, 3–6 seconds`. Verify exact timing in the edit. Keep any frame-critical action on a source whose timing you control.
 
 **From a start image (`--image`).** The picture already fixes the person, outfit, set and light. Make [Core Task] one sentence about what happens ("Animate the image: steam rises from the coffee as the morning light moves across the table"), refer to things briefly (she, the cup, the wave), and spend the steps on what moves and the camera. Describe only what is new or changes; put what must stay exact in the constraints.
 
@@ -136,22 +140,22 @@ It names the shoe and the look in real terms, says the shoe itself changes and k
 
 ### Run, look, change one thing
 
-Run (a 480p test take for anything ambitious), look, then change one thing:
+Identify the smallest useful repair before considering a new take.
 
-- Something drifted (the outfit, the face, the label, the sky): add a constraint for it by its defining features.
+- Identity drifted. Compare the first affected frame with the approved reference. For exact marks, restore matched artwork or the original shot.
 - The clip goes still at the end: name what keeps moving in the last step, or make the clip shorter.
 - A change came out as new objects: say "the X itself", same shape and place, where the change starts and how it spreads.
 - The moment came out weak: describe that one step more concretely (its energy, material, light), not the whole clip in more detail.
-- A moment lands at the wrong time and the time matters: add times to the steps.
+- A moment lands late. See if the trim or cue placement can move without breaking the adjacent cut.
 - The wrong person or look: describe them fully, or give a `--ref`.
 - An unwanted cut: "one continuous shot".
-- The final picture must be exact and keeps missing: add an end frame.
+- The final picture must be exact. Finish on the approved original and check the transition.
 
-Each run is a new take, so ambitious effects (transformations, spins, freezes, transitions) can take two or three takes for a great one. Tell the user, offer the 480p test and include it in the price you quote. The final is a new take at the size the user wants, so review it too; if a test take is already good and its size is enough, deliver it.
+If the existing take meets the brief and delivery size, keep it. Requote and cap any new generation within the approved budget.
 
 ## Dialogue
 
-- Speaker, verb, colon, the line in double quotes: `She looks into the lens and says: "Day three, and my skin is glowing."`
+- Name the speaker and quote only the spoken words, e.g. `She looks into the lens and says: "See the seam along the side?"` For a controlled read or recurring voice, consult `halleyfy-audio` and keep the approved speech separate.
 - Keep the user's words. Give the language when it isn't English, and the voice and delivery: "warm, late twenties, casual, a small laugh, close phone-mic sound".
 - One speaker per clip is safest. With two, name the speaker of every line.
 - Clean, complete sentences, about 2.5 words per second: at most 12 words in 5 seconds, 20 in 8. Finish a second before the end.
@@ -160,11 +164,11 @@ Each run is a new take, so ambitious effects (transformations, spins, freezes, t
 
 ## Text and logos
 
-Big shapes hold; small text warps. Keep headlines out of the video and add them in editing.
+Generated marks of any size can change. Keep headlines and exact logos editable and check their placement through motion.
 
 ## Use-case guides
 
-Read every guide that matches the job before you write the prompt (a vertical UGC ad matches two).
+Load the guide that resolves the current question.
 
 | Making | Read |
 |---|---|
@@ -200,7 +204,7 @@ Use `halleyfy verify clip.mp4 --seconds 8 --aspect 16:9 --audio --json` with the
 
 ## Before you hand it over
 
-Watch every video you made before handing it over: run `halleyfy watch <file>`, look at its sheet and read its transcript. If the picture or the speech is wrong, fix it before showing it.
+Review the actual export at speed with sound where possible. Inspect local frames around difficult cuts and compare speech to the approved script. Full `watch` can transfer media and incur charges. Use it only within approved scope. Identify any unchecked aspect.
 
 If `watch` can't run, don't skip the check without a word:
 
@@ -211,7 +215,7 @@ If `watch` can't run, don't skip the check without a word:
 
 - A person, product or place with no description in a prompt-only clip: the model invents one.
 - "X turns into Y" without saying it is X itself that changes, and how: new objects appear next to X.
-- Nothing named after the main event: the last seconds stand still.
+- Unintended stillness after the main event.
 - No line about music or speech: the model picks its own.
 - An action and the change during it split into two steps: the action happens twice.
 - "Cinematic", "epic", "stunning" instead of the actual light, lens and palette.
@@ -221,9 +225,9 @@ If `watch` can't run, don't skip the check without a word:
 - References with no binding lines: the model guesses which image is what.
 - Several edits in one `--video` instruction.
 - Length, aspect or resolution written in the prompt instead of the flags.
-- An end frame generated separately instead of edited from the start frame.
+- Endpoints that disagree on identity, geometry or light.
 - Starting a vertical video from a 16:9 image, or the reverse: it gets cropped.
 
 ## Use a Prism render
 
-When contract.protocols.guide is available, prepare a Blender or procedural MP4 with `halleyfy prism guide - --json` before upload. The command rebuilds streaming movie headers, strips audio and verifies every picture. Keep the original soundtrack separately. The halleyfy-cinematography skill covers motion, edit, endpoint preparation and local trajectory checks. Permission to render locally never authorizes transfer. Quote only authorized inputs and cap the job at the approved price.
+When contract.protocols.guide is available, prepare a Blender or procedural MP4 with `halleyfy prism guide - --json` before upload. It rebuilds streaming movie headers, strips audio and verifies every picture. Keep the original soundtrack separately. Choose motion for `--ref-video`, edit for `--video` or endpoints for frame inputs. The first two let the model see the whole move. Check landmarks at matching times with `prism trajectory` where supported, then inspect contact, occlusion and identity yourself. See `halleyfy-cinematography` for preparation and comparison. Quote only approved transfers and cap the job at the approved price.

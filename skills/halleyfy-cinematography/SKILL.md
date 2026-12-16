@@ -1,49 +1,30 @@
 ---
 name: halleyfy-cinematography
-description: Design lens, lighting, focus pulls, physical camera paths and continuity for individual Prism shots, from 3D blocking to generated footage and live-action plates.
+description: Direct camera, focus, lighting and physical continuity. Choose between footage, Blender, AI edits and motion references for precise reveals, parallax, product orbits or scene travel. Assess local and cloud GPU rendering.
 ---
 
-# Make the camera reveal something
+# Choose what the camera must prove
 
-Choose the information revealed by moving and the frame on which it becomes legible. If the audience needs time to read, budget a settled hold. Keep a locked shot when motion obscures the proof.
+What should the viewer discover, and when? Decide which parts must repeat exactly and where a new take can surprise you. A fixed camera with a traveling reflection can describe a curve. A moving camera earns its place when it reveals depth, a hidden surface or a change in relationship.
 
-For material, scale or dramatic lighting, read [Light the subject](references/lighting.md). For macro reveals, architectural depth or a move through an object, read [Perspective and travel](references/travel.md). Treat these as shot design. Check what the installed renderer can express before promising the effect.
+## Which parts need control?
 
-Record frame rate, sensor width, focal length, distance, subject height, horizon, focus target and light direction. Plot foreground, subject and background in a top view. Use a near occluder for parallax, then check it clears the action. Dolly to change perspective, change focal length to reframe from one position. Match eyelines and screen direction before crossing the action axis. Show the crossing or cut through a neutral angle.
+- **A moment or mood.** For a loose handheld observation or an atmospheric insert, existing footage or direct generation can suffice. Give `halleyfy-image` or `halleyfy-video` the viewpoint, motivated light, action and intended finish. If an approved shot already works, preserve it.
+- **A path or interaction.** When timing, perspective, contact, occlusion or a repeatable move drives the shot, favor [blocking in Prism Blender](references/render.md). Start with simple geometry, physical dimensions and keyed camera poses. Inspect clearances, projected scale and the moment of reveal. Direction notes alone never move the camera.
+- **A precise move through a believable world.** Use the rendered motion to guide an AI take (`--ref-video`) when the world can change. If the existing render is close, a focused edit (`--video`) can change the finish. Preserve exact movement and identity in the original layers wherever drift would break the brief. See [hybrid shots and comparison](references/guidance.md) for both routes, endpoint limits and bringing generated images into 3D.
+- **An exact product.** Consult `halleyfy-product` for approved views. A front photo can anchor a settled hero. An orbit needs reliable coverage of every exposed face. Use matched plates or an accurately textured source for the protected object. A flat label floating over a turning proxy will slide.
 
-## Block the move
+## Choose where to render
 
-Use the [editable camera studies](assets/rigs.json) as camera objects for compatible Prism Blender scene data. Each uses 48 frames at 24 fps and metre-scale geometry centered near Z=1. The angle and roll are in degrees. Radius is horizontal distance from the target. Height is relative to that target. Lens is in mm. Omit focus to follow the target, or key focal distance explicitly. When changing length, rescale key times to distinct integers, preserving frame zero and the final frame. Default keys ease to rest. When the installed scene planner accepts continuous interpolation, use it for an uninterrupted sweep through multiple keys. Repeating an angle, distance or target coordinate creates a hold in that channel.
+Check `halleyfy capabilities --offline --json` for `contract.protocols`, `contract.blender.example` and the selected local image. Planning a scene works even without a renderer. For a treatment alone, explain feasibility without starting setup.
 
-- **Flyby** moves through a low three-quarter view and banks slightly while climbing past the subject. Use continuous interpolation. Check that the middle keys keep moving and the edge light clears the silhouette. Use a motion track on a light to time its power and color to the turn. Use a separate object motion track for full position and rotation keys, without spin or drop. Both tracks begin at the static values and span the whole shot.
-- **Landing** moves from a high wide view into a low arc. Keep the shadow and both approach and rebound visible at contact. Use the warm key to describe shape and a cool edge to separate it from the floor.
-- **Threshold** moves straight through a foreground opening. Place the jambs between camera and subject. Check the lens clears the wall and the destination never jumps across the frame.
-- **Handoff** holds the viewpoint while shifting attention between two planes. Place details at both focus distances, offset laterally to avoid hiding the far subject. Inspect real depth of field before increasing blur.
+- **Local Cycles CPU** suits private work, iteration, editable scene files and render passes. Check `halleyfy prism compute --json` where Docker is available. See [local rendering](references/render.md) for preview cost, emulation and recovery.
+- **Halleyfy cloud GPU** can make sense for costly frames, slow local previews, tight deadlines or a missing local worker. Weigh potential time savings against transfer rights, the USD ceiling and the need to assemble PNGs locally. See [GPU planning, quotes and assembly](references/gpu.md). A missing local worker says nothing about hosted availability. Only the completed frame and receipt confirm execution.
 
-Render low-sample endpoints, quarter points and contact frames before a full take. Watch at normal speed to catch a pause, roll or focus hunt. Inspect motion blur and silhouettes at the narrowest crop. If framing fails, adjust the camera or blocking before spending on detail.
+Never install components, switch to paid compute or send a scene on the strength of a local limitation. Verify rights, transfer scope, current quote, approved total and enforced cap for paid work. A separate generation using the render needs its own permissions and price.
 
-For a 3D request on a compatible build, [render a scene from the harness](references/render.md). Start from the built-in example or customize the [original mechanical rotor](scripts/rotor.mjs) under the [MIT license](assets/LICENSE). Inspect the framing before requesting every frame.
+## Direct the shot
 
-## Protect the result
+For macro detail, entrances, focus pulls or uninterrupted travel, use [perspective and travel](references/travel.md) and adapt the [camera studies](assets/rigs.json) to the subject. For portraits, reflective surfaces or matching a real plate, see [lighting and photographic continuity](references/lighting.md).
 
-Check actual tools and model inputs. A camera description in a Director board is a production note. Only use a compatible renderer or guidance route. Preserve the scene, camera samples and exact product layers. Compare the projected position of three landmarks at the start, turn and end of any generated take. Reject drifting labels or changing geometry. Fix the background separately where possible. Record the selected take, reason and remaining defects.
-
-Keep work local unless upload permission is explicit. Require a current quote, approved USD budget and enforced job cap before a paid render. Preserve rights and locked sources. Never install or pay as a fallback for missing tools.
-
-## Turn approved artwork into a model
-
-If contract.protocols.mesh is 1, use `halleyfy prism blender mesh - --json` or local prism_mesh with a request. Supply version 1, a unique lowercase object id, source with a simple assets/ PNG path and its sha256, detail from 8 to 64, mode and channel. Use the renderer's verified media tools.
-
-For a turned product choose lathe with alpha on an upright transparent cutout, or luma on a white profile against black. Remove perspective, shadows and any detached elements first. The method revolves the full width of each occupied row. Never present the result as a reconstruction of unknown surfaces. For terrain or embossing choose relief with a bright-is-high luma height map. Preserve source permissions and the geometry digest. Add the returned object to scene.objects. Check scale, first contact, side view and label drift before final rendering. Keep exact type and logos separate.
-
-## Guide and check a generated take
-
-Use the [guided shot workflow](references/guidance.md) for a moving render, endpoint pair or precise edit. Prepare the picture offline, inspect it and obtain upload permission before a quote using media. Compare the result to the original at matching timestamps. Track distinct foreground and background landmarks separately. Preserve locked product layers and reject altered marks or invented obstructions.
-
-## Check local capacity
-
-When contract.protocols.compute is 1, use `halleyfy prism compute --json` or prism_compute with no arguments before a costly local render. Check the selected image, engine, reasons, memory and CPU allocation. A missing image or inaccessible engine needs local setup or recovery. On ARM, verify x64 emulation with one preview frame. Maximum slots are theoretical ceilings for one worker type on an otherwise empty engine. Never add them together or assume they are free. Start with a single batch and reuse its receipt. A software WebGPU adapter is not proof of GPU acceleration. Local limitations never authorize a remote job.
-
-## Use optional distributed rendering
-
-Only when authorized for external rendering, follow the [GPU frame procedure](references/gpu.md). Local Blender remains available without a Halleyfy charge. The presence of the planning tool does not guarantee capacity. Never send a local-only mesh, scene, camera move or identifiable subject to a provider without the required rights.
+Choose preview frames around the riskiest change, then watch the movement at normal speed when available. Compare fixed landmarks at different depths, check the tightest crop and inspect protected details at delivery size. Keep the scene, camera evidence, source permissions and selected take with the edit. If the generated picture breaks the move, preserve the original and fix only the affected layer.

@@ -1,6 +1,6 @@
 # Other angles of the same product or scene
 
-For a set of views of one product (a product page, a catalog) or of one scene from several camera positions (a storyboard, start frames), made from a single photo. It is the workflow in `consistency.md` with one difference: the camera moves and everything else stays.
+For exploratory coverage of a product or a storyboard, keep the same subject and vary the camera. For a catalog or an exact reveal, use approved views or a verified model. A single still cannot show what lies behind the object. If a sequence needs repeatable camera positions, consult `halleyfy-cinematography` before generating separate images.
 
 ## Workflow
 
@@ -12,11 +12,7 @@ For a set of views of one product (a product page, a catalog) or of one scene fr
 
 ## Parts the photo doesn't show
 
-The back, the other side, the sole or a face the photo hides get made up, and differently in each run unless the spec describes them.
-
-- Describe each hidden part once in the spec, in the same words for every run: "black rubber outsole with a fine wave tread".
-- On a real product's page a made-up side can be wrong. Tell the user which views are invented, and ask for photos of the sides that matter. Pass them as extra references: "Image 3 is the back of the shoe."
-- The other side of a near-symmetric product comes out as a mirror copy of the first. Leave it out unless the user has a photo of it.
+Use separate, cleared views for visible surfaces when available. Specify which view supplies which detail, e.g. “Image 3 shows the outsole.” A symmetrical outline can still hide different printing or fasteners on the other side. With incomplete coverage, narrow the angle or flag the missing source. Any invented surfaces belong only in clearly identified concepts.
 
 ## Product views
 
@@ -57,7 +53,7 @@ The back, the other side, the sole or a face the photo hides get made up, and di
 ## Example (one view of a set)
 
 ```text
-Use: one of nine product page images of the same shoe, each from a different camera position.
+Use: one concept view of a fictional shoe for a storyboard.
 Show the same shoe from a new camera position: change only the camera position and framing to the SHOT below; keep the shoe, backdrop, light and color as in Image 1.
 Image 1 is the product: keep its shape, knit, colors and every detail exactly. Image 2 is the original photo, for detail only: ignore its splash and floating pose.
 PRODUCT: black slip-on sneaker, black engineered knit upper with tonal curved lines and a perforated forefoot, black sock collar, a thin round black cord loop rising just above the back of the collar, smooth black heel counter, thick grey midsole, translucent orange air pod at the heel, black rubber outsole with a fine wave tread.

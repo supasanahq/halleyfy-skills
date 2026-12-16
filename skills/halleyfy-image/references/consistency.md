@@ -28,4 +28,4 @@ There are no seeds. Consistency comes from fixed references plus a fixed written
 
 ## For video
 
-Make every start frame this way, so the clips cut together. The video keeps whatever the frame shows. The canonical references also work directly as `halleyfy video --ref` images when the framing can be left to the video model.
+For a chosen opening use a checked [start frame](start-frames.md). Use canonical references directly as `halleyfy video --ref` images when the model can choose the framing. In both cases check identity, wardrobe and product markings through the cut.

@@ -2,11 +2,17 @@
 
 For product heroes, packshots in motion, turntables, food and drink, and app or tech promos.
 
-## Start from a frame, or bind a reference
+## Decide which surfaces have to be true
 
-Make the start frame with `halleyfy image` and the user's product photo as a reference, so the shape, colors and label are right before anything moves. Big logos survive motion; small label text drifts, so keep the label large and front-facing, or accept that it will soften.
+For an exact packshot, use approved product photography or a verified render. Let light, atmosphere or activity behind the product move independently. Match the plate's horizon, color, contact shadow and reflections. A locked front photo works for a fixed view. It will look flat on a camera arc that exposes a side.
 
-Without a start frame, give the product photo as `--ref` and bind it: "The bottle corresponds to Image 1, adopting its shape, label and colors." References steer the look but don't fix the composition; when the opening frame matters, make a start frame instead.
+For a concept with freedom to interpret the product, start from a checked frame or give the product photo as `--ref` and bind it. “The bottle corresponds to Image 1, adopting its shape, label and colors.” Compare the result against the source before use. Even a large mark can change.
+
+## Turntable, pass-through or measured move
+
+If the viewer must see a particular face at a specific time, start from real coverage or plan the camera and occluders with `halleyfy-cinematography`. A Blender proxy can establish scale, parallax and timing. For a heavy render compare local capacity with a cloud GPU quote if authorized. For an AI finish, [guide a new environment or edit the render](edits-and-references.md). Check the generated camera travel against the original. Keep exact moving elements from approved footage or rendered layers.
+
+For a full turn, verify every visible face, including seams and back printing. A revolved silhouette cannot supply label artwork. Use a matched, textured product render or turntable capture when needed. If only a front photo is cleared, propose a smaller reveal that keeps the face intact. Joining invented side views cannot establish accuracy.
 
 ## Say how it moves
 
@@ -17,27 +23,27 @@ A product can stay still while light, liquid, steam or the camera move, or it ca
 - Environment: condensation beads sliding, steam rising, dust in a light beam, water rippling around the base.
 - Sound: one effect tied to a visible event ("a crisp click as the cap seats"), room tone, "no music" unless the user wants music.
 
-## Example: product hero (8 s, from a frame)
+## Example of a loose concept from a frame
 
 ```text
 [Core Task]
 Animate the image: the camera circles the perfume bottle as light plays across the glass.
 
 [Plot Summary]
-1. The camera orbits slowly around the bottle at its height, from the front toward a three-quarter view.
-2. A soft highlight glides across the glass as it turns, and two beads of condensation slide down its side.
+1. The camera arcs slowly around the stationary bottle at its height, from the front toward a three-quarter view.
+2. A soft highlight glides across the curved glass and two beads of condensation slide down its side.
 3. The camera settles on the three-quarter view while the highlight keeps moving slowly over the shoulder of the bottle.
 
 [Audio Style]
 Faint cool room tone and one soft glass ting as the camera settles. No music.
 
 [Camera & Core Constraints]
-One continuous shot. The label and the black background stay as they are.
+One continuous shot. The amber stopper stands out against the black background.
 ```
 
 ## Food and drink
 
-A macro lens, very shallow depth of field, a slow pour or drizzle, backlight through the liquid, steam or condensation, sizzling or pouring sound. Hands from above if someone is cooking; keep them simple (one slow motion, no fiddly knife work).
+Choose a distinguishing material behavior. A narrow backlight can pick out mist against a dark surface. A low view through glass can show a rising fill line and the background bending at the rim. Watch whether drops merge, leave trails and follow gravity, and whether a splash starts at contact. Keep enough depth of field to see the action. Put the sound of the pour at its source.
 
 ```text
 [Core Task]
@@ -57,12 +63,8 @@ One continuous macro shot, a slow push-in.
 
 ## App and tech promos
 
-Screens are text, and text warps. Start from a frame that already shows the real interface (a screenshot placed on the device with `halleyfy image` and the screenshot as a reference), move only the hands or the camera slowly, and add the real UI in editing if it must be crisp. Never ask the model to invent a working UI in motion.
-
-## Turntable or 360
-
-The model has to invent any side of the product it hasn't seen. Show it the sides: the front view as `--image` and the side view as `--end-image` (both made with `halleyfy image` from the product photos, same backdrop and light), with "a slow orbit from the front to the side view". For a full 360, chain clips (front to side, side to back, back to front), each ending where the next starts. Without frames, two `--ref` photos of the product from the front and the back, bound as one: "Image 1 and Image 2 show the same bottle from the front and the back; it appears once."
+Keep a real screen capture for a feature demonstration. Choose a straight-on view or a verified perspective match. Inspect every interface change after assembly.
 
 ## Product in someone's hands
 
-Bind both: "The woman corresponds to Image 1, adopting her face, hair and clothing. The bottle corresponds to Image 2, adopting its shape, label and colors." Then tell the steps with their names: "The woman picks up the bottle and turns its label toward the camera."
+For a generated concept, bind the person and product to separate images. Describe which hand reaches, how the weight shifts and what the fingers cover. Check [grip and release](performance.md) and keep essential printing readable. When exact hand contact proves a product claim, prefer an approved demonstration.

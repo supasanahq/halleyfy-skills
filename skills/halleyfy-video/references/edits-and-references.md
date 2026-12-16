@@ -1,5 +1,17 @@
 # Reference images, reference videos and edits
 
+## What should survive the generation?
+
+An approved render can serve two different purposes. Choose based on what you want to keep. Preserve the source and verify the resulting movement, duration and framing at matching times.
+
+| Intent | Example |
+|---|---|
+| Reuse movement while inventing the scene | With `--ref-video` and `--ref`, “Follow the low camera flight in Video 1, clearing the arch before rising. Image 1 supplies the rain-dark stone and pale sky. Keep the courtyard opening clear.” |
+| Keep the existing composition and change a surface | With `--video`, “Give the courtyard stones a thin film of rain. Retain the arch, the timing of the rise and the original sky.” |
+| Keep the path and lettering exact | Retain approved moving artwork or footage in the edit. Use generated material only where it matches. If it slips at the crossing, preserve the original there. |
+
+Use `halleyfy-cinematography` for motion guides from Blender, optional cloud rendering and drift checks. The model sees pixels, so even a direct edit can change the camera move.
+
 ## References: who, what and how it moves
 
 For a new shot use up to 50 images (`--ref`), 10 MP4/MOVs (`--ref-video`) and 10 MP3/WAVs (`--ref-audio`). Keep inputs to 45 seconds total per medium. Separate references from first and last frame controls. Name Audio 1 in the prompt and state whether it guides rhythm, voice or mood. Obtain consent before using a voice.

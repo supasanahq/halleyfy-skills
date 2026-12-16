@@ -12,7 +12,7 @@ Anything a real model does on set works: a walk toward the camera while it dolli
 
 ## Changing the outfit
 
-Outfit changes work as a change on the body, as a wipe, or as a cut. Tell it as a process: what triggers it (mid-spin, a sheet of fabric crossing her, a doorway), that the garment itself changes, where it starts and how it spreads, what it becomes and how it moves, and that she wears only the new outfit from then on. When the new outfit is a real product that must look exact, pin it with an end frame (the start frame edited into it, same pose). More in `effects-and-transitions.md`.
+An outfit can transform on the body, appear after a wipe or change on a cut. Describe the trigger, where the change starts, how it spreads, the new fabric and how it settles. If the garment must match exactly, reveal a verified shot of the actual item. See [effects and transitions](effects-and-transitions.md).
 
 ## Example: fashion film (8 s, prompt only)
 
@@ -34,7 +34,7 @@ One continuous shot, the camera dollying back ahead of him from a full-length vi
 
 ## Beauty
 
-Close-ups hold up best: skin, lips and eyes with the light moving across them. Ask for "real skin texture" in the start frame or the description. Keep the motion small: a blink, a slight turn, a drop of serum sliding.
+In close-up, check how the light catches the eyes, lips and skin during a turn. A small movement can reveal texture. See [performance](performance.md) for natural eyelines and changing highlights.
 
 ## Series
 

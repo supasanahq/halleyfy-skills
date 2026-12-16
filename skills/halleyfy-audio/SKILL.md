@@ -1,29 +1,30 @@
 ---
 name: halleyfy-audio
-description: Create Halleyfy narration, sound effects or music, isolate speech or change a voice with permission. Use for audio direction and technical listening checks.
+description: Direct natural speech, emotion and timing in Halleyfy. Choose recorded audio, preset voices or Fish Audio reference speech with consent. Design, mix and review effects, music and dialogue.
 ---
 
 # halleyfy audio
 
-For a scored launch, sound design across shots or a music-driven edit, read [Score, sync and silence](references/score.md) before choosing or generating individual sounds. For a single voice or effect, go directly to its guide.
+For a scored launch, sound design across shots or a music-driven edit, use [Score, sync and silence](references/score.md). For a specific sound, follow the relevant guide below.
 
-Three commands work with a voice:
+## Choose the performance
 
-- `halleyfy speak` turns text into an .mp3, in one of 21 voices.
-- `halleyfy revoice` says a recording's words again in another voice, with the same timing. From a video it also saves the video with the new voice.
-- `halleyfy isolate` pulls a clean voice out of noisy sound or a video.
+Decide who is speaking to whom, what just happened and what should change in the listener. Translate that into audible choices. Someone reassuring a friend across a table might start gently, leave space for a reply and lower their voice on the final word. Someone trying to reach the same friend across a platform needs projection and a clear attack. Leave room for the scene to do some of the work.
 
-A fourth, `halleyfy sound`, makes sound effects and soundtracks (see "Sound effects"). A fifth, `halleyfy music`, makes music (see "Music").
+| What the scene needs | Options |
+|---|---|
+| An approved performance already exists | Keep the recording. Edit timing and mix locally in Prism. Consider `isolate` for noise or `revoice` for an authorized change of voice that should keep the words and timing. |
+| Original narration with a stock voice | `halleyfy speak` offers 21 ElevenLabs presets. Choose for the character and register. See [preset delivery](#write-a-preset-line) and [voice editing](references/voice.md). |
+| A new line from a cleared speaker, a pinned voice or a directed Fish Audio performance | Read [Direct a Fish Audio performance](references/fish.md). For a permitted one-off sample, consider Cast `reference`. Use plain words with separate phrase-level `emotion` and `cue` fields. Cast `speak` is a distinct, gated saved-voice operation. |
+| A physical event, room sound or musical phrase | Choose [effects](references/sound-effects.md), [music](references/music.md) or an existing stem by what must land on the cut. |
 
-halleyfy picks the model. You write the line and choose the voice. The voice reads the words you give it, so the text is the whole brief: write it the way it is said, with the pauses and the delivery you want.
+When the performance carries the story, listen to the exposed line first. Keep breaths that explain effort or hesitation. Check the word that turns the scene against the picture and the quieter parts against the mix. A transcript alone cannot tell you whether the actor sounds convinced.
 
-## Audition and direct reusable voices
+## Check voice availability and rights
 
-Check `halleyfy cast discover --json`, then authenticated `cast discover --hosted` when allowed. Keep the 21 preset choices unchanged. Use `cast search` for eligible licensed candidates by language and title. Listen to a free `preview`, verify the commercial license for the intended use and select explicitly. For a designed voice, request one to four candidates in one design plan and save only a chosen candidate with authorization. A preview is temporary.
+For Cast, check `halleyfy cast discover --json` on a compatible build. With network permission use `halleyfy cast discover --hosted --json` to check the required operation, transfer fields, recipient and schema. Voice enrollment needs its own permission. Verify the release, exact samples, recipients, usage, locale and expiry with the owner. Never silently substitute a voice.
 
-For a real speaker, verify the release, exact samples, recipients and expiry with the owner. A one-off reference can authorize one reading. Reusable enrollment needs separate private permission, free capacity and a ready status. Never substitute another voice. For comparison, plan the same short line per selected voice. Approve only that number of auditions. Use `cast plan` and `cast execute` with the same request, transfer hash and USD limit. Resume the plan to find speech, duration and review state.
-
-Assign each speaker to turns. Keep spoken phrases separate from delivery cues, speed and English pronunciation overrides. Listen for name, stress, pauses and the final consonant. Time plain captions against the recording. Transcribe with locale, key terms, written or spoken numbers and verbatim choice. Preserve turn labels, events and chunk offsets. Reopen existing transcripts without new charges.
+Keep plain captions timed to the recording. For an enabled transcription, choose locale, key terms, written or spoken numbers and verbatim treatment. Preserve turn labels, events and chunk offsets. Reopen existing transcripts without new charges.
 
 If a requested effect route is unavailable, state the gap. Offer a separate quote for original generated sound. Verify duration and loop boundaries before use. Never search stock or borrow personal credits. Use the existing recording-to-recording operation for timed voice replacement.
 
@@ -39,12 +40,12 @@ Don't pass `--local` or `--live` unless the user asks.
 
 ## Spending and recovery
 
-- Quote the exact inputs with `--dry-run --json`. A quote can upload references, audio or a proxy. Confirm permission to share the source before that step.
+- For Cast use the [plan, transfer approval and recovery procedure](references/fish.md#price-and-recover-a-reading). For standard media commands quote the exact inputs with `--dry-run --json`. A quote can upload references, audio or a proxy. Confirm permission to share the source before that step.
 - Use the user's approved budget. Without spending authority, report the maximum and wait. A login, a balance or permission to fund the account alone never authorizes generation.
-- Cap each job with `--max-cost` at its approved quote. Include variants, paid reviews and retries in the total. For several deliverables, use the project workflow in the halleyfy overview or sum every quote before starting. Never give each job the entire budget.
-- Keep the job ID and any uploaded file IDs. For an interrupted generation, reuse the same idempotency key and inputs or recover with `halleyfy jobs --json` and `halleyfy job <id> --wait --out ./assets --json`. Check the files before reporting success. Report paths, actual USD and anything you could not verify.
+- Cap each standard media job with `--max-cost` at its approved quote. Cast uses `max_cost_usd` in the execute request. Include variants, paid reviews and retries in the total. For several deliverables, use the project workflow in the halleyfy overview or sum every quote before starting. Never give each job the entire budget.
+- Keep job and file IDs. Recover an interrupted Cast stage with `cast resume` and the existing plan. For standard media, use the same idempotency key and inputs or recover with `halleyfy jobs --json` and `halleyfy job <id> --wait --out ./assets --json`. Check the files before reporting success. Report paths, actual USD and anything you could not verify.
 
-## Quote the requested inputs
+## Quote a preset voice
 
 ```bash
 halleyfy speak "<text>" --voice Rachel --dry-run --json --out ./audio
@@ -52,30 +53,22 @@ halleyfy speak "<text>" --voice Rachel --dry-run --json --out ./audio
 
 - The text is the argument, or `--text-file <path>` for a script in a file; text with a `"`, a `$`, a backtick or a leading `-` goes in a `--text-file`, where the shell can't change it. 1 to 5,000 characters.
 - `--voice <name>`: one of the 21 voices below, any case. The default is Rachel.
-- `--language <code>`: a 2-letter code like `en`, `de` or `ja`. See "Write the line".
+- `--language <code>` takes a two-letter code like `en`, `de` or `ja`. See [Write a preset line](#write-a-preset-line).
 - Files are saved in `--out` as `<job id>-<n>.mp3`. stdout is one absolute path per line; the cost goes to stderr. With `--json`, the paths are in `files` and the price is `cost_usd`. Use those paths in the next command.
 - `--dry-run` quotes without starting the job. It can transfer media. Check permission first.
 
-## Which command
+## Work with a recording
 
-| The job | Use |
-|---|---|
-| Words to speech: a voiceover, narration, a line | `speak` |
-| The same words in a new voice, keeping the timing (so lips still match) | `revoice <source> --voice <name>` |
-| A clean voice out of noise, wind, music or a room | `isolate <source>` |
-| A sound effect, an ambience loop, or a soundtrack for a silent or generated clip | `sound` |
-| Music: a bed under a video, a song that sings given words, or a score fitted to a clip | `music` |
-
-`<source>` for `revoice` and `isolate` is a sound file (.mp3, .wav or .m4a), a video file (.mp4 or .mov), or a `file_…` id (the id of a sound; `isolate` also takes the id of a video). From a local video, only its sound is uploaded; the picture stays on this machine.
+`revoice <source> --voice <name>` and `isolate <source>` take a sound file (.mp3, .wav or .m4a), video (.mp4 or .mov) or sound file ID. `isolate` also takes a video file ID. From a local video, only its sound is uploaded. The picture stays on this machine.
 
 - `revoice` saves `<job id>-0.mp3`. When the source is a local video it also saves `<job id>-0.mp4` (`.mov` for a .mov): the same picture, with the new voice at the video's length. Sound up to 5 minutes. `--clean` takes background noise out before the voice is changed; music and effects under the voice go with it.
 - `isolate` saves one `<job id>-0.mp3`, never a video: a clean voice usually goes into an edit. Sound up to 60 minutes.
 - The new sound replaces the clip's old sound track whole. When the music or effects are their own file, mix them back in with ffmpeg (example 2 in `references/voice.md`). `revoice` without `--clean` may or may not keep the sound under the voice as it was: that isn't measured, so check the result with `watch`, against the original's summary (its loudest moments and quiet gaps), and tell the user what you found.
 - `revoice` gives the whole recording the one voice you pick.
 
-## Voices
+## Preset voices
 
-Every voice is a stock voice, not the user's own. Match the voice to the use, and say which one you chose. With no preference from the user, narration and explainers suit Rachel, Brian, Bill, George or Lily; social and conversational reads suit Aria, Will, Jessica or Eric; news reads suit Sarah, Alice or Daniel.
+The following table covers stock voices for `halleyfy speak`. Say which voice you chose. Narration and explainers might suit Rachel, Brian, Bill, George or Lily. Try Aria, Will, Jessica or Eric for a conversation and Sarah, Alice or Daniel for news.
 
 | Voice | Sounds like |
 |---|---|
@@ -103,18 +96,18 @@ Every voice is a stock voice, not the user's own. Match the voice to the use, an
 
 Say it is a stock voice, not the user's own, when it matters (an ad, a testimonial). Keep the words the user gave you, and add no claims they didn't give (prices, results, guarantees).
 
-## Write the line
+## Write a preset line
 
 The voice says what you write, and writing for the ear is different from writing for the eye.
 
-1. **Punctuation sets the pauses.** A comma is a short breath, a full stop a longer one. Short sentences read crisply; a long sentence runs on without a breath. Break a line where the speaker would breathe.
+1. **Punctuation suggests pauses.** Break an unlocked line where the speaker would breathe. Listen to the result before placing it against a cut.
 2. **Write numbers, dates and symbols as they are said.** "Twenty twenty-six", "March third", "fifty dollars", "three point five percent", "nine a.m.". Spell out abbreviations and symbols: "versus", "and", "percent".
 3. **Tags in square brackets set the delivery:** `[whispering]`, `[laughs]`, `[sighs]`. Put one right before the words it changes: `[whispering] Don't wake the baby.` A tag counts toward the 5,000 characters and the price.
-4. **A name said wrong: write it in IPA between slashes**, the phonetic letters for how it sounds: `Our new lamp, /ˈluːmən/, is here.` Change only that word and run again.
+4. **For a mispronounced name, try IPA between slashes** as in `Our new lamp, /ˈluːmən/, is here.` Check the pronunciation by ear. Keep the written name in captions.
 5. **`--language` only when the text is short or mixed.** The text sets the language. A single word like "Gracias." or a line that mixes two languages may come out in the wrong one: add `--language es`.
 6. **Fit the length.** A voice reads about 2.5 words a second. For a clip, count the seconds it has, leave a second at the end, and write to that. Check the real length of the result with `ffprobe -v error -show_entries format=duration -of csv=p=0 line.mp3`.
 
-## Long scripts
+## Long preset scripts
 
 One run takes up to 5,000 characters (count them with `--dry-run`, which prints the characters it bills: `Cost: $0.0312 (300 characters)`). For a longer script, split it at paragraph breaks into parts of at most 5,000 characters, so every join falls on a pause. Run each part with the same voice and language, then join them in order:
 
@@ -137,7 +130,7 @@ A recording longer than 5 minutes for `revoice`: cut its sound into pieces (`ffm
 
 Describe one sound by what a microphone would pick up: its source, action, material, space and distance. "A heavy oak door slams shut in a stone hallway, short echo, close" is a sound; "epic" is a feeling. For several sounds, make one effect each and place each in at its moment with ffmpeg. `references/sound-effects.md` has the prompts and the commands.
 
-After a voice swap with `revoice --clean`, run `sound --video` on the new clip. It rebuilds the room sound and effects around the new voice.
+After a voice swap with `revoice --clean`, restore any approved ambience stems locally. If new room sound or effects would help, consider a separate `sound --video` quote.
 
 ## Music
 
@@ -157,7 +150,8 @@ Read the guide when the job matches.
 
 | Making | Read |
 |---|---|
-| A voiceover for a video, swapping the voice of a clip, one narration in several languages, cleaning a noisy recording | `references/voice.md` |
+| Fish Audio delivery, approved samples, auditions and phrase controls | [Direct a Fish Audio performance](references/fish.md) |
+| Mixing a voiceover, swapping the voice of a clip, one preset in several languages, cleaning a noisy recording | [Voice editing](references/voice.md) |
 | Sound effects, ambience loops, a soundtrack for a silent or generated clip | `references/sound-effects.md` |
 | Music: a short bed, intro or sting, a song from lyrics or a prompt, a style that needs its band or its language, a score fitted to a clip, a quieter or louder mix, cutting a track | `references/music.md` |
 
@@ -206,11 +200,11 @@ Tell the user what you checked.
 
 ## Before you hand it over
 
-Run the check above on every file you made, read what it says (the transcript, for a voice), and fix what is wrong before showing it.
+Review every deliverable within the authorized scope. Report what you heard separately from stream, timing and transcript checks. If a repair needs a new transfer or take, check the permissions and budget first.
 
 If `watch` can't run, don't skip the check without a word:
 
-- Not enough balance (exit 4): measure the file for free (`ffprobe` for the length, `ffmpeg -i line.mp3 -af volumedetect -f null - 2>&1 | grep -E 'mean_volume|max_volume'` for the level), tell the user the sound wasn't checked and why, and offer a top-up as in the exit-code table.
+- Insufficient funds (exit 4) still allow local listening where supported, `ffprobe` for length and `ffmpeg -i line.mp3 -af volumedetect -f null - 2>&1 | grep -E 'mean_volume|max_volume'` for level. Report the shortfall and any unchecked parts. Leave funding to the operator.
 - `ffmpeg_missing`: ask how to get ffmpeg (see "Choose the local path first"). Until then, say the sound wasn't checked.
 
 ## Common mistakes
@@ -220,10 +214,10 @@ If `watch` can't run, don't skip the check without a word:
 - Expecting music or effects to survive `--clean`: they go with the noise. Mix them back in afterward from the music's own file, or leave `--clean` off when the sound under the voice matters and then check the result: whether it stays as it was isn't measured.
 - More than 5,000 characters in one `speak` run: split at a paragraph and join the parts.
 - Numbers, dates and symbols written as digits and signs ("3.5%", "03/04"): the voice may read them in a way you didn't mean. Write them as they are said.
-- A hard name left as plain letters when it came out wrong: write it in IPA between slashes.
+- For a mispronounced name, check the route. Presets accept IPA between slashes. Cast supports English ARPAbet on a single word.
 - A short or mixed-language line with no `--language`: it may come out in the wrong language.
 - A voiceover longer than the clip it goes on: measure the .mp3 with `ffprobe` before mixing, and shorten the text, not the speed.
-- Handing over a voice .mp3 unheard: run `halleyfy watch` on it and read its transcript first.
+- Treating a correct transcript as proof of tone. Listen for intent, breath, emphasis and timing or say what remains unassessed.
 - `--at 0:40` on a sound file: refused, since one time saves a video frame. Give a span: `--at 0:40-0:55`.
 - `--vocals female` or `male` with no lyrics: refused. Use `--vocals any` and describe the voice in the prompt, or write lyrics.
 - Expecting `--seconds` to give a song its exact length: it is the length the model aims for, and songs often run longer. Measure the file. For an instrumental, `--seconds` is a real cut.

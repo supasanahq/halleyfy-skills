@@ -11,7 +11,7 @@ Every effect can be asked for: freezes, morphs, material changes, outfit changes
 5. **Give it a trigger and an energy** when that matters: "at its peak", "mid-spin", "as she steps through the doorway"; "suddenly", "in one smooth wave", "slowly spreading".
 6. **Give the next step something that moves.** After a freeze or a finished change, name the camera drift, the light, the hair or a small action. A finished state with nothing named holds a still picture.
 7. **Tie a sound to it.** "The instant it turns to glass the roar cuts out, leaving one high glass ring." The model also adds the ambience of what it shows, so a hard silence may keep a faint room tone; cut the track in editing when the silence must be total.
-8. **An end frame for an exact after-state.** When the result must look a precise way (a real product, a set design) and takes keep missing it, start from `--image` and end on `--end-image` made by editing that start frame. It calms the motion and makes the change morph toward the picture.
+8. **An end frame for a chosen landing.** Pair `--image` and `--end-image` when the path is open. For exact choreography, use a measured source or build the move with `halleyfy-cinematography`. Finish protected details on the approved asset.
 
 ## Bodies and outfits
 
@@ -20,7 +20,7 @@ Name the move and how it feels, then tell the change as a process on the body: "
 - Fabric and hair are where these clips come alive: say what they do (flares out, whips around, ripples, settles).
 - Say the result completely: "and from then on she wears only the gown; the jacket is gone". A layer that was only "transformed" can come back.
 - Say where she ends and what she does next: "lands facing the camera, then runs a hand down the fabric and glances over her shoulder".
-- When the new outfit is a real product that must look exact, pin it with an end frame (the start frame edited into the new outfit, same pose) and accept a calmer landing.
+- For a garment that must look exact, use the wipe to cut into a matched approved shot of the new outfit.
 
 ## Other effects
 

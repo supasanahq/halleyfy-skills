@@ -1,17 +1,17 @@
 # UGC ads and talking heads
 
-For creator-style ads, testimonials, reviews, spokesperson lines and anything where a person talks to the camera.
+For creator-style ads, reviews and spokesperson lines, follow `halleyfy-ugc` for permissions and evidence. Keep real testimonials tied to the authorized recording and approved claim. A fictional demonstration cannot substantiate a customer's experience.
 
 ## Start frame or references
 
-Make the start frame with `halleyfy image` as an ordinary phone photo: the person at arm's length, chest-up, face fully in frame, the product held beside the face with the label toward the lens, a real lived-in room, window light. 9:16 for reels and TikTok, 16:9 for YouTube. The product photo goes in as a reference so the bottle is right.
+For a selfie angle, try an ordinary phone photo with the person at arm's length, chest-up, face fully in frame, product beside the face, window light and a lived-in room. Use the delivery aspect. Check the product against the photo and preserve any [exact details](product.md).
 
 Without a start frame, give `--ref` the person first and the product second, and bind them: "The woman corresponds to Image 1, adopting her face, hair and clothing. The serum corresponds to Image 2, adopting its bottle, label and colors." Use the same references and the same binding lines for every clip of a series, so it stays one creator. A start frame still gives you more control over the framing.
 
 ## The line
 
 - One speaker. Two people talking in one clip can mix up who says what.
-- Speaker, verb, colon, the line in double quotes: `She looks into the lens and says: "Day three, and my skin is glowing."`
+- Name the speaker and quote the spoken line, e.g. `She looks into the lens and says: "See the little notch?"`
 - Clean, complete sentences. Put the delivery in the description ("with a small laugh", "excited but relaxed"), not in the line as "um" or "...".
 - Short: about 2.5 words per second, at most 12 words in 5 seconds and 20 in 8. Finish the line a second before the end and leave a beat.
 - Describe the voice and reuse the same words in every clip of a series: "a warm, casual voice, late twenties, light American accent, close phone-mic sound". Give the language if it isn't English.
@@ -20,7 +20,7 @@ Without a start frame, give `--ref` the person first and the product second, and
 
 ## Make it look filmed on a phone
 
-Ask for "handheld, with the small drift of a real arm" or "phone propped on the counter". A locked-off frame reads as a tripod, and a tripod reads as an ad. Leave out "cinematic" and "studio lighting".
+Choose where the phone could actually rest. A hand-held phone can drift with a reach. A propped phone can stay still while both hands work. Direct the [gesture and eyeline](performance.md) around what the speaker wants the viewer to notice.
 
 Count the hands. In an arm's-length selfie one hand holds the phone and the other the product: no other gestures. If she needs to touch her face or apply the product, use "phone propped on the bathroom counter" in both the start frame and the prompt.
 
@@ -28,12 +28,12 @@ Count the hands. In an arm's-length selfie one hand holds the phone and the othe
 
 ```text
 [Core Task]
-Animate the image as a selfie testimonial: she shows the serum to the camera and says one line.
+Animate the image as a selfie demonstration of a fictional serum bottle with a notched cap.
 
 [Plot Summary]
 1. She tilts the serum bottle toward the lens and smiles.
-2. She says in a warm, casual voice, late twenties, close phone-mic sound: "Day three, and my skin is literally glowing."
-3. She brings the bottle back beside her cheek and holds the smile, her arm drifting slightly.
+2. Glancing from the cap to the lens, she says in a warm, casual voice, close phone-mic sound: "See the little notch?"
+3. She holds it still just long enough for the viewer to find it.
 
 [Audio Style]
 Only her voice in a small tiled bathroom, faint room tone. No music.
@@ -48,4 +48,4 @@ Write it as several clips of one line each, from start frames made with the same
 
 ## Rules
 
-Invented people, or a real person only from their own photo with their clear permission (ask the user to confirm it); never public figures. The model may refuse photos of recognizable people. The voice is always generated: it won't sound like the real person, so say so. Don't put claims in the person's mouth that the user hasn't given you (medical results, prices, guarantees).
+Use fictional creators or a permitted subject with their own cleared photo. Exclude public figures. Verify likeness and voice permissions separately. For an approved recording or a consistent directed read, consult `halleyfy-audio`. Ordinary generated dialogue does not establish a speaker's identity. Check every claim and applicable disclosure.

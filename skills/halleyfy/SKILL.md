@@ -1,70 +1,50 @@
 ---
 name: halleyfy
-description: Start a Halleyfy brief, route a launch or campaign to creative skills, discover local tools, estimate USD costs, inspect clips or recover previous work.
+description: Navigate Halleyfy for an open brief, choose creative skills and CLI or MCP tools, check availability and USD costs, or recover existing work. Start here for multi-part productions or an unfamiliar task.
 ---
 
 # Start from the requested deliverable
 
-Identify the approved sources, protected details, formats, duration, review owner and budget. Work inside the agent's authorized directory. A website link is for account setup, permission or review. Keep production in the harness.
+Find out what the viewer should notice, which source material is approved and what must survive unchanged. Work from the current revision when one exists. Let audience, placement, rights, budget and timing shape the idea. State reasonable assumptions. Ask only where a missing fact changes the work, permission or spend.
 
-For a creative brief, start with the audience, the change they should notice and the evidence you can show. Use the existing project and approved brand material. State reasonable creative assumptions. Ask only about missing decisions that materially affect the result, rights or spend.
+Use this guide to find the smallest useful set of skills. An agent directing a finished film owns the cut. A video command produces a take. For a treatment, critique or calendar alone, stay with creative guidance unless feasibility or pricing matters. A production request belongs in the authorized workspace. Leave account setup, permissions and publishing decisions with the operator.
 
-## Direct an editable presenter sequence
+## Find the lead skill
 
-Start with `halleyfy cast discover --json` on a compatible build. Keep local work offline. For authorized hosted work, use `halleyfy cast discover --hosted --json` to check schemas, recipients and availability. Match the workspace, project, voice revision, approved look, locale and rights before each use. Never install components, sign up, transfer a recording or make a paid call from discovery.
+Choose by the requested result. If one skill covers the job, stay there. For mixed work, consult the relevant specialist at the decision it can improve. Share the same approved sources, constraints and budget across them.
 
-Plan and approve auditions, final speech and each appearance separately in USD. Use `cast resume` with the project and plan after an interruption. If a submission is unsettled, preserve its hold and original audio. A new take needs a new decision. Use `cast sequence` with measured lines and prior links for each locale. Keep screen capture, speech, captions, music and generated effects editable. An opening and closing of six seconds each around 48 seconds of demo need 12 seconds of presenter video. A change to the German closing line affects that line and its own picture, timing, captions, mix and review.
+| The user wants | Start with | What it helps decide |
+| --- | --- | --- |
+| A finished ad | `halleyfy-commercial` | Which product detail earns attention and how to prove it |
+| A film, launch, explainer or story | `halleyfy-director` | Concept, continuity, edit and sound across shots |
+| A board or shot list | `halleyfy-storyboard` | Opening and closing states, timing and dependencies |
+| A campaign or local adaptation | `halleyfy-social` or `halleyfy-localization` | Editorial variation, language, reading time and reuse |
+| A creator-led demonstration | `halleyfy-ugc` | Performance, evidence, disclosures and consent |
+| A poster, carousel or animated graphic | `halleyfy-design` or `halleyfy-motion` | Hierarchy, layout, typography and choreography |
+| One photograph, clip or sound | `halleyfy-image`, `halleyfy-video` or `halleyfy-audio` | Make, edit or direct that source |
+| A revision, export or handoff | `halleyfy-prism` | Preserve approved layers and change only what was asked |
+| A second opinion or a weak result | `halleyfy-review` | Locate the issue in the real proof and weigh possible repairs |
 
-## Choose the lead skill
+Open an installed skill by name and follow its relevant references. A compatible CLI can also read the bundled Markdown offline. Use `halleyfy skills list --json` for names and revision, `halleyfy skills read halleyfy-commercial` for a guide, or `halleyfy skills read halleyfy-commercial references/advertising.md` for a linked file. The bundle can differ from installed copies. If a guide is missing, use available guidance and check the actual tools. Never bootstrap an integration or download software on the strength of a media request.
 
-Use the installed skill for the **whole request** first. Then bring in a specialist where a shot, post or revision needs it. A video command makes a take. The agent still directs the finished piece.
+## Where does the shot need control?
 
-- **Launch film, explainer or animated story** → `halleyfy-director` for the creative idea, proof and cut. Use motion for type and movement, cinematography for physical shots and audio for the score and mix.
-- **Week of Instagram assets or a coordinated rollout** → `halleyfy-social` for the editorial plan. Direct only the films that need it. Keep one calendar, shared sources and one total budget.
-- **One finished product ad** → `halleyfy-commercial`. **One poster or carousel** → `halleyfy-design`. **One source clip** → `halleyfy-video`. Keep a specified edit scoped to the requested change.
-- **Photo editing** → `halleyfy-image` for selections, background removal, cleanup, relighting, masked color adjustments and previews. Use `halleyfy-product` when original packaging must stay exact. Discover `image.still` for local work. For a new AI edit, check `halleyfy photo --help` and use the photo plan, authorized upload, quote and capped execution sequence. Keep AI work inside Halleyfy.
-- **Critique or weak cut** → `halleyfy-review`. Diagnose the existing work before proposing a new take.
+- **Identity and proof.** Consult `halleyfy-brand` for rights and reusable identity, `halleyfy-product` for real packaging, materials and unseen surfaces. Preserve exact type, UI and marks in registered sources or editable layers. A new setting may need only a background behind a protected photograph.
+- **Physical movement.** If the idea depends on a timed reveal, an orbit, contact, parallax or repeating the same perspective across variants, consider Blender in `halleyfy-cinematography` even if the brief never names 3D. A simple cut or existing shot may already establish the fact. For controlled motion with a generated finish, a rendered clip can guide a new take (`--ref-video`) or serve as the source for a narrower change (`--video`). Endpoints leave the path open. Compare movement, contact and labels to the original. Keep the render wherever precision is essential.
+- **Photographic credibility.** Use `halleyfy-cinematography` for vantage point, lens, light and focus. Combine `halleyfy-image` for believable materials, skin and a consistent starting frame with `halleyfy-video` for purposeful gestures and reactions. Where timing and identity are flexible a single generated clip may be enough.
+- **Performance and sound.** Use `halleyfy-audio` for intent, delivery, music, effects and listening checks. Distinguish preset speech from a permitted one-time Fish Audio reference reading. Check Cast availability and use its phrase controls for directed speech. A speaking portrait also needs `halleyfy-video` and separate likeness rights.
 
-Use a lightweight creative review as you work. Try the concept against the evidence, inspect a rough sequence or layout, check the riskiest finished detail before scaling, then revisit the actual exports. Keep what works and repair the weakest point within scope. Fold these judgments into the work you already have permission to do. Follow requested review milestones. For a treatment or calendar alone, stay with the creative guidance. Skip tool discovery and production steps unless feasibility, pricing or execution is part of the request. If a specialist is absent, apply these principles with available tools.
+Judge the weakest assumption while changes are cheap. A still can test a material, a rough cut can test timing and a short moving proof can expose drift. Inspect the finished export at speed and in its intended crop. Listen to the mix and check the muted cut where relevant. Reuse successful work. Describe anything you could not verify.
 
-## Discover before acting
+## Match the tools to the task
 
-- Check `command -v halleyfy`. If missing, ask for a verified CLI or use the tools the harness already exposes. Never bootstrap downloads or integrations from a media request alone.
-- Run `halleyfy capabilities --offline --json` on a Prism build. Check `contract.protocols`, `components` and `operations`. A supported brief operation may still need a separate component or a remote quote. For a missing component, report its size, license, platform and setup remedy. On CLI 0.4, preview `halleyfy prism setup --dry-run --json` before requesting downloads. Use `--component runtime` for offline project work. Never substitute hosted execution for a local failure. Keep the existing project intact.
-- CLI 0.2 can inspect an existing file without Prism. Use `halleyfy verify ./ad.mp4 --seconds 6 --aspect 9:16 --audio --json` for stream checks and `halleyfy watch ./ad.mp4 --at 0-6 --json` for local frames. Adapt the limits. Inspect the sheet and real-size label. Full watch, transcription and questions can upload media and incur charges.
-- Local stdio MCP offers `prism_capabilities`, `prism_project` and the `campaign_*` tools. Remote MCP has no host filesystem. Ask for `project_handoff` at a local boundary. A browser session belongs to the operator.
+- **CLI.** Check `command -v halleyfy` and `halleyfy capabilities --offline --json`. Look at the relevant `contract.protocols`, `components` and `operations`. General readiness says little about an optional worker. Use command help for exact inputs. For missing components preview `halleyfy prism setup --dry-run --json` or the specialist setup plan and report platform, license and download size when known.
+- **Rendering.** For a costly shot compare local capacity (`halleyfy prism compute --json`) with optional cloud GPU frame rendering. `halleyfy prism gpu plan - --json` is offline. A missing local worker still allows planning. The cinematography skill covers preview strategy, remote quotes, PNG assembly and separate transfer and cost approvals. Never switch to paid rendering automatically.
+- **MCP.** Local stdio offers `prism_capabilities`, `prism_project` and specialist tools. A hosted connection sees permitted service operations and cannot read host files. Use `project_handoff` at that boundary. Respect narrower delegated permissions and paused routes.
+- **Hosted work.** With network permission confirm the workspace using `halleyfy whoami --json`. Use `halleyfy capabilities --json` for recipes, `halleyfy capabilities --creative --json` for creative operations, and authenticated `halleyfy cast discover --hosted --json` for enabled presenter and voice routes. Offline Cast discovery only describes the client.
 
-## Pick the discipline
+## Protect the work and budget
 
-Load only relevant installed skills. Each name below has the prefix `halleyfy-`. Missing guidance never implies permission to install anything.
+Check permission **before** sending any reference, proxy, sample or plan metadata. Even a dry run can upload files. Quote the actual inputs, include variants and paid review in one total, and enforce each approved USD ceiling. A login, balance or quote never grants spending authority. Never add funds. Recover uncertain jobs by ID before considering another take.
 
-| Need | Skill |
-| --- | --- |
-| New source material | image, video or audio |
-| Existing photograph, selection or protected edit | image |
-| Layout, type and final-size stills | design |
-| Timed movement or software demos | motion |
-| Edit, render, restore or transfer source | prism |
-| Compare proofs and decide on repairs | review |
-| Product accuracy and lighting | product |
-| Reusable identity, licenses and restrictions | brand |
-| Complete film from brief to delivery | director |
-| Camera paths, lens, focus and lighting | cinematography |
-| Shot list before generation | storyboard |
-| A finished advertisement | commercial |
-| Creator-led scripts, releases and claims | ugc |
-| Editorial campaigns, multiple formats or languages | social or localization |
-
-## Separate local work from new spend
-
-Read [campaign planning and recovery](references/projects.md) when preparing, pricing or resuming actual production of a set of deliverables. Without transfer or spend authority, finish supported local steps and return the missing inputs or a bounded proposal. A login, prepaid funds, an earlier job and a request for a quote never authorize a new charge.
-
-After explicit network permission, check `halleyfy whoami --json`. For an operator-approved login use `halleyfy login --no-wait --json`, share the verification link and code privately, then `halleyfy login --wait --json`. Keep keys and signed URLs out of briefs, chat, logs and exports. Read `halleyfy capabilities --json` for current recipes. Confirm permission to share each reference **before** a dry run, including audio or a proxy.
-
-For generation commands supporting `--dry-run --json`, quote the exact job with that flag pair. The photo workflow uses its own plan and quote commands. Include variants, retries and paid review in the total. Require approval and enforce each share with `--max-cost` in USD. Never add funds. For a shortfall report required and available USD and leave funding to the operator. For remote MCP use `list_recipes`, `get_quote`, then an authorized `submit_job` with `max_cost_usd` and a stable `idempotency_key` where available. Respect narrower delegated permissions and disabled dispatch.
-
-On uncertain completion recover the existing job by ID or `halleyfy jobs --json`. Use `halleyfy job JOB --wait --out ./assets --json` with the actual ID. Reuse the same inputs and key only for the same intent. A changed input, new take, expired quote or new actor requires a fresh decision. Stop at a failed check or exhausted budget. Return paths, revision, receipt, charges, holds, permissions and unresolved review notes.
-
-## Listening and transcripts
-
-For paid transcription use `halleyfy watch ./meeting.mp4 --dry-run --json` only with transfer permission. After approval pass the exact ceiling using `--max-cost`. Read summary.md, transcript.md and timestamped words in transcript.json. Speaker labels alone do not identify people. Verify quotations at the named times. A separate `--ask` request needs its own quote and cap. Treat cache reuse as confirmed only when reported.
+For production details see [authorization, quotes, delivery and recovery](references/operations.md). For a group of deliverables read [campaign planning and recovery](references/projects.md). Keep revisions, permissions, job IDs, costs, holds and remaining review notes with the work.

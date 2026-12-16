@@ -1,16 +1,16 @@
 # Start frames for video
 
-`halleyfy video --image <frame>` makes the image the first frame of the clip. The video keeps its subject, light, palette and framing. A good start frame does most of the work of a good video.
+`halleyfy video --image <frame>` sets the opening composition. Check that the subject, light and geometry stay consistent as the clip unfolds. For a precise journey through space, consult `halleyfy-cinematography` about a rendered motion guide instead. Frame inputs and references are separate modes.
 
 ## Rules
 
-- **Same aspect as the video.** Make it one of the video shapes: 16:9, 9:16, 4:3, 1:1 or 3:4. Any other shape gets cropped.
+- **Same aspect as the video.** Use the delivery shape supported by both routes to avoid an unintended crop.
 - **Plan the motion first, then frame for it.** Write down the one move the video will make (a push-in, a walk to the left, a turn of the head) and leave room for it.
 - **Room to move:** put the subject on a third, facing into the open space. Keep full body and feet in frame for walking, headroom above the head for push-ins, space around the hands for gestures.
 - **Nothing important on the edges.** The camera may drift; edge details get cut or warped.
 - **Sharp and readable:** sharp focus, no motion blur. For fast action (a sprint, a jump, a pour), pick a clean, readable moment of it: mid-stride with both feet visible, the pour just starting. Avoid awkward in-between poses.
 - **Toward or away from the camera:** center the subject and keep it small enough to grow (about 40% of the frame height for a run toward the lens), with open ground in front.
-- **No text.** Headlines, captions and small labels warp once animated. Big logos on a product can hold; fine print won't.
+- **Protect text.** Animation can warp any mark. Keep headlines and captions editable and preserve approved product layers.
 - **Set up the payoff.** If the video's moment is a wave crashing, show the wave rising. If it's a reveal, show the "before".
 - **Match the shot to the move:** a centered portrait for a push-in or orbit, a wide scene for a pan, a tall subject for a tilt.
 - **Vertical for reels and TikTok:** keep the face and the product in the middle band, about 35-45% from the top; the apps cover the top and bottom.
@@ -29,10 +29,10 @@ Photorealistic, sharp focus, no motion blur. No text, no logos.
 
 ## Before animating
 
-Look at the frame. If anything is wrong (hands, a face, a detail of the product), fix the frame with another image run. It is cheaper than finding out in the video.
+Inspect the starting pose, light and contact points. Can the hand actually reach the object? Which foot can move? Carry the eyeline and prop position into the performance direction. Resolve errors in the source or composition before buying motion.
 
 ## End frames
 
-An end frame pins the video's last moment, and the video calms down as it arrives there, so make one only when the last picture must be exact: an orbit to a set side, a zoom into a detail, a loop, a real product's after-state. Make it from the approved start frame with an edit run, changing only what differs at the end (the side view, the closer framing, the new outfit) and keeping the rest: "Image 1 is the first frame: keep the person, the clothes, the set, the light, the camera angle and the framing exactly. Change only <the after state>." Check that both frames have the same shape. For a loop, use the start frame as the end frame too.
+An end frame can steer the landing when the in-between movement is open. Use a matched approved view or a variation of the start frame. Check shape, color and perspective. For loops, compare direction and speed at the join even if both endpoints match. Use original artwork in the edit for a protected final hold.
 
-When the user asked only for the frame, hand over its path together with the `halleyfy video --image <path> --aspect <same> --seconds <n>` command that would animate it, and the price from a dry run if they want it.
+For a frame-only request, return the frame and any useful motion notes. A quote using that file needs transfer permission.

@@ -6,6 +6,8 @@ Try this brief with an approved product photo and an installed local renderer.
 
 > Make an editable poster and a matching 15-second vertical commercial. Keep the bottle and label intact. Show me the poster and three key frames. No uploads or spending. Report anything you cannot verify.
 
+Start with the [main skill](skills/halleyfy/SKILL.md) to choose guidance for a brief. When `halleyfy skills --help` includes `read`, the CLI can open its matching guides offline without installation. Try `halleyfy skills read halleyfy` or follow a reference with `halleyfy skills read halleyfy-cinematography references/guidance.md`.
+
 ## Check compatibility first
 
 | Environment | Available path |
@@ -71,7 +73,7 @@ Use `claude plugin update halleyfy@halleyfy` after refreshing the source. Remove
 
 | Skill | When to use it |
 | --- | --- |
-| [halleyfy](skills/halleyfy/SKILL.md) | Plan a brief, discover tools and account for spend |
+| [halleyfy](skills/halleyfy/SKILL.md) | Choose specialists, check available tools and account for spend |
 | [halleyfy-image](skills/halleyfy-image/SKILL.md) | Isolate, select, retouch and grade a photo or generate a new image |
 | [halleyfy-video](skills/halleyfy-video/SKILL.md) | Generate footage with reference continuity |
 | [halleyfy-audio](skills/halleyfy-audio/SKILL.md) | Direct speech, sound effects, music and dubbing |
@@ -80,7 +82,7 @@ Use `claude plugin update halleyfy@halleyfy` after refreshing the source. Remove
 | [halleyfy-design](skills/halleyfy-design/SKILL.md) | Lay out posters, thumbnails and responsive variants |
 | [halleyfy-motion](skills/halleyfy-motion/SKILL.md) | Choreograph kinetic type, shape changes and joins between 2D, 3D and live footage |
 | [halleyfy-director](skills/halleyfy-director/SKILL.md) | Choose a launch concept, demonstrate real software and critique the cut through delivery |
-| [halleyfy-cinematography](skills/halleyfy-cinematography/SKILL.md) | Block, light and verify motivated camera moves with editable rigs |
+| [halleyfy-cinematography](skills/halleyfy-cinematography/SKILL.md) | Control camera and light, compare rendering options and guide generated takes |
 | [halleyfy-storyboard](skills/halleyfy-storyboard/SKILL.md) | Plan shots, transitions and reusable references |
 | [halleyfy-commercial](skills/halleyfy-commercial/SKILL.md) | Direct a finished spot with a matching poster |
 | [halleyfy-ugc](skills/halleyfy-ugc/SKILL.md) | Prepare a creator ad with consent and truthful claims |

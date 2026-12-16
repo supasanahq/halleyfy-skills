@@ -1,6 +1,6 @@
 ---
 name: halleyfy-image
-description: Edit photos in Prism and Halleyfy. Remove backgrounds, select objects, remove or fill regions, relight, adjust colors, review and undo edits, or generate a new image.
+description: Generate photographs, realistic people, products and video start frames in Halleyfy. Isolate, retouch, fill, relight, grade or restore an existing photo in Prism.
 ---
 
 # Image editing and generation
@@ -8,6 +8,8 @@ description: Edit photos in Prism and Halleyfy. Remove backgrounds, select objec
 For an **existing photo**, start with [Edit a photograph](references/stills.md). Follow the examples for mask previews, selection refinement, regional color changes, protected edits, undo and handoff. Inspect the result in your harness. All AI operations go through Halleyfy. Use Prism offline for deterministic changes and approved assets.
 
 For a **new rendition**, `halleyfy image` turns a brief and up to 16 references into finished images. Reference generation may alter the original colors, lettering or geometry. For exact preservation isolate the subject and reuse the original pixels.
+
+For **photographic realism**, use [Direct a believable photograph](references/photography.md) to choose perspective, skin detail, reflections and tonality, or to diagnose a synthetic look. For a person in motion, choose the moment *before* the decisive gesture with `halleyfy-video`. For repeatable camera positions, occlusion or a product turn, consult `halleyfy-cinematography` about building the view in Blender. A single photograph only establishes the visible surfaces.
 
 ## Choose the local path first
 
@@ -48,7 +50,7 @@ halleyfy image "<brief>" --aspect 4:5 --resolution 2K --dry-run --json --out ./a
 
 The model fills what the brief leaves open with a default: a generic backdrop, flat light, a centered stock composition, a made-up label. Spend your words on what makes this image this one: the subject and what it is made of, where it sits, the light, the one striking element, the exact text. Concrete, visible words beat adjectives, and no two lines may conflict.
 
-Write it in this order, as plain sentences or labeled lines:
+Choose the details that resolve ambiguity. A simple change may need only a sentence. For a new composition, consider these questions in any order.
 
 1. **Use:** what it is for. "Hero image for a skincare launch ad."
 2. **Subject and scene:** concrete, visible things: materials, surfaces, props, place, time of day.
@@ -58,7 +60,7 @@ Write it in this order, as plain sentences or labeled lines:
 6. **Text:** the exact words in quotes, where they go, the type style, "exactly once", then "no other text".
 7. **Exclude:** "no logos, no watermark, no extra props", whatever must not appear.
 
-For people, give framing ("full body, feet included"), gaze, and how hands touch objects. Say "real skin texture" for faces that should not look airbrushed. Leave out keyword piles like "8k, masterpiece, hyper-detailed": they decide nothing and push toward glossy stock pictures. When a result misses, revise one instruction and check the new quote and spending authority before another take.
+For people, give framing, a point of attention and how the body meets its surroundings. “The weight of the bowl presses into her thumb” tells the model more than “hyper-detailed.” When a result misses, identify the cause and check the new quote and spending authority before another take.
 
 ## Generate a variation from references
 
@@ -69,7 +71,7 @@ For people, give framing ("full body, feet included"), gaze, and how hands touch
 
 ## Use-case guides
 
-Read every guide that matches the job before you write the brief.
+Open the guide that resolves the decision in front of you.
 
 | Making | Read |
 |---|---|

@@ -25,7 +25,7 @@ Her face on the right half of the frame; the left side falls into soft shadow. N
 
 ## Beauty close-ups
 
-Ask for "real skin texture" and "visible pores" or the face turns plastic. Name the makeup precisely (glossy lip, soft brown liner) and where the light catches it.
+Match [skin detail to the light and distance](photography.md). Name the makeup precisely (glossy lip, soft brown liner) and where the light catches it.
 
 ## Outfit try-on and product on a model
 
