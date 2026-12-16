@@ -25,7 +25,7 @@ Choose by the requested result. If one skill covers the job, stay there. For mix
 | A revision, export or handoff | `halleyfy-prism` | Preserve approved layers and change only what was asked |
 | A second opinion or a weak result | `halleyfy-review` | Locate the issue in the real proof and weigh possible repairs |
 
-Open an installed skill by name and follow its relevant references. A compatible CLI can also read the bundled Markdown offline. Use `halleyfy skills list --json` for names and revision, `halleyfy skills read halleyfy-commercial` for a guide, or `halleyfy skills read halleyfy-commercial references/advertising.md` for a linked file. The bundle can differ from installed copies. If a guide is missing, use available guidance and check the actual tools. Never bootstrap an integration or download software on the strength of a media request.
+Open an installed skill by name and follow its relevant references. A compatible CLI can also display bundled guides, examples and script source offline. Paths are relative to the skill root. Reading a file never executes it. Use `halleyfy skills list --json` for names and revision, `halleyfy skills read halleyfy-commercial` for a guide, or `halleyfy skills read halleyfy-commercial references/advertising.md` for a linked file. The bundle can differ from installed copies. If a guide is missing, use available guidance and check the actual tools. Never bootstrap an integration or download software on the strength of a media request.
 
 ## Where does the shot need control?
 

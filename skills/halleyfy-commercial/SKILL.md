@@ -7,6 +7,8 @@ description: Direct a finished product ad, conversion spot or commercial from ap
 
 Decide what someone should remember the next day. Pick a detail, action or sound that could belong only to this product. Use [Choose the argument](references/advertising.md) for a new spot or a weak hook. Tie copy to verified product facts. A sensory impression can make a powerful ad without implying a health or performance benefit.
 
+A new brief may come with no assets. Separate what the client supplied from what the concept would need. Explain how to obtain or create the decisive shot with the tools available. If an actor, location or finished plate is uncertain, give a viable way to preserve the idea without it. A rough concept can use a clearly provisional identity. Keep final product approval tied to the real pack or authorized artwork.
+
 ## What makes the idea work?
 
 Compare different ways to make the central moment believable. For example, the small give of a leather strap under a thumb might sell craftsmanship better than a long orbit. If the point is how a clasp disappears around a wrist, the changing angle and timing are the story. Choose the simplest technique that can show that difference. Let the sound anticipate, punctuate or contradict the picture.
