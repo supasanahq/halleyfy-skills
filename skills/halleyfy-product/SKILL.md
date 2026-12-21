@@ -5,6 +5,16 @@ description: Direct product photography, isolate a physical SKU and preserve lab
 
 # Preserve the real product across viewpoints
 
+**Choose a view that answers a buyer's question.** A straight-on packshot supports comparison. A grazing angle can show the depth of a stamped mark. A working hand reveals scale and resistance. Avoid an extreme perspective if relative size matters. Choose what form must remain visible when the highlight moves.
+
+### Shape what the product reflects
+
+For a dark glossy bottle the bright shape the camera sees may be the reflection of a large light card. Set up that shape to describe the curve. For brushed metal watch the grain and bevel. For translucent packaging test a rear light with separate fill on the print. See [Profoto's still-life lighting study](https://www.profoto.com/gb/en/still-photography/tips-tricks/food-still-life-lighting-techniques).
+
+> Image 1 supplies the upright bottle, shoulder profile and ribbed cap. Straight-on at label height. A tall soft strip reflects just inside the left contour, tapering over the shoulder. Keep the center dark behind the pale type. A thin cool edge separates the right side from the background. The grounded base has a short soft contact shadow. Leave room above the cap.
+
+For exact packaging, relight the approved photo within its allowed regions or build the environment around a locked product. For video, let the strip travel across the shoulder and stop before the label. Compare cap width, side seams, count of parts, print, material and contact shadow at the hardest angle. Reject a beautiful highlight that implies a groove the real bottle lacks.
+
 Identify which faces the shot will reveal and which features a buyer could verify. For a pitch about a fictional product, make the proposed design clear and keep its identity consistent. For a real one, work from approved artwork, dimensions, photographs, measured geometry or footage. A front view alone tells you little about a back seam or the wrap of a label.
 
 ## When the viewpoint changes

@@ -5,6 +5,18 @@ description: Direct camera, focus, lighting and physical continuity. Choose betw
 
 # Choose what the camera must prove
 
+**Block the viewer as carefully as the subject.** Choose what the audience can see from a specific place, which object hides or reveals information, and where focus must land. Set camera height and distance first. Choose the field of view to include the necessary context. [Nikon's focal length guide](https://www.nikonusa.com/learn-and-explore/c/products-and-innovation/understanding-focal-length) explains coverage. A physical [push-in](https://www.studiobinder.com/camera-shots/camera-movements/push-in-shot/) changes near and far relationships, while a tighter crop leaves the viewpoint in place.
+
+### Translate the setup into a shot
+
+For “make the gallery feel imposing,” give the space a human scale.
+
+> Begin knee-high behind a visitor, wide enough to see the polished floor and the top of a dark arch. Track left past the near jamb until a tiny figure stands beneath the entire vaulted roof. Keep the verticals upright. Stop moving when the figure stops. Hard afternoon light from the high right window catches dust in one band across the nave. The visitor stays in silhouette.
+
+If the story is about the visitor's reaction, turn around. Hold at eye height as reflected light travels across the face. Keep the arch soft. The first shot needs a near occluder and distant scale reference. The second needs an eyeline and a measured change in exposure. Put those choices in the actual prompt or camera keys.
+
+Inspect the first clear view after the jamb passes. Did the bright window steal the reveal? Dim or reframe that source before adding camera motion. Check the [framing and focus questions](https://learnaboutfilm.com/check-your-shot-with-abcdef/) and preserve the intended screen side across the cut.
+
 What should the viewer discover, and when? Decide which parts must repeat exactly and where a new take can surprise you. A fixed camera with a traveling reflection can describe a curve. A moving camera earns its place when it reveals depth, a hidden surface or a change in relationship.
 
 ## Which parts need control?

@@ -5,6 +5,16 @@ description: Direct a finished product ad, conversion spot or commercial from ap
 
 # Find the moment that sells the product
 
+**Pick the buying question.** Recognition needs a memorable link to the brand, consideration needs an answer to a real doubt, and a response spot needs a clear next action. Identify the approved evidence first. [Google's video advertising guidance](https://support.google.com/google-ads/answer/14783551) distinguishes the jobs of attention, brand recognition, connection and direction.
+
+### Translate a proposition into coverage
+
+For a fictional folding lamp, “perfect for small spaces” is vague. Make the question concrete. Can the lamp clear the space for a sketchbook?
+
+> One held view across a narrow desk. A large sketchbook bumps the lamp arm. Without moving the base, the artist folds the arm against its hinge. The same sketchbook slides into the cleared space. Stay wide enough to see the base and book edges together. Let the hinge click before the paper settles.
+
+Use verified footage or an accurate demonstration for a real functional claim. A generated concept can plan the coverage. For the companion still, show the folded profile and open sketchbook with a quiet corner for the approved action line. For a short cut preserve the obstruction, full motion and result. Trim the beauty opening first. If the viewer remembers only a nice desk, make the mechanism readable earlier and connect the ending to the approved product identity.
+
 Decide what someone should remember the next day. Pick a detail, action or sound that could belong only to this product. Use [Choose the argument](references/advertising.md) for a new spot or a weak hook. Tie copy to verified product facts. A sensory impression can make a powerful ad without implying a health or performance benefit.
 
 A new brief may come with no assets. Separate what the client supplied from what the concept would need. Explain how to obtain or create the decisive shot with the tools available. If an actor, location or finished plate is uncertain, give a viable way to preserve the idea without it. A rough concept can use a clearly provisional identity. Keep final product approval tied to the real pack or authorized artwork.

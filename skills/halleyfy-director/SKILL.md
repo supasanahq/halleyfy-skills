@@ -5,6 +5,8 @@ description: Direct a complete launch film, ad, animation or explainer from a br
 
 # Direct the production
 
+**Direct what changes for the viewer.** For a sequence, read [From treatment to production](references/scene-direction.md) before turning the idea into shot prompts. Decide what each department must carry into its own request. Check the actual words, sources and adjoining actions together. Carry decisions from a private board into the inputs that the artist or model receives.
+
 Use this for the whole film. For just a board, camera move or edit, use the relevant discipline if installed. Keep decisions and work in the customer's harness. Studio and extra review meetings are optional. Critique the work yourself as far as the available evidence allows.
 
 For each shot, separate what must repeat from what a performance or generation can invent. A product ad may need `halleyfy-commercial` for the promise and `halleyfy-product` for the evidence. A precisely timed passage through space favors a Blender camera study in `halleyfy-cinematography`. That skill covers cloud GPU rendering for heavy shots and the [hybrid choices below](#direct-a-hybrid-shot). Human behavior can carry a scene with a fixed camera. Use `halleyfy-image` and `halleyfy-video` to connect a specific look to an action and `halleyfy-audio` to direct its sound.
@@ -91,7 +93,7 @@ Each new job requires the exact total and an approved plan. Pass `--approve REQU
 
 ## Direct a hybrid shot
 
-Separate the shot's motion from its look before spending time on a polished render. For Blender staging, read `halleyfy-cinematography` references/guidance.md. Map each subject to its approved art and mark the camera path, action beats and contacts the silent guide must convey. If the user wants stills first, show those before taking the design into motion.
+Separate the shot's motion from its look before spending time on a polished render. For Blender staging, read `halleyfy-cinematography` references/guidance.md. Map each subject to its approved art. Separate the required camera or space cues from any performance the model should invent. Include detailed contact motion only when it matters and the guide performs it convincingly. If the user wants stills first, show those before taking the design into motion.
 
 For an unproven treatment, choose the shortest representative passage with the hard interaction and its recovery. Include a cut if continuity across it is the risk. Compare the moving proof to both the staging and the art before extending the method. If individual beats need different references or keep drifting, split at motivated cuts and match exit and entry poses, gaze and light. Preserve a required continuous move. Keep the blocking render as a timing reference if the look fails.
 

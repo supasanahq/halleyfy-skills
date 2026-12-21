@@ -5,6 +5,16 @@ description: Plan and produce weekly Instagram content, campaign calendars, Reel
 
 # Direct a campaign
 
+**Commission a different viewer action for each placement.** Someone discovering a technique needs the result early. Someone saving it for later needs usable steps. Someone already familiar with it may want to see a difficult exception. Keep one recognizable cue across the set while changing the information each piece earns.
+
+### Example • a visible mending series
+
+- **Vertical clip.** “Open tight on a yellow thread bridging a tear in blue denim. Pull back just enough to reveal the torn cuff. Stay on the needle crossing both edges. End on the repaired cuff bending.” Keep the seam clear of interface controls. Let the first pull supply the sound.
+- **Carousel.** Split the same method into the finished stitch, the underside, the entry point and the result under tension. Match the cuff orientation. Each panel answers a separate question, with editable annotations beside the seam.
+- **Cover.** “Macro of the final yellow stitch in the lower half. Plain denim across the upper third. Keep the two torn edges distinct.” Check it at actual grid size with the headline.
+
+For a proposed comparison, change one plausible cause, such as finished result first versus problem first. When authorized data exists, look at comparable placements. A replay peak may mean fascination or confusion. Inspect the moment before making a claim. [YouTube's retention guide](https://support.google.com/youtube/answer/9314415) explains how to interpret peaks and exits.
+
 Start from the requested outcome. For a calendar alone, return the editorial plan and any requested copy. Skip project commands and export steps. For finished assets, carry that plan through supported production and delivery. A simple resize or locale change can go directly to variant planning.
 
 - For a week of Instagram content, read [Plan the week](references/weekly.md).

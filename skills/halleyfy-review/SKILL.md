@@ -5,6 +5,16 @@ description: Critique a film, design or social campaign for story, pacing, motio
 
 # Review the work against the brief
 
+**Translate feedback into an observable creative problem.** A note such as “feels cheap” can point to weightless movement, unmotivated lighting, a weak idea or too many accents. Identify the first moment the illusion breaks. Separate what the evidence shows from what might have caused it. See [Frame.io on interpreting notes](https://workflow.frame.io/guide/receiving-feedback).
+
+### Give a revision an artist can act on
+
+- **Picture.** “At thumbnail size the specular strip reads as a second handle. Keep the silhouette. Narrow the reflection to the outer bevel.” Check against the original geometry before diagnosing a generation error.
+- **Performance.** “At 2.4 s the feet glide while the shoulders stay level. Keep the low tracking shot. Let the runner plant, compress and push off before the coat catches up.” Compare the guide, submitted prompt and returned take at the first divergence. A reference can carry a defect, and a prompt can explicitly reinforce it.
+- **Sound.** “The bell masks the only spoken price. Move its attack to the breath after the number, keeping the room tone continuous.” Compare at matched volume and listen quietly.
+
+Ask what the proposed change would sacrifice. Prefer a local fix for an editorial problem. If the necessary expression never appears, name the missing performance and the smallest new shot that could supply it. Treat untested prompt changes as hypotheses. Do not equate an attractive frame, file validation or a paid completion with audience comprehension.
+
 For a creative critique, a dull cut or a production in progress, use [Creative critique and revision](references/critique.md). Use the part suited to the evidence available. A narrow technical check can go straight to the relevant operation below.
 
 Start with what the viewer can see or hear. Identify the strongest moment to preserve and the most consequential gap. Tie any suggested change to the requested outcome. Review-only work ends with findings. Within an authorized edit, compare a focused correction against the previous proof and recheck the result in context. Keep creative judgment in the skill. No score, tool call or additional approval stage is required for a creative opinion.

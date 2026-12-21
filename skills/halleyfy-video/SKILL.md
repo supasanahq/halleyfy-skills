@@ -1,9 +1,15 @@
 ---
 name: halleyfy-video
-description: Direct a Halleyfy video take, realistic performance or guided camera move. Generate from text, images or motion references, refine a render, edit footage or continue a shot.
+description: Direct and prompt a Halleyfy video take, timed sequence, action animation, realistic performance or guided camera move. Generate from text, images or motion references, refine a render, edit footage or continue a shot.
 ---
 
 # halleyfy video
+
+**Direct the take before writing a command.** What will the viewer discover, whose point of view makes it matter, and what visible response proves it happened? Carry that decision all the way into the submitted words and inputs. For a simple request a single clear instruction may suffice.
+
+- For mixed references, timed cuts, a performance or several story beats, read [From a scene to a video prompt](references/directing.md). Write the shot progression, timing, light, performance and sound decisions the generation actually needs.
+- For a fight, chase, sports move, stylized animation or stiff proxy motion, read [Direct action and animated performance](references/action.md). Decide whether a video supplies camera travel, spatial blocking or a finished performance. Leave the rest free.
+- On a motion proof, evaluate the acting, physical cause, weight and recovery at playback speed alongside the artwork. Check the actual prompt and reference list against the brief before extending a technique to more shots.
 
 For a complete commercial consult `halleyfy-commercial`, for a film `halleyfy-director` and for a rollout `halleyfy-social`. In a sequence, take the shot's purpose, cut direction and protected details from the board. Check the result against both neighboring shots before requesting more footage.
 
@@ -12,7 +18,7 @@ For a complete commercial consult `halleyfy-commercial`, for a film `halleyfy-di
 ## Decide what the model can invent
 
 - **A feeling or an action.** A prompt may be enough. For a human moment, [direct the performance](references/performance.md) through intention, gesture, light and the timing of the cut. For a chosen starting pose or look, work from a checked still.
-- **A specific path, depth change or timed contact.** Prefer approved footage or design the move in Blender with `halleyfy-cinematography`. Weigh local previews against an authorized cloud GPU quote for demanding sequences. For Blender choreography with a new visual treatment, bind each approved look via `--ref` and the motion study via `--ref-video`. Reserve `--video` for a selective edit. See [using a render](#use-a-prism-render) and [binding references](references/edits-and-references.md).
+- **A specific path, depth change or timed contact.** Prefer approved footage or design the move in Blender with `halleyfy-cinematography`. Weigh local previews against an authorized cloud GPU quote for demanding sequences. For loose Blender staging with a new look, use `--ref` for each approved design and `--ref-video` for selected camera and spatial cues. Ask for a performance match only when that is the brief. Reserve `--video` for a selective edit. See [using a render](#use-a-prism-render) and [binding references](references/edits-and-references.md).
 - **An exact result.** Generated movement can drift even between correct endpoints. Preserve the measured render or footage wherever the path or contact must hold. Use generated surroundings where they match. Keep exact [product views](references/product.md), UI and lettering in verified source layers.
 
 ## Direct a photo presenter
@@ -76,37 +82,24 @@ An end frame may slow a landing or cause a morph. Match aspect, perspective and 
 
 ## Write the prompt
 
-For a simple take, describe the action and what matters at the cut. For a more involved generation, these optional sections can help separate appearance, action and sound. For edits, concentrate on the change.
+For a simple take describe the action and what matters at the cut. For a sequence, translate the creative plan into the actual prompt. Use whichever format expresses those decisions clearly.
 
-```text
-[Core Task]
-Generate a <kind of video> of <who or what, specifically> <doing what, where>. The whole film adopts <the look: light, palette, lens or film stock, mood>.
+- **Intent and references.** Name the change the audience will see. Assign each input its job, including anything the model is free to reinterpret.
+- **Shared direction.** Place the characters, props and light in a coherent space. Set the medium and the pace. Preserve only relevant constants.
+- **Individual shots.** Give the viewer a position, a focal point, a trigger, a response and a way out of the shot. Use local time ranges for deliberate cuts, reveals and sync points. Keep uninterrupted evidence in one view.
+- **Sound and finish.** Cue dialogue, effects or silence to the action. With separately mixed sound, carry those cues to the edit and submit visual directions.
 
-[Plot Summary]
-1. <The first thing that happens: what moves, and how.>
-2. <The next event.>
-3. <What keeps moving at the end.>
+### Match the writing to the risk
 
-[Audio Style]
-<Each sound tied to what makes it; music or "no music"; the dialogue, or "she stays silent".>
+- **Timing.** Set duration, aspect and resolution with the supported flags. Budget time inside the prompt for important beats and reactions. For several shots write the cuts explicitly. For example, “Shot 1, 0–2 s. The driver notices a movement in the mirror. Shot 2, 2–5 s. From the driver's seat, track the reflected sleeve until the passenger emerges.” Verify the actual frames in the edit.
+- **Camera.** Pick one dominant move per shot, or let a still camera reveal the action. State what comes into view and when the move stops. Choose “one continuous shot” when a cut would hide the proof.
+- **Transformation.** Identify what changes, where it begins and what remains. “The crest itself turns clear and hard. Glass spreads from crest to base along the same wave. The sea beneath keeps moving.” This gives the model less reason to add another object.
+- **Sound.** When generating sound, match each important cue to a cause, for example “The roar stops as the last ripple hardens. A single high ring hangs in the air. No music or speech.” For separate audio production use the silent option and spot the real cuts locally.
+- **Continuity.** Protect the risky detail, such as a grip through a turn or an inscription across a focus pull. Describe the final state and what keeps moving into the next cut. Avoid generic bans and contradictory instructions.
 
-[Camera & Core Constraints]
-<Shot size, lens, one camera move; "one continuous shot" if there should be no cuts; what must not change.>
-```
+**From a start image (`--image`).** The picture establishes the opening pose, light and geometry. Spend the prompt on what changes. “Steam rises from the cup. She turns toward the door. Hold close until the steam clears her eyes.” Specify any detail most at risk through the turn.
 
-1. **Describe what distinguishes this shot.** Keep the brief's facts. Supply useful missing context such as point of view, fabric, light direction and palette. Make consequential assumptions clear.
-2. **Put events in order.** Use strong verbs and real materials. “The wind lifts the silk train and her hair streams with it.” Keep simultaneous changes in one beat so an action like a turn happens once.
-3. **Write a change as a visible process.** Name the one thing that changes and say it stays the same thing ("the wave itself: same shape, same size, same place"). Say where the change starts and how it spreads ("from the crest down through the whole wave"), the end state in physical terms ("clear, solid glass catching the pale light"), and what carries on around it ("the sea at its base keeps moving"). "The wave turns into glass" on its own reads as "add glass near the wave".
-4. **Choose the landing.** A reading hold may need stillness. To carry momentum through a cut, describe what keeps moving, such as a sleeve settling or light sliding across a surface.
-5. **Tie each sound to what makes it.** "The roar of the rising wave; the instant it turns to glass the roar cuts out, leaving one high glass ring and faint wind." Choose the music on purpose: name its style and tempo when the piece would normally have music (fashion films, lookbooks, reels, hype edits), and write "no music" when a voice or the sound effects carry the clip. Then the dialogue, or "she stays silent" (silence is not the default). The model adds the ambience of whatever is on screen by itself.
-6. **One camera move per shot, in film terms.** Push in, dolly back, orbit, crane up, tracking, handheld, locked off; name a lens when the look depends on it. Write "one continuous shot" unless you want cuts: otherwise the model may cut on its own.
-7. **Constraints are for what is at risk.** The client's product or garment, by its defining features ("her strapless crimson gown keeps its long train"), or a background an effect could drag along. Say it once, positively. Generic bans (no blur, no distortion, no watermark) add nothing. If the user wants something kept out, add a last part, `[Negative Prompts]`, listing just that.
-8. **Length, aspect and resolution are flags, not prompt text.** Fit the number of steps to the length.
-9. **Use times to suggest pacing.** When a moment needs a cue, include its time, e.g. `Shot 2, 3–6 seconds`. Verify exact timing in the edit. Keep any frame-critical action on a source whose timing you control.
-
-**From a start image (`--image`).** The picture already fixes the person, outfit, set and light. Make [Core Task] one sentence about what happens ("Animate the image: steam rises from the coffee as the morning light moves across the table"), refer to things briefly (she, the cup, the wave), and spend the steps on what moves and the camera. Describe only what is new or changes; put what must stay exact in the constraints.
-
-**With references (`--ref`, `--ref-video`, `--ref-audio`).** Each kind is numbered in flag order: the first `--ref` is Image 1, the first audio is Audio 1. Video 1 is the source when present, otherwise the first video reference. In [Core Task], bind each reference to one thing and say what to take from it:
+**With references (`--ref`, `--ref-video`, `--ref-audio`).** Each kind is numbered in flag order: the first `--ref` is Image 1, the first audio is Audio 1. Video 1 is the source when present, otherwise the first video reference. Explain which features to take from each input and when they apply. For example, choose the relevant lines below.
 
 ```text
 The woman corresponds to Image 1, adopting her face, hair and clothing.
@@ -125,7 +118,7 @@ Two images of one person or product (front and side): say they show the same one
 [Core Task]
 Generate a sneaker commercial of a white leather low-top sneaker on a raw concrete plinth in a dark studio, its upper turning to polished chrome. The whole film adopts a hard white key light from the left, a deep black background and crisp product photography on a 100mm lens.
 
-[Plot Summary]
+[Action]
 1. The sneaker stands on the plinth while a thin haze drifts through the light beam behind it.
 2. The upper itself turns to chrome: the same shoe, same shape, same laces and stitching. Starting at the toe cap and spreading back to the heel in one smooth wave, the white leather becomes mirror-polished chrome that reflects the key light; the white sole stays rubber.
 3. Light glides across the chrome as the camera keeps circling, and the haze keeps drifting.
@@ -221,7 +214,7 @@ If `watch` can't run, don't skip the check without a word:
 - An action and the change during it split into two steps: the action happens twice.
 - "Cinematic", "epic", "stunning" instead of the actual light, lens and palette.
 - Generic bans and long lists of what stays the same: they add nothing, and "everything stays still" freezes the clip.
-- Times on every step when the order is enough, or frame-by-frame choreography.
+- Timing trivial gestures while leaving important shot boundaries or reactions ambiguous. Keep exact frame numbers in the edit or a controllable source.
 - Describing the start image again instead of what moves.
 - References with no binding lines: the model guesses which image is what.
 - Several edits in one `--video` instruction.
@@ -231,6 +224,6 @@ If `watch` can't run, don't skip the check without a word:
 
 ## Use a Prism render
 
-For Blender-guided generation, read `halleyfy-cinematography` references/guidance.md. Decide which cues can cross over from the render. A colorful stand-in can survive a request to redraw it. Check the actual reference list against the brief before quoting, especially if draft art, character sources and approved stills all share a folder.
+For Blender-guided generation, read `halleyfy-cinematography` references/guidance.md. For rough movement or action see [how to choose what transfers](references/action.md). Decide which cues can cross over from the render. A colorful stand-in can survive a request to redraw it. Check the actual reference list against the brief before quoting, especially if draft art, character sources and approved stills all share a folder.
 
 When contract.protocols.guide is available, prepare a Blender or procedural MP4 with `halleyfy prism guide - --json` before upload. It rebuilds streaming movie headers, strips audio and verifies every picture. Keep the original soundtrack separately. Choose motion for `--ref-video`, edit for `--video` or endpoints for frame inputs. The first two let the model see the whole move. Check landmarks at matching times with `prism trajectory` where supported, then inspect contact, occlusion and identity yourself. See `halleyfy-cinematography` for preparation and comparison. Quote only approved transfers and cap the job at the approved price.

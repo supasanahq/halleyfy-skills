@@ -5,6 +5,16 @@ description: Prepare creator-led vertical UGC ads with documented likeness and v
 
 # Earn trust in the demonstration
 
+**Write for a person showing something to a specific listener.** Give the creator a reason to start recording right now. Preserve their vocabulary and rhythm when supplied. Separate fixed facts, exact required words and room to improvise. Keep testimony grounded in the speaker's own authorized experience. [TikTok's creator guidance](https://ads.tiktok.com/business/en/blog/creator-marketplace-engaging-content-tips) discusses choosing a natural opening that fits the person.
+
+### From talking points to an observable demonstration
+
+For a fictional demonstration of a jacket's hidden pocket, a useful opening question is “Where does the key go?” The image can answer it.
+
+> Vertical phone view at a hallway mirror. The presenter shows a single key close to the camera, then lowers the phone enough to keep the jacket seam and both hands in view. In one continuous shot the key slides into the inside pocket and the zip closes. The presenter taps the seam once and looks back at the viewer. Keep the zipper audible.
+
+Allow a real creator to find their own phrasing when copy is flexible. In a generated dramatization avoid fabricated personal history. For a real product, use verified demonstration footage for the fit and capacity. If the pocket is hidden behind controls, reframe the evidence. Fake camera shake or scripted hesitation will not restore credibility.
+
 Identify whether this is testimony, a demonstration or a fictional dramatization. Collect authorization for each face, voice, channel, territory, edit and usage period. Confirm exact permitted claims and required disclosures. Without permission, draft a hands-only board or use approved product material. Never fabricate a customer experience or present synthetic speech as a real endorsement.
 
 Example for a refillable lamp. Open on the physical problem, show a genuine refill in one continuous close shot, then reveal the illuminated lamp. Keep hand position and fill level consistent. Use a truthful hook such as “Here’s how I refill this lamp” only for a speaker who actually did so. Keep disclosure copy readable when muted and clear of platform controls.

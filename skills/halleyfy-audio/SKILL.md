@@ -5,6 +5,8 @@ description: Direct natural speech, emotion and timing in Halleyfy. Choose recor
 
 # halleyfy audio
 
+**Choose what the listener should understand before opening a tool.** Direct a line toward someone, hear an effect from a particular place and give music a job in the scene. Write the actual spoken text, effect description or musical brief separately from editor instructions. For an original performance, effects, song or score use [Write for the listener](references/sound-direction.md) for contrasting reads, prompts and a worked cue map.
+
 For a scored launch, sound design across shots or a music-driven edit, use [Score, sync and silence](references/score.md). For a specific sound, follow the relevant guide below.
 
 ## Choose the performance

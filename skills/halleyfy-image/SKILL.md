@@ -1,9 +1,15 @@
 ---
 name: halleyfy-image
-description: Generate photographs, realistic people, products and video start frames in Halleyfy. Isolate, retouch, fill, relight, grade or restore an existing photo in Prism.
+description: Art-direct and prompt Halleyfy illustrations, characters, posters, realistic people, products, photographs and video start frames. Isolate, retouch, fill, relight, grade or restore an existing photo in Prism.
 ---
 
 # Image editing and generation
+
+**Decide what the viewer should see first and why.** Translate that choice into a viewpoint, a specific moment, light on a surface and a crop. Write the actual prompt in the form suited to the job. A simple correction can be one precise sentence. Carry creative decisions into the request even when the user only wants the resulting image.
+
+- For an open brief, editorial image, portrait or hero, read [Art-direct the picture](references/picture-direction.md).
+- For character art, anime, concept art, a key visual or a still destined for animation, read [Illustration and character keys](references/illustration.md).
+- For mixed references, model choices, exact text, directed changes or a result that missed, use [Prompt for the kind of image work](references/image-prompts.md). Assign each input a purpose and distinguish a new view from a revision of an approved frame.
 
 For an **existing photo**, start with [Edit a photograph](references/stills.md). Follow the examples for mask previews, selection refinement, regional color changes, protected edits, undo and handoff. Inspect the result in your harness. All AI operations go through Halleyfy. Use Prism offline for deterministic changes and approved assets.
 
@@ -35,8 +41,8 @@ halleyfy image "<brief>" --aspect 4:5 --resolution 2K --dry-run --json --out ./a
 - Defaults when you pass nothing: `--aspect 1:1`, `--resolution 1K`, one image, standard processing. Pick the aspect and resolution from the use instead, and say what you picked.
 - `--aspect`: the shape of the place it will be used. 1:1 or 4:5 for feeds, 9:16 for stories, reels and vertical video frames, 16:9 for web heroes, thumbnails and video frames, 21:9 for banners. Make it at the final shape; cropping later loses the composition.
 - `--resolution`: the size the image will be used at. 1K (about 1 megapixel) for chat, feeds and thumbnails; 2K (about 4) for product pages, ads, web heroes and video start frames; 4K (about 8) only when the user asks (print, big screens). Use the requested size on the first run and verify the actual returned dimensions.
-- For finals, use the standard route. Verify text, labels and faces independently. For a product that must match the photograph, preserve the original layer in Prism.
-- Use `--fast` for requested drafts. After approval, requote the final without `--fast`.
+- For new finals, prefer the standard route unless the user chose another. Verify text, labels and faces independently. For a product that must match the photograph, preserve the original layer in Prism.
+- Use `--fast` for requested drafts. Reuse an approved draft if it is the requested reference. For a separate higher-quality final, requote the chosen inputs and check remaining authority.
 - `--image <path|file id|url>` supplies a reference. Use the fewest useful references, up to 16. The standard edit route accepts up to 14 with a prompt of at least three characters. Shorter prompts or 15–16 references use a compatibility route by default. Standard reference edits use token billing capped per image. Quote the exact request and read the billed USD from the receipt.
 - `--count 2-4` gives small variations of one brief. For a new alternative, change the brief and obtain a fresh quote and approval.
 - `--transparent`: a PNG with no background, for logos, icons, stickers, cutouts and anything laid over other content. Confirm the quote for the actual inputs. The brief decides whether the cutout is clean. A brief that sets a scene (studio light, a product render, a still life, a surface) gets that scene drawn and then cut out badly, which leaves a cloudy haze that shows on any page that isn't white. So:
@@ -66,7 +72,7 @@ For people, give framing, a point of attention and how the body meets its surrou
 
 - The order of `--image` flags is Image 1, Image 2 and so on. Name each one's role in the brief: "Image 1 is the product: keep its shape, cap, colors and label exactly. Image 2 is the lighting reference."
 - Say what changes, then what stays: "Change only the background to a sunlit kitchen. Keep the bottle, its label, the camera angle and the framing." New camera angles of the same product or scene turn this around: the camera changes and the rest stays (`references/angles.md`).
-- One change per run. For a series, start every image from the same clean references, not from the last output: each pass adds a little sharpening and color drift. An approved image may join as a style reference ("Image 2 shows the look to match"); the product or person still comes from the original reference.
+- For one bounded revision use the approved image being changed. For a new composition in a series, anchor identity to the original approved references to reduce cumulative drift. Restate the constants and change only what serves this view. For exact preservation use the original layer.
 - A real person from a photo (usually the user themselves): "Image 1 is the person: keep their face, identity, skin tone and hair exactly." Only with the person's own photo or their clear permission; never public figures or strangers.
 
 ## Use-case guides
@@ -105,6 +111,6 @@ Open the guide that resolves the decision in front of you.
 - A brief made of style words with no concrete subject, place or light.
 - Putting text into an image that will be animated: text warps in video.
 - Trusting the spelling of a headline without reading it in the result.
-- Chaining edit after edit on the last output instead of the original references.
-- Using `--fast` for a final or production-facing image: it draws less detail.
+- Feeding each new view of a series from the last generation until the subject drifts. A bounded revision to one approved picture can start from that picture.
+- Assuming a fast reference proves final detail, or replacing a chosen reference without a reason.
 - Making a cheap test version first (lower resolution or `--fast`) when the user didn't ask for drafts: make the real image on the first run.

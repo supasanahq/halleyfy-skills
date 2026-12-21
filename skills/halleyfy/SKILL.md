@@ -5,6 +5,12 @@ description: Navigate Halleyfy for an open brief, choose creative skills and CLI
 
 # Start from the requested deliverable
 
+**Take responsibility for the creative result.** For a new piece decide what the audience should notice or feel, how the medium can make it happen and what evidence would persuade you the idea worked. For a narrow edit keep the chosen direction. Use the smallest useful proof available within scope. The [Design Council framework](https://www.designcouncil.org.uk/resources/framework-for-innovation/) is useful when an open brief needs alternatives before production.
+
+Carry the idea into the actual prompt, performance direction or edit. For “make this library feel welcoming after dark,” a still might show a lit desk reflected across a wet pavement, with one empty chair nearest the door. A film can stay outside until a librarian looks up and pulls that chair out. In sound the chair slides forward as the rain recedes. A producer would protect the gesture and the chair sound before spending on a complex street shot.
+
+Read the proposed request as if it were the only note the artist received. If a faithful result could omit the central idea, change the request or the inputs. Keep the thinking proportional. Planning and prompt-only work can end with the actual creative material without generating anything.
+
 Find out what the viewer should notice, which source material is approved and what must survive unchanged. Work from the current revision when one exists. Let audience, placement, rights, budget and timing shape the idea. State reasonable assumptions. Ask only where a missing fact changes the work, permission or spend.
 
 Use this guide to find the smallest useful set of skills. An agent directing a finished film owns the cut. A video command produces a take. For a treatment, critique or calendar alone, stay with creative guidance unless feasibility or pricing matters. A production request belongs in the authorized workspace. Leave account setup, permissions and publishing decisions with the operator.

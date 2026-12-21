@@ -20,7 +20,7 @@ halleyfy sound "a heavy oak door slams shut in a stone hallway, short echo, clos
 
 - `--seconds` is the length, 0.5 to 30 (default 5). Give a sound the time it takes in life: a door slam is about 2 seconds, a thunder roll 6 to 8.
 - The file is saved in `--out` as `<job id>-0.mp3`. stdout is its absolute path; the cost goes to stderr. With `--json`, the path is in `files` and the price is `cost_usd`.
-- A take you don't like: run it again. Each run is a new take and costs about a cent (about half a cent for a 2-second effect). When two takes miss in the same way, change the words.
+- Listen for the first mismatch in material, distance, attack or decay. Correct timing locally when that solves it. For a new take, change the relevant description, requote and check remaining spending authority.
 
 ## Prompts that land
 

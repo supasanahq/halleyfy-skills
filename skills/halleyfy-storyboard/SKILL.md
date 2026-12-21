@@ -5,6 +5,19 @@ description: Break a launch, advertisement or software demo into shots, timed pa
 
 # Plan the shots before paying
 
+**Draw the change of information.** Before specifying durations, imagine the film with the captions off. Label each panel with the detail that becomes readable and what carries the eye across the cut. For a moving board choose the moment before the action, its turning point and the resulting state where useful. A production prompt should carry the relevant starting state, cue, viewpoint and exit from that panel.
+
+### A handoff across two shots
+
+A hand reaches toward an alarm button. Is the point danger or restraint? To show restraint, spend the second shot on the gap between the finger and the button.
+
+| Panel at 24 fps | Prompt for the picture | Edit and sound |
+|---|---|---|
+| A, frames 0–35 | Medium side view. A red button at frame right. A hand in a grey cuff reaches in from left. Cut during the reach, just before contact. | Let a voice offscreen interrupt. |
+| B, frames 36–71 | Tight profile from the same side. The grey cuff continues right. The fingertip trembles a hair above the button, then withdraws. The button stays raised. | Carry the voice over the cut. Hold the visible gap. No click. |
+
+For a still board show the clearest pose per panel. For generation translate edit frames to seconds local to each take. For one three-second request the cut is at 1.5 s. For two requests the second starts at 0 s, already reaching. Check hand direction, button height and whether anyone could mistake the pause for a press. [Learn About Film's visual exercise](https://learnaboutfilm.com/whats-in-the-box-filmmaking-exercise/) demonstrates building a story through framing and matching action.
+
 For a sequence, use [Shot progression and rhythm](references/sequence.md) to choose shot size, order, transitions and pauses. For an entire film, consult halleyfy-director if installed. Start with the claim and the proof a viewer must see. Give each panel a stable shot ID, time range, source, opening and closing pose, movement, line or sound cue, protected region, intended crop and approval state.
 
 One possible product study follows. Adapt the rhythm to the action and the time needed to read the ending.

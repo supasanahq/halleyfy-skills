@@ -1,14 +1,14 @@
 # The same product or character across a set
 
-There are no seeds. Consistency comes from fixed references plus a fixed written spec, repeated in every run.
+For independent views, work from approved references and restate the few features that carry identity. For a correction to one selected image, edit that image directly.
 
 ## Workflow
 
-1. **Make the canonical references first.**
+1. **Select the identity references.** Reuse approved materials. When a new reference is needed within the brief, choose a view that resolves the risk.
    - Product: a clean packshot on a plain backdrop, front-on and evenly lit. Add a side or back view if the set needs them.
-   - Character: a sheet with front, three-quarter and side views on a plain background, neutral expression, the full outfit visible.
+   - Character: a clear three-quarter view showing the full outfit or the distinguishing details. Use multiple views for a design sheet when requested.
    Check them carefully: every later image inherits their mistakes.
-2. **Write a look spec once and paste it word for word into every brief.** Only the scene part changes.
+2. **Decide which features recur.** A catalog may lock the camera and lighting. For a story let the viewpoint and light evolve. Repeat just the shared facts that belong in this image.
 
    ```text
    LOOK: photorealistic editorial, light film grain, true-to-life color
@@ -18,13 +18,13 @@ There are no seeds. Consistency comes from fixed references plus a fixed written
    PRODUCT: frosted glass bottle, gold dropper cap, label "LUMEN" in a thin serif
    CHARACTER: same face, shoulder-length dark hair, small mole under the left eye, cream linen shirt
    EXCLUDE: extra text, logos, watermarks, redesigns of the product
-   SCENE: <the only part that changes>
+   SCENE: the character uncaps the bottle by a frosted window
    ```
 
-3. **Every new image is an edit run** with the canonical references as `--image` (product as Image 1, character as Image 2, an optional scene or style reference after them), each named in the brief.
-4. **Start each image from the canonical references, never from the previous output.** Chained edits drift: a little sharper, a little more saturated, a slightly different face each time. Once one image of the set is approved, it may go in after the canonical references as a style reference ("Image 3 shows the look to match"), never as the base to edit.
-5. **One change per image.** Want the same scene at a different time of day? That is its own run, with the rest of the spec unchanged.
-6. **Check each result** against the references: face, outfit, product shape, label text. Redo the ones that drifted instead of building on them.
+3. **Map the input roles.** For example, use the approved product as Image 1 and the character as Image 2 with `--image`. Add a scene or style reference only when needed and authorized.
+4. **Protect the original design.** Use the approved identity sources for new views. Use the last accepted composition for a bounded change to that picture. Recheck faces, color and lettering against the original.
+5. **Account for the change.** A sunset variation may need a new shadow angle and warmer highlights together. Protect the label, silhouette and camera if those are constant.
+6. **Compare the results.** Check face, outfit, shape and label text. Identify the first divergence. Repair locally when possible and check the budget before a new take.
 
 ## For video
 

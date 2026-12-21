@@ -16,7 +16,7 @@ Use `halleyfy-cinematography` for motion guides from Blender, optional cloud ren
 
 For a new shot use up to 50 images (`--ref`), 10 MP4/MOVs (`--ref-video`) and 10 MP3/WAVs (`--ref-audio`). Keep inputs to 45 seconds total per medium. Separate references from first and last frame controls. Name Audio 1 in the prompt and state whether it guides rhythm, voice or mood. Obtain consent before using a voice.
 
-Each kind is numbered in flag order: `--ref a.png --ref b.png --ref-video dance.mp4` gives Image 1, Image 2 and Video 1. In [Core Task], give each reference one job and say what to take from it:
+Each kind is numbered in flag order: `--ref a.png --ref b.png --ref-video dance.mp4` gives Image 1, Image 2 and Video 1. Set a clear scope for each reference. For loose animation separate camera and travel from acting. See [the worked duel](action.md).
 
 | Reference | Binding line |
 |---|---|
@@ -28,7 +28,7 @@ Each kind is numbered in flag order: `--ref a.png --ref b.png --ref-video dance.
 | Movement | "The woman performs the dance from Video 1." |
 | A camera move | "The camera repeats the move in Video 1: a fast push-in that ends in a slow orbit." |
 
-- One reference, one job. A picture of a group defines that group, not one person in it.
+- Identify the subject and intended use precisely. If a design supplies identity and linework, name both. If a clip controls only the camera, omit requests to repeat its poses. For groups distinguish people by starting position and a stable visual feature.
 - Two references of the same person or product (front and side, two outfits of the same model): "Image 1 and Image 2 show the same woman from the front and in profile; she appears once."
 - After the bindings, call things by their names in the steps ("the woman picks up the bottle"), not by number or pronoun alone.
 - "Put the person from Image 1 into Video 1" is written as who does what: "The man from Image 1 performs the skateboard trick from Video 1, in the skatepark from Video 1."

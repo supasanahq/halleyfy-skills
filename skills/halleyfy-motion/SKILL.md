@@ -5,6 +5,16 @@ description: Design motion graphics, kinetic typography, shape transitions, mixe
 
 # Time the movement
 
+**Give each movement a cause and a destination.** Translate “make it snappy” into what responds immediately, what travels, where it brakes and what remains still. A button can acknowledge the press instantly while a result card arrives later. A heavy figure needs support before acceleration. Match the method to the material. See [Carbon's motion guidance](https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview) for functional and expressive movement and [Animation Mentor's weight exercise](https://www.animationmentor.com/blog/how-to-animate-weight-and-force-lifting-heavy-object/) for a physical load.
+
+### From performance to key poses
+
+> A porter expects an empty suitcase. The grip closes quickly but the case stays on the ground. The shoulder checks. Feet widen, the hips drop and the case finally leaves the floor. The loose tag swings after the case stops.
+
+For an authored study at 24 fps try first contact at frame 6, the failed tug at 10, a weight shift through 20, lift through 32 and a settling tag through 44. In a generated prompt use the phrases and emphasize the delay before lift. Lock the feet during the pull. A linearly rising hand and case would erase the joke.
+
+Inspect spacing between poses at equal time intervals. If the motion floats, check the support and when the mass accelerates before adding anticipation or overshoot. For type, let the word settle before the reading hold starts. On reduced-motion surfaces preserve the immediate change of state with less travel.
+
 Set frame rate and duration first. Decide what the eye should follow, what changes and where it rests. Check the starting composition, the moment of greatest overlap and the settled result. If the end frame is weak, solve the layout before easing the move.
 
 - For choreography, weight, shape changes or procedural motion, read [Movement and form](references/choreography.md).
