@@ -12,6 +12,18 @@ Choose what the render contributes and what the model can invent. Keep the origi
 
 **Only the destination matters.** Endpoint controls let the model invent the intervening movement. Keep them separate from reference and edit inputs. They cannot establish a particular route between poses.
 
+## Stage a new look in Blender
+
+**Decide what the viewer should recognize.** A moving camera around a still subject may need only a stand-in and two depth landmarks. For choreography include readable bodies, the space between them and the ground. If the camera alone matters, leave the performance free. If contact matters, identify who initiates it, which hand or foot lands where, and what each body does afterward. Reserve direct edits for footage whose existing appearance should largely survive.
+
+**Establish the look separately.** Inspect the supplied designs and latest corrections. When a screenshot, figure or sketch specifies identity but the final medium is different, use it to develop a clean still in the intended medium with `halleyfy-image`. Reuse good approved art. If requested, show Fast drafts before animation. Check faces, distinguishing features, body proportions, clothing, line weight, light and environment at the intended crop. A portrait gives little evidence of the full silhouette. Choose a view that answers the hardest question within the permitted reference set.
+
+**Build an economical moving guide.** For a new treatment, make a separate pass from the scene's camera and animation. In Blender, a solid Workbench preview with simple object colors can separate subjects from the ground. In a Prism scene, use simple shapes, restrained colors and readable light. Keep natural proportions, distinct silhouettes and a near and far landmark. Remove distracting surface detail, facial substitutes, labels, production graphics and effects that cover the contact. Leave the final beauty render intact. If the only available movie already has a strong style, flag the risk that the model will copy it. Use the specified file if the user requires it.
+
+Watch at speed, then step through anticipation, contact, separation and recovery. Check foot plants, center of gravity, travel arcs, sight lines and the order in which limbs cross. Fix sliding, frozen shoulders or a missed grip in the blocking if that movement is meant to transfer. Simplifying surfaces preserves bad motion too.
+
+**Test the risky beat.** For a long or unfamiliar sequence, start with a short passage that could disprove the approach. For example, take four seconds covering the approach, a moving-camera parry and the return to guard. Use the same art, aspect and intended action as the final shot. A cheap draft can reveal staging errors. Inspect the intended delivery quality before relying on fine linework. Respect an explicit choice of a full take, continuous shot or fixed attempt budget. Include any paid proof in the authorized total.
+
 ## Prepare a guide offline
 
 Check `halleyfy prism capabilities --json` for contract.protocols.guide version 1. Use the local renderer tools. Put the approved shot under assets/ with a simple filename. Provide its lowercase SHA-256 digest. Send the JSON below to `halleyfy prism guide - --json` or to local MCP prism_guide under request.
@@ -20,7 +32,7 @@ Check `halleyfy prism capabilities --json` for contract.protocols.guide version 
 {"version":1,"mode":"motion","source":{"path":"assets/blocking.mp4","sha256":"SOURCE_SHA256"}}
 ```
 
-Use a 1–45 second constant-rate H.264 MP4 at 8–60 fps with upright square pixels and even sides of at least 64 pixels, up to 2,073,600 pixels total. For motion references use 2–45 seconds at 24–60 fps. The command rebuilds the movie index without re-encoding, removes audio and checks every decoded RGB frame. Outputs are local-only. Select the method before authorizing any disclosure.
+Use a 1–45 second constant-rate H.264 MP4 at 8–60 fps with upright square pixels and even sides of at least 64 pixels, up to 2,073,600 pixels total. For motion references use 2–45 seconds at 24–60 fps. The command rebuilds the movie index without re-encoding, removes audio and checks every decoded RGB frame. Outputs are local-only. The motion mode preserves the visible pixels, including any unwanted shading or model detail. It does not extract a camera track or skeleton. Select the method before authorizing any disclosure.
 
 | Mode | Output | Intended use |
 | --- | --- | --- |
@@ -35,6 +47,17 @@ Check the installed model inputs with `halleyfy-video`. Verify supported combina
 ```sh
 halleyfy video "A brass sphere in a stone gallery. Follow the camera arc and sphere movement from Video 1, clearing the near column just as the ball lands." --ref-video "$FILE_ID" --aspect 16:9 --seconds 2 --resolution 480p --dry-run --max-cost "$CAP" --json
 ```
+
+### Two performers and one motion guide
+
+Suppose the brief allows only two finished drawings and a Blender clip. Put those drawings in subject order. Keep source screenshots, style studies, rejected variants and comparison frames out of the video request. Bind the roles explicitly. The sample uses a four-second excerpt and three already authorized file IDs. CAP is the approved remaining ceiling.
+
+```sh
+PROMPT="Hand-drawn cel animation. Image 1 defines the white-coated runner starting on the left. Image 2 defines the indigo-coated defender starting on the right. Use the drawings for faces, proportions, brushwork, shadows and cloth throughout. Follow Video 1 only for the low tracking arc, distance between the actors and timing of the parry. The runner steps in. The defender plants a foot and turns the strike aside with a forearm. Both recover their balance as the camera clears the pillar. Draw the weight shift through the hips and let the sleeves follow the wrists."
+halleyfy video "$PROMPT" --ref "$RUNNER_ID" --ref "$DEFENDER_ID" --ref-video "$GUIDE_ID" --aspect 16:9 --seconds 4 --resolution 480p --no-audio --dry-run --max-cost "$CAP" --json
+```
+
+Check the proposed request before transfer and again against the submitted job when available. For this example, `references` contains just the two image IDs in order, `reference_videos` contains the one guide ID, and `video`, `image`, `end_image` and `extend` are absent. An image used to design a still has no automatic role in the video. If only a camera move was requested, omit pose instructions. A reference expresses intent. The current video interface offers no separate controls for camera, pose or style strength.
 
 Review the exact quote including input seconds. For an authorized take replace --dry-run with --idempotency-key followed by a unique, stable take key and reduce --max-cost to the quoted dollars. Save the receipt. Recover an uncertain submission with the same key and inputs. Never retry under a new key until the previous charge is resolved.
 
@@ -53,6 +76,19 @@ Pick one to six distinctive colors. Check each track against the original before
 Even matching tracks can hide a changed silhouette, an invented obstruction or an early release. Compare near and far landmarks separately. Overlay the source at the tightest clearance, first contact, direction change and settled frame as applicable. If grading changes marker colors, rely on the visual comparison where tracks fail. Use the render and camera evidence for exact movement claims.
 
 If the product drifts, keep the generated environment only where it works. Restore the locked product layer or use the original render. Preserve the rejected take and record the reason. Recheck the edited interval and untouched neighbors before delivery.
+
+### Decide whether to use the take
+
+View the take next to the motion guide at matched times and next to the design stills at full size. Compare the first readable pose, fastest movement, contact and recovery. Check identity through crossings and style through camera changes. Record the moment and the mismatch. A matching path with the wrong drawing style is a rejected take.
+
+| Observation | Next decision |
+| --- | --- |
+| The guide's faces, faceted hands or materials survive | Check whether the approved stills were sent in the right order. Reduce detail in a separate blocking pass if permitted. If staging can vary, consider animating a finished start frame as a separate method. |
+| Right look, wrong mechanics | Locate the first divergence. Repair a bad guide at source. For a good guide, isolate the difficult beat or retain authored animation where exact contact matters. |
+| A character changes across a cut | Compare both sides with the same design and check left/right assignments. Repair just the affected shot with its neighboring poses visible. |
+| The provider reports a block or no output | There is no visual result to judge. Record the actual status, category if available, charge and any outstanding hold. A missed deadline can leave a live job. Recover it by ID before considering another take. |
+
+Change one suspected cause at a time when diagnosing a failure. A new route plus a rewritten prompt cannot establish which change mattered. Stop when the approved attempts run out or the available controls cannot deliver the required result.
 
 ## Bring an image into Blender
 

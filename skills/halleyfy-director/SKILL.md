@@ -91,4 +91,8 @@ Each new job requires the exact total and an approved plan. Pass `--approve REQU
 
 ## Direct a hybrid shot
 
-Start from an approved blocking render. On compatible builds use prism_guide locally to isolate the picture. Select a motion reference, an edit or endpoint frames according to the required freedom of movement. A grouped video quote identifies video.reference, video.edit or video.animate in guidance. Confirm this matches the selected method and check aggregate reference duration. Use prism_trajectory to locate drift before accepting a take. Inspect visible identity and contact timing yourself. Keep the approved render when a new take breaks continuity. See the halleyfy-cinematography skill for the complete workflow.
+Separate the shot's motion from its look before spending time on a polished render. For Blender staging, read `halleyfy-cinematography` references/guidance.md. Map each subject to its approved art and mark the camera path, action beats and contacts the silent guide must convey. If the user wants stills first, show those before taking the design into motion.
+
+For an unproven treatment, choose the shortest representative passage with the hard interaction and its recovery. Include a cut if continuity across it is the risk. Compare the moving proof to both the staging and the art before extending the method. If individual beats need different references or keep drifting, split at motivated cuts and match exit and entry poses, gaze and light. Preserve a required continuous move. Keep the blocking render as a timing reference if the look fails.
+
+A grouped video quote identifies video.reference, video.edit or video.animate in guidance. Confirm the method, bound files and aggregate reference duration. Exact claims need visual evidence from the take. A job receipt establishes execution and cost.

@@ -29,6 +29,8 @@ For local review use `halleyfy prism review preview - --json` with base, output 
 
 ## Compare film takes
 
+For a generated shot guided by Blender, compare the same moments against two sources. Use the guide for camera travel, screen direction, occlusion and contact. Use the approved artwork for likeness, proportions, line, material and light. Inspect the fastest exchange and the recovery as well as the opening. Name a timestamp for any borrowed placeholder geometry, stiff joints, switched identities or missing contact. A take that matches the camera but retains unwanted characters or misses the requested style fails the brief. Report technical completion separately.
+
 On builds with contract.protocols.film version 1 and native renderer tools, use the actual render receipts to make a local inspection request. Supply base, output and sha256 for the current MP4. Optionally add compare with revision and sha256 for a prior cut of the same format, frame rate and duration. Run `halleyfy prism review film - --json` on this JSON or pass the fields directly to prism_film.
 
 Watch each shot including the overlap at both ends. Check the largest picture change, longest exact hold and audio peak against intended cuts, actions and cues. A large change can be an intentional flash. A long hold can be an intentional pause. A sound-only change should leave the picture identical. Check the first changed frame when it does not. Inspect the final export in playback and listen separately. Normalized pixel changes cannot identify a motivated camera move.

@@ -12,7 +12,7 @@ For a complete commercial consult `halleyfy-commercial`, for a film `halleyfy-di
 ## Decide what the model can invent
 
 - **A feeling or an action.** A prompt may be enough. For a human moment, [direct the performance](references/performance.md) through intention, gesture, light and the timing of the cut. For a chosen starting pose or look, work from a checked still.
-- **A specific path, depth change or timed contact.** Prefer approved footage or design the move in Blender with `halleyfy-cinematography`. Weigh local previews against an authorized cloud GPU quote for demanding sequences. The silent render can guide a new take with `--ref-video` or become the source of a selective `--video` edit. See [using a render](#use-a-prism-render) and [binding references](references/edits-and-references.md).
+- **A specific path, depth change or timed contact.** Prefer approved footage or design the move in Blender with `halleyfy-cinematography`. Weigh local previews against an authorized cloud GPU quote for demanding sequences. For Blender choreography with a new visual treatment, bind each approved look via `--ref` and the motion study via `--ref-video`. Reserve `--video` for a selective edit. See [using a render](#use-a-prism-render) and [binding references](references/edits-and-references.md).
 - **An exact result.** Generated movement can drift even between correct endpoints. Preserve the measured render or footage wherever the path or contact must hold. Use generated surroundings where they match. Keep exact [product views](references/product.md), UI and lettering in verified source layers.
 
 ## Direct a photo presenter
@@ -67,7 +67,8 @@ halleyfy video "<prompt>" --seconds 8 --aspect 16:9 --resolution 1080p --dry-run
 | A dance, a move or a camera move copied from a clip | `--ref-video`, with `--ref` for who does it |
 | Reach a specific ending | `--end-image` |
 | Follow a sound | `--ref-audio` and identify Audio 1 in the prompt |
-| Change something in an existing clip | `--video` with optional references |
+| Reimagine a rough animatic in a finished style | `--ref-video` for staging and `--ref` for the approved designs. Test the change in appearance during motion. |
+| Preserve existing footage and change a specific element | `--video` with optional references |
 | Continue beyond the last frame | `--extend` and the number of new seconds |
 | Independent control of several shots | Plan separate takes with their own sources, joined in editing. A single multi-shot take gives the model more freedom over transitions. |
 
@@ -199,7 +200,7 @@ Use `halleyfy verify clip.mp4 --seconds 8 --aspect 16:9 --audio --json` with the
 | 0 | Done | Use `files`. |
 | 1 | Error | Inspect the receipt and job ID before retrying. Reuse an existing idempotency key only for the identical approved intent. |
 | 2 | Over a cost limit | Tell the user the price and the limit. Don't raise `--max-cost` yourself. |
-| 3 | Job failed | Check settlement. Requote and obtain approval before a new take. |
+| 3 | Job failed | Check the error and settlement. A content block ends that attempt. Report the returned category without guessing a cause or automatically resubmitting. Requote and obtain approval before a new take. |
 | 4 | Insufficient funds | Report the shortfall. Leave funding to the operator. A deposit cannot authorize a job. |
 
 ## Before you hand it over
@@ -229,5 +230,7 @@ If `watch` can't run, don't skip the check without a word:
 - Starting a vertical video from a 16:9 image, or the reverse: it gets cropped.
 
 ## Use a Prism render
+
+For Blender-guided generation, read `halleyfy-cinematography` references/guidance.md. Decide which cues can cross over from the render. A colorful stand-in can survive a request to redraw it. Check the actual reference list against the brief before quoting, especially if draft art, character sources and approved stills all share a folder.
 
 When contract.protocols.guide is available, prepare a Blender or procedural MP4 with `halleyfy prism guide - --json` before upload. It rebuilds streaming movie headers, strips audio and verifies every picture. Keep the original soundtrack separately. Choose motion for `--ref-video`, edit for `--video` or endpoints for frame inputs. The first two let the model see the whole move. Check landmarks at matching times with `prism trajectory` where supported, then inspect contact, occlusion and identity yourself. See `halleyfy-cinematography` for preparation and comparison. Quote only approved transfers and cap the job at the approved price.
