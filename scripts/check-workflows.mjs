@@ -23,6 +23,7 @@ for(const name of catalog) {
 }
 const [launch,proof]=examples("skills/halleyfy/references/projects.md");
 const [changes]=examples("skills/halleyfy-prism/references/revision.md");
+if (process.argv[2] === "--catalog-only") process.exit(0);
 const tool = key=>realpathSync(process.env[key]);
 const binary=tool("PRISM_TEST_HOST");
 const home=mkdtempSync(join(tmpdir(),"workflow-"));
