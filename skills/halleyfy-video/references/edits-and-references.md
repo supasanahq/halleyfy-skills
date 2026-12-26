@@ -14,7 +14,7 @@ Use `halleyfy-cinematography` for motion guides from Blender, optional cloud ren
 
 ## References: who, what and how it moves
 
-For a new shot use up to 50 images (`--ref`), 10 MP4/MOVs (`--ref-video`) and 10 MP3/WAVs (`--ref-audio`). Keep inputs to 45 seconds total per medium. Separate references from first and last frame controls. Name Audio 1 in the prompt and state whether it guides rhythm, voice or mood. Obtain consent before using a voice.
+Check which inputs the active route accepts before writing around them. For Kling 4.5 generation, use up to nine images (`--ref`). For HappyWan mixed references use up to 50 images, 10 MP4/MOVs (`--ref-video`) and 10 MP3/WAVs (`--ref-audio`). Keep inputs to 45 seconds total per medium. Separate references from first and last frame controls. Name Audio 1 only when supplied and state whether it guides rhythm, voice or mood. Obtain consent before using a voice.
 
 Each kind is numbered in flag order: `--ref a.png --ref b.png --ref-video dance.mp4` gives Image 1, Image 2 and Video 1. Set a clear scope for each reference. For loose animation separate camera and travel from acting. See [the worked duel](action.md).
 
@@ -30,26 +30,19 @@ Each kind is numbered in flag order: `--ref a.png --ref b.png --ref-video dance.
 
 - Identify the subject and intended use precisely. If a design supplies identity and linework, name both. If a clip controls only the camera, omit requests to repeat its poses. For groups distinguish people by starting position and a stable visual feature.
 - Two references of the same person or product (front and side, two outfits of the same model): "Image 1 and Image 2 show the same woman from the front and in profile; she appears once."
-- After the bindings, call things by their names in the steps ("the woman picks up the bottle"), not by number or pronoun alone.
+- After the bindings, use the subject names consistently in the action.
 - "Put the person from Image 1 into Video 1" is written as who does what: "The man from Image 1 performs the skateboard trick from Video 1, in the skatepark from Video 1."
 
-### Example: motion transfer (8 s)
+### Motion transfer in eight seconds
 
-`--ref ./dancer.png --ref-video ./routine.mp4`
+For a route accepting `--ref ./dancer.png --ref-video ./routine.mp4`, give the scene the movement the references support.
 
 ```text
-[Core Task]
-Generate a dance video of the woman from Image 1 performing the routine from Video 1 on a sunlit rooftop basketball court. The woman corresponds to Image 1, adopting her face, hair and clothing. Her movement follows the dance in Video 1. The whole film adopts bright late-afternoon sun, long shadows and saturated colors.
+EXT. ROOFTOP BASKETBALL COURT – LATE AFTERNOON
 
-[Plot Summary]
-1. She dances the routine from Video 1, matching its rhythm and moves.
-2. On the last move she spins out and lands facing the camera, breathing hard and laughing.
+Long shadows stretch across the painted lines. Image 1 supplies the dancer's face, hair and clothes. Video 1 supplies her routine, including the final spin.
 
-[Audio Style]
-An upbeat hip-hop beat in time with her moves, her sneakers squeaking on the court. She stays silent.
-
-[Camera & Core Constraints]
-One continuous full-body shot, the camera slowly circling her at waist height.
+Stay wide enough to see both feet in one smooth waist-high arc. Her sneakers squeak against the court as she dances in time with a hip-hop beat. She spins out on the last beat and lands facing us. The camera comes to rest with her. She catches her breath and laughs. No dialogue.
 ```
 
 ## Editing a video
@@ -74,10 +67,10 @@ Write one short instruction, then what stays. No labelled parts.
 
 ## Continue a shot
 
-After transfer approval, quote the continuation separately.
+Write the next piece of action as a continuation of the screenplay. Start where the source leaves off, including the direction of travel and any ongoing sounds. After transfer approval, quote the continuation separately.
 
 ```sh
-halleyfy video "Continue Video 1 as the camera passes the pier and follows the boat." --extend ./boat.mp4 --seconds 6 --dry-run --json
+halleyfy video "EXT. HARBOR – DAWN. Continue Video 1 moving right past the pier. As the last piling clears, stay low beside the boat. Its wake brightens in the sunrise and the engine recedes." --extend ./boat.mp4 --seconds 6 --dry-run --json
 ```
 
 Only six new seconds come back. A ten-second source plus six generated seconds means sixteen video seconds before any extra video references. Add only `--ref-video` guides, numbered from Video 2. Keep the source and guides within 45 seconds total. Review the cut, movement and audio at the join. Assemble the two parts locally when the deliverable includes the original.

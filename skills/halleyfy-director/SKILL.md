@@ -5,7 +5,7 @@ description: Direct a complete launch film, ad, animation or explainer from a br
 
 # Direct the production
 
-**Direct what changes for the viewer.** For a sequence, read [From treatment to production](references/scene-direction.md) before turning the idea into shot prompts. Decide what each department must carry into its own request. Check the actual words, sources and adjoining actions together. Carry decisions from a private board into the inputs that the artist or model receives.
+**Direct what changes for the viewer.** For a sequence, read [From treatment to production](references/scene-direction.md). Write each video generation prompt as a playable screenplay with `halleyfy-video`. Turn the board's decisions into present-tense action driven by what the characters see and hear. Weave in camera, light, sound, dialogue and reference roles where they matter. Keep shot IDs, panel timings and edit frames in the production plan.
 
 Use this for the whole film. For just a board, camera move or edit, use the relevant discipline if installed. Keep decisions and work in the customer's harness. Studio and extra review meetings are optional. Critique the work yourself as far as the available evidence allows.
 

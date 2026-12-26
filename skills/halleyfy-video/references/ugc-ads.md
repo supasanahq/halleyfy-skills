@@ -11,7 +11,7 @@ Without a start frame, give `--ref` the person first and the product second, and
 ## The line
 
 - One speaker. Two people talking in one clip can mix up who says what.
-- Name the speaker and quote the spoken line, e.g. `She looks into the lens and says: "See the little notch?"`
+- Put the speaker and delivery above the exact spoken line. Keep physical action in the surrounding prose.
 - Clean, complete sentences. Put the delivery in the description ("with a small laugh", "excited but relaxed"), not in the line as "um" or "...".
 - Short: about 2.5 words per second, at most 12 words in 5 seconds and 20 in 8. Finish the line a second before the end and leave a beat.
 - Describe the voice and reuse the same words in every clip of a series: "a warm, casual voice, late twenties, light American accent, close phone-mic sound". Give the language if it isn't English.
@@ -27,24 +27,19 @@ Count the hands. In an arm's-length selfie one hand holds the phone and the othe
 ## Example (6 s, from a 9:16 frame)
 
 ```text
-[Core Task]
-Animate the image as a selfie demonstration of a fictional serum bottle with a notched cap.
+INT. BATHROOM – MORNING
 
-[Plot Summary]
-1. She tilts the serum bottle toward the lens and smiles.
-2. Glancing from the cap to the lens, she says in a warm, casual voice, close phone-mic sound: "See the little notch?"
-3. She holds it still just long enough for the viewer to find it.
+One continuous arm's-length selfie. The phone drifts slightly as Liv tips the serum bottle toward the lens with her free hand. Window light catches the notch in the cap. Her eyes flick from the notch to us.
 
-[Audio Style]
-Only her voice in a small tiled bathroom, faint room tone. No music.
+LIV (warm, close to the phone mic)
+“See the little notch?”
 
-[Camera & Core Constraints]
-One continuous vertical selfie shot, phone at arm's length, handheld with the small drift of a real arm. No subtitles, no on-screen text.
+She holds it there for a beat, smiling, the notch clear of her thumb. Just her voice and the faint room tone of the tiled bathroom. No music, subtitles or on-screen text.
 ```
 
 ## A longer ad
 
-Write it as several clips of one line each, from start frames made with the same look spec (same person, same outfit, same room), and cut them together. One clip per line keeps the lip sync clean.
+Write the whole exchange first. Split at natural pauses if the delivery needs separate takes. Carry the room, outfit, hand position, vocal quality and eyeline through each new opening.
 
 ## Rules
 

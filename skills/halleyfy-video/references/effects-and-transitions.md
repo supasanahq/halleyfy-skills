@@ -9,7 +9,7 @@ Every effect can be asked for: freezes, morphs, material changes, outfit changes
 3. **Say what it becomes, in physical terms.** Material, finish and how light behaves on it: "clear, solid glass catching the pale light", "mirror-polished chrome", "silver sequins that flash as they turn".
 4. **Say what carries on around it.** "The sea at its base keeps moving", "her hair keeps streaming in the wind". The world going on around the change keeps the clip alive and shows that only one thing changed.
 5. **Give it a trigger and an energy** when that matters: "at its peak", "mid-spin", "as she steps through the doorway"; "suddenly", "in one smooth wave", "slowly spreading".
-6. **Give the next step something that moves.** After a freeze or a finished change, name the camera drift, the light, the hair or a small action. A finished state with nothing named holds a still picture.
+6. **Let motion carry through.** After a freeze or a finished change, name the camera drift, the light, the hair or a small action. A finished state with nothing named holds a still picture.
 7. **Tie a sound to it.** "The instant it turns to glass the roar cuts out, leaving one high glass ring." The model also adds the ambience of what it shows, so a hard silence may keep a faint room tone; cut the track in editing when the silence must be total.
 8. **An end frame for a chosen landing.** Pair `--image` and `--end-image` when the path is open. For exact choreography, use a measured source or build the move with `halleyfy-cinematography`. Finish protected details on the approved asset.
 
@@ -34,11 +34,11 @@ Name the move and how it feels, then tell the change as a process on the body: "
 
 ## Transitions between shots
 
-For several shots in one clip, make each a numbered step that starts with "Shot N", and say how it hands over. Times are optional; add them (`Shot 2 3-6 sec`) when each shot must last a set time, back to back and inside the clip's length.
+In a screenplay put the transition where the action motivates it. Name the detail that carries us across. A change of focus or a brief pause can stay in the same take. Add a local time only for a meaningful timing constraint and check it in the edit.
 
 | Transition | Tell it as |
 |---|---|
-| Hard cut | "Shot 2: a hard cut to a close-up of ..." |
+| Hard cut | "The lock snaps shut. Hard cut to her eyes opening." |
 | Match cut | Both shots share a shape or motion: "the spinning wheel, then a cut to a spinning record at the same speed and position" |
 | Whip pan | "the camera whips right into a motion blur that resolves into ..." |
 | Object wipe | "a sheet of silk blows across the frame, and as it clears we are in ..." |
@@ -57,19 +57,13 @@ ffmpeg -i a.mp4 -i b.mp4 -filter_complex "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1
 ## Example: a suit becoming a tuxedo through a doorway (8 s, prompt only)
 
 ```text
-[Core Task]
-Generate a menswear film of a tall man in his thirties with short dark hair and a trimmed beard, in a light grey wool suit and white shirt, walking down a narrow marble hallway toward the camera and through an open doorway, his suit turning into a black tuxedo as he passes through. The whole film adopts warm tungsten wall lights, deep shadows, a brown and black palette, shot on a 35mm lens with fine film grain.
+INT. MARBLE HALLWAY – NIGHT
 
-[Plot Summary]
-1. He walks toward the camera with an easy, unhurried stride, his jacket moving with each step.
-2. As he passes through the doorway, his suit itself changes: the same jacket and trousers, same cut and fit, the grey wool darkening into black barathea from the shoulders down in one smooth sweep, the lapels turning to black satin that catches the light, a black bow tie forming at his collar. From then on he wears only the tuxedo.
-3. He keeps walking toward the camera, buttons his jacket with one hand and looks straight into the lens as the camera eases back ahead of him.
+Warm tungsten sconces fall away into deep shadow. In one continuous chest-high tracking shot we glide backward ahead of a tall man in a light grey wool suit and white shirt. His leather soles echo against a low double bass pulse.
 
-[Audio Style]
-A slow, low jazz double bass under his leather soles echoing on marble; a soft rush of fabric as the suit changes, then one deep bass note. He stays silent.
+As he crosses the doorway, grey wool darkens to black barathea in a sweep from shoulders to cuffs. A soft rush of fabric runs down the trousers. The cut and fit stay the same. Satin catches the light on his lapels and a black bow tie forms at his collar.
 
-[Camera & Core Constraints]
-One continuous shot, the camera dollying back ahead of him at chest height. The hallway and the lights stay as they are.
+He keeps his stride, buttons the tuxedo and looks into the lens. One deep bass note rings out. He stays silent.
 ```
 
-It describes the man and the place completely, says the suit itself changes and keeps its cut, where the change starts and how it spreads, what he wears from then on, gives the last step its own action, and ties sounds to the steps and the change. No times: the order is enough.
+The doorway triggers the change. His uninterrupted stride and the steady hallway lights make the change readable.

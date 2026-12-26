@@ -26,19 +26,11 @@ A product can stay still while light, liquid, steam or the camera move, or it ca
 ## Example of a loose concept from a frame
 
 ```text
-[Core Task]
-Animate the image: the camera circles the perfume bottle as light plays across the glass.
+INT. STUDIO – NIGHT
 
-[Plot Summary]
-1. The camera arcs slowly around the stationary bottle at its height, from the front toward a three-quarter view.
-2. A soft highlight glides across the curved glass and two beads of condensation slide down its side.
-3. The camera settles on the three-quarter view while the highlight keeps moving slowly over the shoulder of the bottle.
+In one continuous move at bottle height, arc from the front to a three-quarter view. The bottle stays planted. Two beads of condensation slide down the curved glass as a soft highlight runs over its shoulder.
 
-[Audio Style]
-Faint cool room tone and one soft glass ting as the camera settles. No music.
-
-[Camera & Core Constraints]
-One continuous shot. The amber stopper stands out against the black background.
+The camera settles with the amber stopper clear against black. A single glass ping fades into quiet room tone while the highlight drifts on. No music.
 ```
 
 ## Food and drink
@@ -46,19 +38,11 @@ One continuous shot. The amber stopper stands out against the black background.
 Choose a distinguishing material behavior. A narrow backlight can pick out mist against a dark surface. A low view through glass can show a rising fill line and the background bending at the rim. Watch whether drops merge, leave trails and follow gravity, and whether a splash starts at contact. Keep enough depth of field to see the action. Put the sound of the pour at its source.
 
 ```text
-[Core Task]
-Generate a macro drink commercial of iced coffee being poured into a tall clear glass of ice on a walnut counter. The whole film adopts early-morning backlight through the glass, amber and cream tones, a 100mm macro lens with very shallow depth of field and subtle film grain.
+INT. CAFÉ – EARLY MORNING
 
-[Plot Summary]
-1. Coffee pours slowly over the clear ice; the cream blooms into soft swirls.
-2. The pour ends and the swirls keep turning as condensation beads on the glass.
-3. The camera keeps pushing in toward the swirl.
+Warm window light comes through a tall glass on a walnut counter. Ice floats in a little cream. Stay level with the glass in one slow macro push toward the ice.
 
-[Audio Style]
-Ice crackling, a gentle pour, distant cafe murmur. No music.
-
-[Camera & Core Constraints]
-One continuous macro shot, a slow push-in.
+A thin stream of coffee strikes the top cube. Ice crackles over the café murmur. Amber coffee folds into the cream. As the pour trails off, hold focus on a pale ribbon still curling behind a bead of condensation. No music.
 ```
 
 ## App and tech promos

@@ -1,6 +1,6 @@
 # Combine authored motion and generated imagery
 
-Choose what the render contributes and what the model can invent. Keep the original movie, scene, camera keys, available passes, rights record and approved product layers. A local render can supply a silent MP4. [Cloud renders](gpu.md) need local assembly first.
+Choose what the render contributes and what the model can invent. Write the generated passage as a short screenplay with `halleyfy-video`, placing the camera move beside the action that motivates it. Keep the original movie, scene, exact camera keys, available passes, rights record and approved product layers. A local render can supply a silent MP4. [Cloud renders](gpu.md) need local assembly first.
 
 ## What should survive the generation?
 
@@ -48,7 +48,7 @@ Use a 1–45 second constant-rate H.264 MP4 at 8–60 fps with upright square pi
 
 ## Authorize and price the take
 
-Check the installed model inputs with `halleyfy-video`. Verify supported combinations, duration and file limits before uploading. The guide's local checks cover its pictures. A generation route can have stricter limits. Inspect the prepared file and confirm transfer rights, workspace and permission. Even a dry run with local paths can upload them. After authorization use `halleyfy asset PATH --json` once per approved file, retain each file_id and quote using those IDs. For example, with FILE_ID set to the uploaded motion guide and CAP set to the approved remaining USD budget, run
+The motion examples below require a route that accepts video guides, such as HappyWan reference generation. Kling 4.5 generation accepts images as references and cannot take a video guide. If the motion source is essential, preserve the render or choose a supported workflow with the user's agreement. Check the installed model inputs with `halleyfy-video`. Verify supported combinations, duration and file limits before uploading. The guide's local checks cover its pictures. A generation route can have stricter limits. Inspect the prepared file and confirm transfer rights, workspace and permission. Even a dry run with local paths can upload them. After authorization use `halleyfy asset PATH --json` once per approved file, retain each file_id and quote using those IDs. For example, with FILE_ID set to the uploaded motion guide and CAP set to the approved remaining USD budget, run
 
 ```sh
 halleyfy video "A brass sphere in a stone gallery. Follow the camera arc and sphere movement from Video 1, clearing the near column just as the ball lands." --ref-video "$FILE_ID" --aspect 16:9 --seconds 2 --resolution 480p --dry-run --max-cost "$CAP" --json
@@ -59,7 +59,10 @@ halleyfy video "A brass sphere in a stone gallery. Follow the camera arc and sph
 Suppose the brief allows only two finished drawings and a Blender clip. Put those drawings in subject order. Keep source screenshots, style studies, rejected variants and comparison frames out of the video request. Bind the roles explicitly. The sample uses a four-second excerpt and three already authorized file IDs. CAP is the approved remaining ceiling.
 
 ```sh
-PROMPT="Hand-drawn cel animation. Image 1 defines the white-coated runner starting on the left. Image 2 defines the indigo-coated defender starting on the right. Use the drawings for faces, proportions, brushwork, shadows and cloth throughout. Follow Video 1 only for the low tracking arc, distance between the actors and timing of the parry. The runner steps in. The defender plants a foot and turns the strike aside with a forearm. Both recover their balance as the camera clears the pillar. Draw the weight shift through the hips and let the sleeves follow the wrists."
+PROMPT="EXT. STONE ARCADE – DUSK
+Hand-drawn cel animation. Image 1 defines the white-coated runner on the left. Image 2 defines the indigo-coated defender on the right. Keep the drawings' faces, proportions, brushwork, shadows and cloth. Video 1 guides only the low tracking arc, closing distance and timing of the parry.
+
+As we arc past a pillar, the runner steps in to strike. The defender plants a foot, turns through the hips and brushes the strike aside with a forearm. Their sleeves trail their wrists. Both recover their balance as the pillar clears."
 halleyfy video "$PROMPT" --ref "$RUNNER_ID" --ref "$DEFENDER_ID" --ref-video "$GUIDE_ID" --aspect 16:9 --seconds 4 --resolution 480p --no-audio --dry-run --max-cost "$CAP" --json
 ```
 
