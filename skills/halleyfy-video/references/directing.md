@@ -1,6 +1,6 @@
-# From a scene to a video prompt
+# Writing the scene for the model
 
-For a single simple action, a sentence may do the work. For a scene, decide what the audience should understand a moment later. Write the actual generation prompt while making those choices. A storyboard, a camera key and a line in a producer's notes have no effect unless the selected input carries them.
+Write the prompt itself as a compact screenplay extended with the production details this generation needs. It should read like an event unfolding in real time. If the user only wants a prompt, give them the text they can submit. Keep settings, filenames and editorial notes outside it.
 
 ## Choose a point of view
 
@@ -12,33 +12,42 @@ Take “a tense rescue at a closed station.” From inside a carriage we discove
 - **Light and air.** Give the scene a source, direction, hardness and a place where the light falls off. Specify what a moving subject occludes or reflects. Pick a particle only if its movement tells us something. Backlit flour falling through still air is different from rain blowing sideways. Show the puff at contact, the drift after it and the face that must stay clear.
 - **Rhythm and sound.** Establish a pulse, interrupt it and leave time to register the result. Decide which sound leads or crosses a cut. With silent generation, retain those cues for the edit. If silence motivates a look, give the image a visible stimulus or a timed pause.
 
-## Translate the decisions for the selected route
+## From board to screenplay
 
-For HappyWan-style multi-shot or mixed-reference work, use a brief overview, assignments for actual inputs, shared scene rules and individual shots. Keep these functions even if the prompt is plain prose. [Alibaba's HappyWan guide](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) covers storyboards, time ranges, performances and selective reference use. The [reference endpoint example](https://fal.ai/models/alibaba/happy-wan/reference-to-video) uses plain numbered image labels. Follow the active interface for spelling and numbering. A recipe name alone cannot establish the running model.
+Read across the panels for a cause and its consequences. A hand approaching a lever, a frozen hand and eyes in a mirror might all belong to one uninterrupted action. What stops the hand? Write the knock. What changes where we look? Follow the driver's glance. Remove the panel labels, frame indices, numbered shots and repeated descriptions of the set.
 
-1. **Overview.** Identify the medium and the visible turn. Give a reason an action changes. Cut private backstory, budget and production notes.
-2. **Reference assignments.** In upload order identify what each asset contributes, which shots it applies to, and what the model should reinterpret. Protect identity and essential geometry. Avoid rewriting the entire contents of a good still. If two sources disagree about light, outfit or position, choose an owner for that detail. See [binding examples](edits-and-references.md).
-3. **Common direction.** Set the physical space, screen axis, palette, key light, style of movement and any restrictions that apply throughout. Begin with the true initial state. If glass shatters later, establish intact glass here.
-4. **Shots.** Give each change in viewpoint its own line. Include the starting image, action that motivates the camera, visible reaction and image handed to the next shot. Choose a continuous take explicitly when the audience must witness the whole action. For independent generations restate the necessary opening conditions. Never expect a new job to remember a previous result.
-5. **Timing.** Use shot numbers for order. Use contiguous local ranges in seconds for cuts, reversals, sound synchronization or a client-specified beat. Fractions of a second can describe an important cue. Leave time for the eye to travel. Remove a secondary action from a crowded shot before accelerating the actor. A timestamp requests timing. Check the returned frames and lock exact cuts, type and sync in the edit. For example, at 24 fps a cut at 2.5 seconds starts zero-based frame 60. Separate source frames, timeline frames and time in each new prompt.
+Open with a brief `INT.` or `EXT.` heading, place and time of day when helpful. Use short present-tense action paragraphs. Name a character consistently and put any delivery cue beside their name, outside the spoken line. Use a new heading for a real change of scene. A glance, a shift of focus or a new paragraph can happen within the same take.
 
-## Worked prompt • hiding and revealing information
+**Extend the screenplay only where the image or sound depends on it.** Put style, light, spatial relationships and any shared constraints near the opening. Put a push, a focus change, a line or an effect next to the event that cues it. Finish on a visible state or movement the edit can use. Leave out backstory the audience cannot perceive.
 
-“Cinematic rescue, worried driver, moody rain, exciting camera” leaves the camera free to show the answer at the start. Give the viewer the driver's blind spot.
+**Control pace without carving up the action.** For a deliberate cut, say what motivates it and what carries over. If a cue must happen at a given moment, place it in the action using seconds from the start of this clip. Check hard sync against the returned footage and lock it in the edit. For example, at 24 fps a cut at 2.5 seconds starts zero-based frame 60. That frame belongs in the timeline.
+
+**Bind real inputs.** Identify what each asset contributes in upload order. Choose one source for any disputed face, outfit, position or light. Say where its influence ends. Use the labels the active interface accepts. Halleyfy takes Image 1, Video 1 and Audio 1 where supported. See [binding examples](edits-and-references.md). Check [Kling's reference inputs](https://fal.ai/models/kling/v4.5-preview/reference-to-video/api) or [HappyWan's prompting guidance](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) for the corresponding route. The screenplay is an authoring convention. Keep the model's actual controls separate.
+
+## Worked prompt • a reveal in eight seconds
+
+Two approved images establish the driver and cab. The passenger should be a discovery. Keep the audience inside with the driver.
 
 ```text
-A grounded night drama. We discover the stranded passenger with the driver. Image 1 supplies the driver's face and work jacket. Image 2 supplies the interior layout. The passenger is a different adult.
+INT. STATIONARY TRAIN CAB – NIGHT
 
-Inside a stationary train. Amber dashboard light from below, cold platform lamps outside. The side window is fogged. Rain runs down the exterior. Keep the driver's gloved right hand and the same round mirror across the cut.
+Naturalistic live action. Image 1 defines Mara's face and work jacket. Image 2 fixes the cab layout. Amber instrument light skims her cheek. Cold platform light seeps through the fogged side window. Rain ticks on the roof.
 
-Shot 1, 0.0–2.5 s. Tight from behind the driver's right shoulder, level with the door lever. A gloved hand reaches for it. A muted double knock. The fingers stop just short. Hold the empty patch of glass beyond them.
+In one unbroken take from just behind Mara's right shoulder, stay tight on her gloved hand reaching for the door lever. Two muffled knocks stop her fingers a breath away.
 
-Shot 2, 2.5–5.5 s. Beside the driver's cheek, still inside. The driver's eyes lift. Follow the gaze into the mirror with a slow focus pull. A wet sleeve waves in the reflection. The driver's jaw unclenches.
+Mara looks up. Follow her glance with a slow tilt and pull focus to the round mirror above the lever. Only now does a wet sleeve wave in the reflection.
 
-Shot 3, 5.5–8.0 s. Back at the lever. The hand draws it back decisively. Cool light widens across the driver's face as the door opens. End on a relieved exhale and the first wet footstep on metal. No dialogue or music.
+MARA (softly, in English)
+“I see you.”
+
+Her right hand pulls the lever. The door hisses open and cold light spreads across her cheek. Hold on her exhale as a wet boot lands on metal offscreen. No score or subtitles.
 ```
 
-With a fixed start frame, keep only the changes and continuity risks. With an approved performance needing one change, target its time and region. For example, “From the first knock until the door opens, make rain bead on the outside of the glass. Keep the reflected sleeve legible and preserve the driver's timing.” A narrow change can use local compositing if the plate permits it.
+If the cut is essential, replace the continuous camera direction. “Stay tight on the approaching glove. On the second knock, about two seconds in, cut to Mara's profile. The knock trails off as her eyes lift toward the mirror.” Preserve the late reveal. A cut does not require a separate generation.
+
+If separate clips are needed for coverage, duration or independent control, break at a natural handoff. Carry the last movement, light, screen direction and prop state into the next opening. Restate any needed references for that request and reset its clock. A fresh request has no memory of the first.
+
+With a fixed start frame, keep only the changes and continuity risks. With an approved performance needing one change, target its time and region. “From the first knock until the door opens, make rain bead on the outside of the glass. Keep the reflected sleeve legible and preserve Mara's timing.” A narrow change can use local compositing if the plate permits it.
 
 ## Direct the review
 

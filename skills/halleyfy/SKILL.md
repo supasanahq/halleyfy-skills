@@ -23,7 +23,8 @@ Choose by the requested result. If one skill covers the job, stay there. For mix
 | --- | --- | --- |
 | A finished ad | `halleyfy-commercial` | Which product detail earns attention and how to prove it |
 | A film, launch, explainer or story | `halleyfy-director` | Concept, continuity, edit and sound across shots |
-| A board or shot list | `halleyfy-storyboard` | Opening and closing states, timing and dependencies |
+| A video generation prompt | `halleyfy-video` | A playable screenplay with camera, light, sound and reference directions |
+| A board or shot list | `halleyfy-storyboard` | Opening and closing states, timing and dependencies for planning |
 | A campaign or local adaptation | `halleyfy-social` or `halleyfy-localization` | Editorial variation, language, reading time and reuse |
 | A creator-led demonstration | `halleyfy-ugc` | Performance, evidence, disclosures and consent |
 | A poster, carousel or animated graphic | `halleyfy-design` or `halleyfy-motion` | Hierarchy, layout, typography and choreography |
@@ -36,7 +37,7 @@ Open an installed skill by name and follow its relevant references. A compatible
 ## Where does the shot need control?
 
 - **Identity and proof.** Consult `halleyfy-brand` for rights and reusable identity, `halleyfy-product` for real packaging, materials and unseen surfaces. Preserve exact type, UI and marks in registered sources or editable layers. A new setting may need only a background behind a protected photograph.
-- **Physical movement.** If the idea depends on a timed reveal, an orbit, contact, parallax or repeating the same perspective across variants, consider Blender in `halleyfy-cinematography` even if the brief never names 3D. A simple cut or existing shot may already establish the fact. When Blender stages a new animation, pair a simple motion guide (`--ref-video`) with the approved look (`--ref`). Read `halleyfy-cinematography` references/guidance.md before rendering. Use `--video` for a targeted change to footage worth keeping. Endpoints leave the path open. Compare movement, contact and labels to the original. Keep the render wherever precision is essential.
+- **Physical movement.** If the idea depends on a timed reveal, an orbit, contact, parallax or repeating the same perspective across variants, consider Blender in `halleyfy-cinematography` even if the brief never names 3D. A simple cut or existing shot may already establish the fact. On routes that accept a Blender motion guide, pair simple blocking (`--ref-video`) with the approved look (`--ref`). Read `halleyfy-cinematography` references/guidance.md before rendering. Use `--video` for a targeted change to footage worth keeping. Endpoints leave the path open. Compare movement, contact and labels to the original. Keep the render wherever precision is essential.
 - **Photographic credibility.** Use `halleyfy-cinematography` for vantage point, lens, light and focus. Combine `halleyfy-image` for believable materials, skin and a consistent starting frame with `halleyfy-video` for purposeful gestures and reactions. Where timing and identity are flexible a single generated clip may be enough.
 - **Performance and sound.** Use `halleyfy-audio` for intent, delivery, music, effects and listening checks. Distinguish preset speech from a permitted one-time Fish Audio reference reading. Check Cast availability and use its phrase controls for directed speech. A speaking portrait also needs `halleyfy-video` and separate likeness rights.
 

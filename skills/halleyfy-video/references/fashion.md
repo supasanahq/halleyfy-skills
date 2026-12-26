@@ -17,19 +17,13 @@ An outfit can transform on the body, appear after a wipe or change on a cut. Des
 ## Example: fashion film (8 s, prompt only)
 
 ```text
-[Core Task]
-Generate a fashion film of a Black man in his late twenties with close-cropped hair, in a long camel wool overcoat with wide lapels over a cream roll-neck and charcoal trousers, standing on a windy concrete rooftop at dusk with the city behind him. The whole film adopts soft dusk light from behind, warm sodium city glow, a muted camel, cream and slate palette, shot on an 85mm lens with fine grain.
+EXT. CONCRETE ROOFTOP – DUSK
 
-[Plot Summary]
-1. The wind catches the coat and lifts its hem; he turns his head from the skyline toward the camera.
-2. He walks slowly toward the lens with his hands in his pockets, the coat swinging with each step.
-3. He stops in a medium close-up, the wind still moving the lapels and the city lights flickering on behind him.
+Soft backlight outlines a Black man in his late twenties with close-cropped hair. A gust lifts the hem of his long camel wool coat, exposing charcoal trousers. He turns from the skyline toward us, hands in his pockets.
 
-[Audio Style]
-A slow, minimal electronic beat under steady rooftop wind, distant city traffic and his footsteps on concrete. He stays silent.
+Start full length and glide backward in one take, a little slower than his unhurried walk. The heavy wool swings a moment behind each stride. Footsteps on concrete fall in with a spare electronic beat under the wind.
 
-[Camera & Core Constraints]
-One continuous shot, the camera dollying back ahead of him from a full-length view to a medium close-up. The coat keeps its wide lapels and camel color.
+He stops close. The wide camel lapels stir against his cream roll-neck. Hold chest-up as the first amber windows light up behind him. He stays silent.
 ```
 
 ## Beauty

@@ -10,21 +10,23 @@ Choose whose experience to share. From outside, the first light could be a surpr
 
 ## Spend time where meaning changes
 
-For a twelve-second story with a separately mixed track, give each take an opening condition, a change and a reason to cut. These prompts are independent. If the character or set has an approved reference, identify its scope in each request that uses it.
+Here is a twelve-second story with a separately mixed track. The board may have several panels. The video prompt follows one decision across the cut.
 
-**0–4 s • A routine interrupted**
+```text
+INT. NEIGHBORHOOD CINEMA – BACK OFFICE – NIGHT
 
-> Back office of a closed neighborhood cinema. Camera fixed just inside the threshold, low enough to see the brass bottom edge of a shut door. A projectionist stops, scuffed shoes in view. A red key cord hangs from their hand. The light clicks off. A narrow strip of streetlight remains underneath. A wet ticket slides into that strip from outside. One shoe stops halfway through a turn.
+From floor level beside the shut door, a red key cord swings against the projectionist's scuffed shoes. The light clicks off. A thin strip of streetlight remains under the door.
 
-**4–8 s • A choice**
+A wet ticket slides into that strip. One shoe stops halfway through a turn. Follow the red cord down as the projectionist crouches, then tilt with the ticket to a tired face. Their gaze lifts toward the booth at screen right.
 
-> In the dark cinema office, a wet ticket lies in the strip of light inside the shut door. From floor level, follow a red key cord downward as the projectionist crouches. Tilt with the lifting hand to a tired face. Their gaze moves from the damp paper toward the projection booth at screen right. A small exhale. Cut as the head begins to turn.
+INT. PROJECTION BOOTH – NIGHT
 
-**8–12 s • The answer**
+Cut on the turn to the right. The red cord brushes the projector switch as the projectionist throws it. Hold in profile as the reel gathers speed. A cone of light opens onto the empty screen, dust turning in the beam.
+```
 
-> Inside the dark cinema booth. Continue the turn to screen right into a close view of the same hand and red key cord beside a projector switch. The hand throws the switch. Hold a side view as the reel gathers speed and a cone of light reaches the empty screen. Dust becomes visible only inside the beam.
+**Sound for the edit.** Let the ticket scrape interrupt the departing steps. Carry a little street rain across the cut. The booth motor is the answer. Establish its absence, then let it fill the room. When generating sound with the picture, put each cue beside the action that causes it.
 
-**Sound.** The booth motor is the answer. Establish its absence. Carry a little street rain across the first cut. Let the ticket scrape interrupt the departing steps. Delay the strongest music until the projector catches, or let the motor be the entire ending.
+**Independent takes.** Split at the turn if the booth needs separate control. Give the second request its own opening with the projectionist turning right in the dark, red cord swinging from the switch hand. Bind any approved character or set images again. Keep the performance moving across the join.
 
 **Producer's choice.** Prioritize the ticket entering, the eyes deciding and the motor catching. If a convincing booth move is beyond the available footage or budget, cut from the turning head to light blooming across the same dark doorway. Keep the motor sound and cord. A costly exterior adds little to this point of view. If the opening ticket placement or ownership matters, check the handoff in a cheap board before paying for motion.
 

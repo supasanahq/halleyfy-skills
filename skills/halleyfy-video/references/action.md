@@ -28,25 +28,21 @@ Choose atmospheric effects with a source and a lifetime. A boot throws a fan of 
 
 ## Worked prompt • a reversal in five seconds
 
-Weak direction lists every slash, block, spin and counter. Here the important event is a guard yielding ground for the first time. The only three inputs are two finished designs and a rough camera study.
+The important event is a guard yielding ground for the first time. This example assumes a route that accepts two finished designs and a rough camera study. On an image-only reference route, keep the low camera descent in the action and omit the Video 1 binding. If the guide is required, resolve support before proceeding.
 
 ```text
-Hand-drawn supernatural duel. The woman realizes she can make the swordsman move by letting him miss.
+INT. FLOODED DUELING HALL – NIGHT
 
-Image 1 defines the woman at left, the pistol tucked in her right hand and short dagger in her left. Image 2 defines the swordsman at right with a two-handed katana. Both images set the ink and cel color. Use Video 1 for the broad descent to water level, screen direction and closing distance only. Choreograph fresh, fluid body motion with its own pauses and bursts.
+Hand-drawn cel animation. Image 1 sets the duelist on the left, pistol in her right hand and dagger in her left. Image 2 sets the swordsman on the right, both hands on his katana. Keep their ink lines and colors. Video 1 guides only the camera descent, screen direction and closing distance. Give the fighters their own rhythm.
 
-Moonlight through an intact round window makes a pale circle in ankle-deep water. His rear heel is just inside the rim. Violet light grazes the mist along his sword.
+Moonlight through a round window draws a pale circle in ankle-deep water. His rear heel rests just inside the rim. Stay in profile as the camera sinks toward the water.
 
-Shot 1, 0.0–1.2 s. Tight over her right shoulder on their crossed blades. Her forearm trembles under the pressure. His shoulder draws back. She catches the warning and goes still.
+Her dagger shakes against his blade. His shoulder draws back. She drops low just as his sword whistles over her head, a violet streak parting the mist. The missed swing leaves him open.
 
-Shot 2, 1.2–2.9 s. Low side wide. He commits to a fast horizontal cut. She slides beneath it to the right. One thin violet streak clears her hair. Hold the miss as his momentum takes him past her.
-
-Shot 3, 2.9–4.1 s. Ground level beside his rear heel. Beyond it she drives the dagger upward into his guard. His heel skids outside the circle, breaking the bright rim into ripples.
-
-Shot 4, 4.1–5.0 s. Her eyes flick down to the ripple. A smile starts as she lets go of the pressure. End low, ready to move. Keep the pistol silent.
+She drives the dagger up under his guard. His rear heel skids toward us with a wet scrape and breaks the circle. Hold low on the widening ripples as he regains his footing outside the light. The pistol stays silent.
 ```
 
-For a single continuous shot, stay low in profile and let the heel approach the foreground. Finish on the broken reflection. Drop the eye insert. For a silent plate, place a thin rush of air on the miss and a wet scrape after contact in the edit. If another take follows, begin outside the circle and keep the water moving.
+If her reaction matters more than the reflection, cut on the scrape to her eyes following the ripple. Let a smile begin. For a silent plate, place the rush of air and the wet scrape in the edit. If another take follows, begin outside the circle and keep the water moving.
 
 ## Decide if the proof earned a longer run
 
